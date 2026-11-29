@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import os
 from datetime import date
 from pathlib import Path
@@ -64,6 +65,16 @@ def check(g: dict) -> list[str]:
                 errs.append(f"섹션 {i}: card 한 줄은 42자 이내: '{c[:20]}…'")
         if len(s.get("card_title") or s.get("heading") or "") > 16:
             errs.append(f"섹션 {i}: card_title(없으면 heading)은 16자 이내")
+        if re.search(r"[→←↑↓·]", s.get("card_title") or ""):   # 카드 제목 글꼴(블랙한산스)에 없는 기호 → 빈칸으로 나옴
+            errs.append(f"섹션 {i}: card_title에 화살표·가운뎃점은 쓰지 않음: '{s.get('card_title')}'")
+        for c in card:
+            if re.match(r"^\d+[.)]\s", c):   # 카드에 번호(01, 02…)가 자동으로 붙어 '01 1.'처럼 겹침
+                errs.append(f"섹션 {i}: card 문장 앞 번호는 빼기: '{c[:15]}'")
+    import json as _json
+    txt = _json.dumps({k: v for k, v in g.items() if k != "links"}, ensure_ascii=False)
+    bad = sorted(set(re.findall(r"[가-힣]+(?:세요|해요|예요|이에요|돼요)(?=[^가-힣])", txt)))
+    if bad:
+        errs.append(f"해요체·'-세요' 말투 금지 (합니다체로): {', '.join(bad[:6])}")
     return errs
 
 
@@ -124,7 +135,7 @@ def caption(g: dict) -> str:
     for i, s in enumerate(g["sections"], 1):
         lines.append(f"{i}. {s.get('card_title') or s['heading']}")
     lines += ["", "💬 더 궁금한 점이나 다뤄줬으면 하는 주제가 있다면 댓글로 알려주세요"]
-    lines += ["", "📌 자세한 내용은 프로필 링크(블로그)에서 확인하세요!", "💾 저장해두고 필요할 때 꺼내보세요", ""]
+    lines += ["", "📌 자세한 내용은 프로필 링크(블로그)에서 볼 수 있습니다", "💾 저장해두고 필요할 때 꺼내 보기", ""]
     lines.append(" ".join("#" + t for t in tags(g) + ["간호사", "간호사채용"]))
     return "\n".join(lines)
 
