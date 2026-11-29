@@ -246,7 +246,7 @@ def copy_from_workroom(work, button_onclick: str) -> None:
 
 def download(url: str) -> Path:
     tmp = Path(tempfile.gettempdir()) / ("nj_" + url.rsplit("/", 1)[-1])
-    urllib.request.urlretrieve(url, tmp)
+    urllib.request.urlretrieve(f"{url}?t={int(time.time())}", tmp)   # 캐시된 예전 썸네일 말고 최신 파일
     return tmp
 
 

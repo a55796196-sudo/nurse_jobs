@@ -105,7 +105,9 @@ def _gap() -> str:
 
 def post_html(g: dict, day: str = "") -> str:
     """네이버 블로그용 본문. 가운데 정렬 · 짧은 줄 · 인용구 소제목 · 구분선 · 카드 이미지 사이사이."""
-    img = (lambda n: f'<p {C}><img src="{PAGES}/guides/{day}/card-{n:02d}.jpg" width="540" alt="카드 {n}"></p>') if day else (lambda n: "")
+    import time as _t
+    ver = int(_t.time())   # 다시 만들 때마다 주소가 바뀌어 예전 이미지(캐시)가 붙여넣어지지 않게
+    img = (lambda n: f'<p {C}><img src="{PAGES}/guides/{day}/card-{n:02d}.jpg?v={ver}" width="540" alt="카드 {n}"></p>') if day else (lambda n: "")
     out = [img(0), _gap(), _br(g["intro"]), _gap(), "<hr>"]
     for n, s in enumerate(g["sections"], 1):
         out.append(f'<blockquote {C}><p {C}><b>{_e(s["heading"])}</b></p></blockquote>')
