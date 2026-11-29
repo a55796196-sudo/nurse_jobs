@@ -1,0 +1,37 @@
+{
+ "글1 금천구보건소": {
+  "url": "https://www.byeongwonjob.com/cms/s01_v.php?idx=964941",
+  "ok": true,
+  "status": 200,
+  "hit": "12/12",
+  "why": ""
+ },
+ "글2 자동차손해배상진흥원": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=307549",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글3 대림성모병원": {
+  "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3785010",
+  "ok": false,
+  "status": 403,
+  "hit": "0/5",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ },
+ "글4 인천기독병원": {
+  "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3786169",
+  "ok": false,
+  "status": 403,
+  "hit": "0/5",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ },
+ "글5 신촌세브란스병원": {
+  "url": "https://cafe.naver.com/ca-fe/cafes/15621235/articles/377841?menuid=19",
+  "ok": false,
+  "status": 200,
+  "hit": "0/10",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ }
+}
