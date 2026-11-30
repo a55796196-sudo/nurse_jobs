@@ -1,0 +1,35 @@
+{
+ "글1 서울목운초등학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115270",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글2 군포시": {
+  "url": "https://job.nurscape.net/Jobs/Details/605631",
+  "ok": false,
+  "status": 403,
+  "hit": "0/7",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ },
+ "글3 경기도의료원 수원병원": {
+  "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000553&entSeq=000454",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://job.cleaneye.go.kr/user/ypCareersData.do?empye"
+ },
+ "글4 대한적십자사": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=307612",
+  "ok": true,
+  "status": 200,
+  "hit": "9/9",
+  "why": ""
+ },
+ "글5 서울적십자병원": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=307580",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ }
+}
