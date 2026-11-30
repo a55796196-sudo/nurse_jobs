@@ -93,6 +93,8 @@ def posts_for(target: str) -> list[dict]:
         return _guide_posts(target.split("/", 1)[1])
     if target.endswith("/roundup"):   # 요일과 상관없이 그날 총정리만
         return _roundup_post(target.split("/", 1)[0])
+    if "/story-" in target or "/remind-" in target:   # 스토리 한 장만 (시험·수동 업로드용)
+        return [p for p in _day_posts(target.split("/", 1)[0]) if p["id"] == target]
     return _day_posts(target)
 
 
