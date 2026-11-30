@@ -137,14 +137,29 @@ def insert_place(page, fr, queries: list[str]) -> bool:
             page.keyboard.press("Enter")
             fr.locator("button.se-map-toolbar-button, button[data-name='map']").first.click()
             pause(1.5, 2.5)
-            box = fr.locator("input[placeholder*='장소'], .se-place-search-input input, .react-autosuggest__input").first
-            box.fill(q)
+            box = fr.locator("input[placeholder*='장소'], input[placeholder*='검색'], .se-place-search-input input, .react-autosuggest__input").first
+            box.click()
+            box.fill("")
+            box.press_sequentially(q, delay=60)   # 한 번에 채우면 검색이 안 걸리는 경우가 있어 사람처럼 입력
+            pause(0.5, 0.8)
             page.keyboard.press("Enter")
-            pause(2, 3)
-            add = fr.locator(".se-place-map-search-result-item button, button.se-place-add-button").first
-            if not add.count():
-                add = fr.get_by_role("button", name="추가").first
-            if not add.count() or not add.is_visible():
+            add = None
+            for _ in range(16):   # 검색 결과가 늦게 뜨는 경우 최대 8초 기다림
+                for loc in (fr.locator(".se-place-map-search-result-item button, button.se-place-add-button"),
+                            fr.get_by_role("button", name="추가"), fr.get_by_role("button", name="선택"),
+                            fr.locator("[class*='place'] [class*='result'] button, [class*='place'] li button")):
+                    if loc.count() and loc.first.is_visible():
+                        add = loc.first
+                        break
+                if add:
+                    break
+                time.sleep(0.5)
+            if not add:
+                try:   # 다음에 원인을 볼 수 있게 장소 창 화면 저장
+                    SHOTS.mkdir(parents=True, exist_ok=True)
+                    page.screenshot(path=str(SHOTS / f"place_{datetime.now(KST):%m%d_%H%M%S}.png"))
+                except Exception:  # noqa: BLE001
+                    pass
                 raise RuntimeError("검색 결과 없음")
             add.click()
             pause(1, 1.5)
@@ -153,7 +168,12 @@ def insert_place(page, fr, queries: list[str]) -> bool:
             log(f"  장소 추가: {q}")
             return True
         except Exception as e:  # noqa: BLE001
-            log(f"  장소 '{q}' 못 넣음 ({str(e)[:60]})")
+            log(f"  장소 '{q[:40]}' 못 넣음 ({str(e)[:60]})")
+            try:   # 장소 창이 열린 채 남으면 다음 단계('저장' 버튼)가 막힘
+                page.keyboard.press("Escape")
+                pause(0.5, 0.8)
+            except Exception:  # noqa: BLE001
+                pass
             for sel in ("button.se-popup-close-button", ".se-popup-button-cancel"):
                 try:
                     if fr.locator(sel).count() and fr.locator(sel).first.is_visible():
@@ -275,12 +295,14 @@ def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thum
         page.keyboard.press(f"{MOD}+V")
         pause(3, 5)
         # 4) 글 맨 아래 지도 '장소' (작업실의 숨은 검색어 pl{n}; 실패해도 저장은 계속)
-        pid = body_btn.split(chr(39))[1].replace("pb", "pl")
-        try:
-            pl = work.locator(f"#{pid}")
-            qs = [x.strip() for x in (pl.text_content() or "").split("|") if x.strip()] if pl.count() else []
-        except Exception:  # noqa: BLE001
-            qs = []
+        bid = body_btn.split(chr(39))[1]
+        qs = []
+        if bid.startswith("pb"):   # 공고 글만 (총정리 sb·가이드에는 장소 검색어가 없음 — 본문 전체를 검색하던 문제)
+            try:
+                pl = work.locator(f"#pl{bid[2:]}")
+                qs = [x.strip() for x in (pl.text_content() or "").split("|") if x.strip()] if pl.count() else []
+            except Exception:  # noqa: BLE001
+                qs = []
         if qs:
             page.bring_to_front()
             insert_place(page, fr, qs)

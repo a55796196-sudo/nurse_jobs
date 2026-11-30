@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .models import CATEGORIES, Job
@@ -114,6 +114,9 @@ def write_jobs(path: Path, jobs: list[Job]) -> None:
 def collect() -> Path | None:
     # 저녁 수집이면 '오늘' = 발행일(내일). 오늘 마감 공고는 발행 시점엔 이미 끝났으므로 걸러짐
     today = publish_day()
+    # GitHub 예약 실행이 밤늦게·새벽에 밀려 돌면 이미 글을 만든 날짜로 잡힘 → 아직 안 만든 다음 발행일로 넘김
+    while (DATA / "jobs" / f"{today}.json").exists():
+        today = (date.fromisoformat(today) + timedelta(days=1)).isoformat()
     seen = load_seen()
     jobs: list[Job] = []
     from .sources import edu, gojobs, incruit, kaohn, nursevillage, work24
