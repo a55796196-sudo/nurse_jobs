@@ -200,7 +200,7 @@ def build_day(jobs: list[Job], today: date, docs: Path, card_paths: list[list[Pa
     from .render import ig_story, roundup_cards
     for old_f in list(day_dir.glob("roundup-*.jpg")) + list(day_dir.glob("story-*.jpg")) + list(day_dir.glob("remind-*.jpg")):
         old_f.unlink()
-    rcards = roundup_cards(open_jobs, post_day or today)
+    rcards = roundup_cards(open_jobs, post_day or today, max_pages=4)   # 인스타 피드는 표지+4장(5장)까지 — 장수가 많으면 호출 한도에 걸림
     for k, im in enumerate(rcards, start=1):
         im.save(day_dir / f"roundup-{k}.jpg", quality=92)
     for n, j in enumerate(picks(jobs), start=1):

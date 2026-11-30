@@ -131,6 +131,12 @@ def _post(path: str, **params) -> dict:
     params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
     r = requests.post(f"{_graph()}/{path}", data=params, timeout=60)
     if r.status_code >= 400:
+        if "Application request limit reached" in r.text:
+            # '행동이 차단되었습니다' 문구가 같이 와도 실제로는 앱 호출 한도(계정 상태는 정상, 11/30 확인) → 하루 쉬고 자동 재시도
+            until = (datetime.now(KST) + timedelta(hours=24)).isoformat(timespec="minutes")
+            COOLDOWN.write_text(json.dumps({"until": until, "why": r.text[:300]}, ensure_ascii=False), encoding="utf-8")
+            print(f"인스타 앱 호출 한도에 걸려 {until}까지 업로드를 쉽니다 (요청: {path})")
+            raise SystemExit(0)
         if any(s in r.text for s in BLOCK_SIGNS):
             # 계정 행동 차단·스팸 의심 → 자동으로 다시 시도하지 않고 멈춘 뒤 사람을 부른다
             COOLDOWN.write_text(json.dumps({"until": "9999-12-31", "blocked": True, "at": datetime.now(KST).isoformat(timespec="minutes"),
@@ -193,7 +199,12 @@ def publish_one(post: dict, dry: bool = False) -> None:
     elif len(urls) == 1:
         c = _post(f"{ig}/media", image_url=urls[0], caption=post["caption"])
     else:
-        children = [_post(f"{ig}/media", image_url=u, is_carousel_item="true")["id"] for u in urls]
+        children = []
+        for k, u in enumerate(urls):   # 장마다 간격을 두고 만들어 짧은 시간에 요청이 몰리지 않게
+            if k:
+                time.sleep(random.randint(20, 40))
+            children.append(_post(f"{ig}/media", image_url=u, is_carousel_item="true")["id"])
+        time.sleep(30)
         for cid in children:
             _wait_container(cid)
         c = _post(f"{ig}/media", media_type="CAROUSEL", children=",".join(children), caption=post["caption"])

@@ -1,6 +1,4 @@
 {
- "until": "9999-12-31",
- "blocked": true,
- "at": "2026-11-30T23:53+09:00",
- "why": "{\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Instagram은 커뮤니티를 보호하기 위해 특정 활동을 제한합니다. 이 조치가 실수라고 생각하는 경우 저희에게 알려주세요.\",\"error_user_title\":\"행동이 차단되었습니다\",\"fbtrace_id\":\"A_MKKn0sdvXDvhXCin3RVL5\"}}"
+ "until": "2026-12-02T09:00+09:00",
+ "why": "11/30 시험: 스토리 성공, 10장 피드에서 앱 호출 한도(code 4). 계정 상태 정상 확인 → 장수 줄여 12/2부터 자동 재개"
 }
