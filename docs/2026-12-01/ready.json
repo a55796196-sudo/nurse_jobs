@@ -1,0 +1,8 @@
+{
+ "reviewed_at": "2026-11-30T20:30+09:00",
+ "remaining_issues": [
+  "글2 군포시: 마감 시각 17:00이 원문에서 안 보임 — 확인",
+  "링크 확인 실패 글2 군포시: 페이지에 공고 내용이 안 보임 (링크 확인)",
+  "링크 확인 실패 글3 경기도의료원 수원병원: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://job.cleaneye.go.kr/user/ypCareersData.do?empye"
+ ]
+}
