@@ -55,6 +55,9 @@ def _graph() -> str:
     return f"https://{host}/{os.environ.get('IG_GRAPH_VERSION', 'v23.0')}"
 
 
+ROUNDUP_WEEKDAY = 0   # 총정리 피드 올리는 요일 (0=월 … 4=금)
+
+
 # ---------- 게시물 목록 ----------
 def _roundup_post(day: str) -> list[dict]:
     d = DOCS / day
@@ -72,8 +75,9 @@ def _day_posts(day: str) -> list[dict]:
     for p in sorted(d.glob("story-*.jpg")) + sorted(d.glob("remind-*.jpg")):   # 새 공고 → 내일 마감 알림
         out.append({"id": f"{day}/{p.stem}", "images": [p], "caption": "", "story": True})
     rc = sorted(d.glob("roundup-*.jpg"), key=lambda p: int(p.stem.split("-")[1]))
-    # 총정리는 매일 피드에 올림 (한 번 실행에 피드는 1개씩이라 가이드 날도 따로 올라감)
-    if rc:
+    # 총정리 피드는 주 1회(월요일)만 — 매일 비슷한 목록이 피드에 쌓이지 않게. 스토리는 매일
+    from datetime import date as _date
+    if rc and _date.fromisoformat(day).weekday() == ROUNDUP_WEEKDAY:
         cap = (d / "roundup_caption.txt").read_text(encoding="utf-8") if (d / "roundup_caption.txt").exists() else ""
         out.append({"id": f"{day}/roundup", "images": rc, "caption": cap})
     return out
