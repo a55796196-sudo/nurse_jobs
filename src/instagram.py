@@ -77,7 +77,11 @@ def _day_posts(day: str) -> list[dict]:
     rc = sorted(d.glob("roundup-*.jpg"), key=lambda p: int(p.stem.split("-")[1]))
     # 총정리 피드는 주 1회(월요일)만 — 매일 비슷한 목록이 피드에 쌓이지 않게. 스토리는 매일
     from datetime import date as _date
-    if rc and _date.fromisoformat(day).weekday() == ROUNDUP_WEEKDAY:
+    try:   # 요일을 놓친 주는 data/ig_roundup_extra.json 에 날짜를 넣어 그날 올림
+        extra = set(json.loads((DOCS.parent / "data" / "ig_roundup_extra.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        extra = set()
+    if rc and (_date.fromisoformat(day).weekday() == ROUNDUP_WEEKDAY or day in extra):
         cap = (d / "roundup_caption.txt").read_text(encoding="utf-8") if (d / "roundup_caption.txt").exists() else ""
         out.append({"id": f"{day}/roundup", "images": rc, "caption": cap})
     return out
