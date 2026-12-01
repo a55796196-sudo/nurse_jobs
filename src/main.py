@@ -78,8 +78,12 @@ def mark_posted(jobs: list[Job], day: str) -> None:
 def open_targets(day: str, today_targets: list[Job]) -> list[Job]:
     """오늘 기준 마감 전인 탈임상 공고 전체 (지난 날짜 파일 + 오늘)."""
     out, keys = [], set()
+    try:   # 매일 확인에서 마감·삭제로 확인된 공고 (src/verify.py)
+        closed = set(json.loads((DATA / "closed.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        closed = set()
     for j in today_targets + [j for f in sorted((DATA / "jobs").glob("*.json"), reverse=True) for j in read_jobs(f)]:
-        if not j.is_target or j.key in keys or (j.deadline and j.deadline < day):
+        if not j.is_target or j.key in keys or j.key in closed or (j.deadline and j.deadline < day):
             continue
         keys.add(j.key)
         out.append(j)
@@ -333,6 +337,9 @@ def main() -> None:
         have = {j.key for j in cur}
         write_jobs(inbox_file, cur + [j for j in add if j.key not in have])
         print(f"{len(add)}건 추가 → {inbox_file} (blog_pick=true, intro·급여 등 블로그 필드를 채울 것)")
+    elif cmd == "verify":   # 총정리 공고가 아직 열려 있는지 확인 (Actions)
+        from . import verify
+        verify.check(day)
     elif cmd in ("review", "linkcheck", "ready"):   # 블로그 임시저장 전 검토
         from . import review
         if cmd == "linkcheck":

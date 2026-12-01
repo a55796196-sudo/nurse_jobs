@@ -36,6 +36,11 @@ jobs:
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ]; then python -m src.main run; else python -m src.main collect; fi
 
+      - name: 총정리 공고 마감 확인 (중간 사이트에서 마감·삭제 여부)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python -m src.main verify
+
       - name: 결과 저장
         id: commit
         run: |

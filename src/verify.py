@@ -1,0 +1,112 @@
+"""총정리에 올라간 '진행 중' 공고가 실제로 아직 열려 있는지 매일 확인 (GitHub Actions에서 실행).
+
+원문(사람인·잡코리아·널스잡)은 수집 서버에서 열리지 않으므로, 공고를 옮겨 싣는 중간 사이트에서 상태를 본다.
+- 널스빌리지: 공고 데이터의 isClosed·deletedAt·endDate
+- 고용24·인크루트: 상세 화면에 공고 제목이 그대로 있는지, '마감' 안내가 본문 위쪽에 있는지
+- 원문 주소가 직접 열리면(기관 홈페이지 등) 그 화면도 확인
+- 마감일 없는 '상시' 공고는 수집 후 30일이 지나면, 위에서 열려 있다고 확인되지 않는 한 총정리에서 뺀다
+결과: data/closed.json {공고키: {"why": 이유, "at": 날짜}} → 총정리(open_targets)에서 제외
+"""
+from __future__ import annotations
+
+import json
+import re
+from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CLOSED = ROOT / "data" / "closed.json"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+# 본문 위쪽(제목 근처)에 나오는 마감 안내만 — 페이지 아래 안내문의 '마감된 채용정보' 같은 문구는 제외
+CLOSED_TOP = re.compile(r"(접수|모집|채용)\s*(가\s*)?(마감|종료)(되었|된\s*공고|됨)|마감된\s*공고입니다|삭제된\s*(게시물|공고)|존재하지\s*않는\s*(공고|게시물|페이지)|찾을\s*수\s*없는\s*(공고|페이지)")
+STALE_DAYS = 30
+
+
+def load() -> dict:
+    try:
+        return json.loads(CLOSED.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _title_words(title: str) -> list[str]:
+    return [w for w in re.findall(r"[가-힣A-Za-z0-9]{2,}", title or "") if w not in ("채용", "공고", "모집", "2026", "2027", "간호사")][:4]
+
+
+def check(day: str) -> dict:
+    from playwright.sync_api import sync_playwright
+    from .main import load_seen, open_targets, read_jobs
+    targets = [j for f in sorted((ROOT / "data" / "jobs").glob("*.json")) for j in read_jobs(f) if j.is_target]
+    jobs = open_targets(day, [])
+    seen = load_seen()
+    closed = load()
+    stale_cut = (date.fromisoformat(day) - timedelta(days=STALE_DAYS)).isoformat()
+    n_ok = n_closed = n_unknown = 0
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        ctx = b.new_context(user_agent=UA, locale="ko-KR")
+        page = ctx.new_page()
+        api: dict = {}
+
+        def grab(r):
+            m = re.search(r"api-v2\.nursevillage\.com/job_posting/(\d+)$", r.url.split("?")[0])
+            if m:
+                try:
+                    api[m.group(1)] = r.json().get("data") or {}
+                except Exception:  # noqa: BLE001
+                    pass
+        page.on("response", grab)
+        for j in jobs:
+            if j.key in closed:
+                continue
+            ex = j.extra or {}
+            why, alive = None, False
+            try:
+                if j.source == "nursevillage":
+                    page.goto(ex.get("detail_url") or f"https://www.nursevillage.com/job/job-posting/{j.source_id}",
+                              wait_until="networkidle", timeout=45000)
+                    page.wait_for_timeout(800)
+                    d = api.get(j.source_id)
+                    if d is None:
+                        why = "널스빌리지에서 공고가 사라짐"
+                    elif d.get("isClosed") or d.get("deletedAt"):
+                        why = f"널스빌리지 표시: 마감 ({d.get('closeReason') or '마감'})"
+                    elif d.get("endDate") and d["endDate"] < day:
+                        why = f"마감일 {d['endDate']} 지남"
+                    else:
+                        alive = True
+                elif j.source in ("work24", "incruit"):
+                    u = ex.get("detail_url") if j.source == "work24" else j.url
+                    if u and ("work24.go.kr" in u or "incruit.com" in u):
+                        r = page.goto(u, wait_until="domcontentloaded", timeout=45000)
+                        page.wait_for_timeout(2500)
+                        txt = " ".join(page.inner_text("body").split())
+                        top = txt.split("게시중단 요청")[0][:4000]
+                        words = _title_words(j.title)
+                        if r and r.status >= 400:
+                            why = f"{j.source} 상세 {r.status}"
+                        elif CLOSED_TOP.search(top):
+                            why = f"{j.source} 상세: '{CLOSED_TOP.search(top).group(0)}'"
+                        elif words and sum(w in txt for w in words) < max(1, len(words) // 2):
+                            why = f"{j.source} 상세에 공고 제목이 없음 (삭제된 것으로 봄)"
+                        else:
+                            alive = True
+            except Exception as e:  # noqa: BLE001
+                print(f"[verify] 확인 실패 {j.key}: {str(e)[:80]}")
+                page.close()
+                page = ctx.new_page()
+                page.on("response", grab)
+            if not why and not alive and not j.deadline and seen.get(j.key, day) < stale_cut:
+                why = f"상시 공고, 수집 후 {STALE_DAYS}일 지남 (열려 있는지 확인 불가)"
+            if why:
+                closed[j.key] = {"why": why, "at": day, "org": j.org, "title": j.title[:60]}
+                n_closed += 1
+                print(f"[verify] 제외 {j.key} {j.org} — {why}")
+            elif alive:
+                n_ok += 1
+            else:
+                n_unknown += 1
+        b.close()
+    CLOSED.write_text(json.dumps(closed, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[verify] 진행 중 {len(jobs)}건: 열림 확인 {n_ok}, 새로 제외 {n_closed}, 확인 불가(마감일 기준 유지) {n_unknown}")
+    return closed
