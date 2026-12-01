@@ -91,12 +91,15 @@ def check(day: str) -> dict:
                         # 서버 오류·제목 미확인은 마감 근거가 아니므로 '확인 불가'로 두고 마감일 기준 유지 (12/1 오판 9건)
                         if r and r.status in (404, 410):
                             why = f"{j.source} 상세 {r.status} (공고 없음)"
+                        elif j.source == "incruit" and r and r.status >= 500 and not has_title:
+                            # 인크루트는 내려간 공고를 520 + '없는 공고' 화면으로 보여 줌 (12/1 쿠팡 대전3 사용자 확인)
+                            why = f"인크루트: 없는 공고 ({r.status}) — {txt[:60]}"
                         elif CLOSED_TOP.search(top):
                             why = f"{j.source} 상세: '{CLOSED_TOP.search(top).group(0)}'"
                         elif r and r.status < 400 and has_title:
                             alive = True
                         else:
-                            print(f"[verify] 확인 불가 {j.key} {j.org} (상태 {r.status if r else '-'}, 제목 {'있음' if has_title else '없음'})")
+                            print(f"[verify] 확인 불가 {j.key} {j.org} (상태 {r.status if r else '-'}, 제목 {'있음' if has_title else '없음'}) 화면: {txt[:120]}")
             except Exception as e:  # noqa: BLE001
                 print(f"[verify] 확인 실패 {j.key}: {str(e)[:80]}")
                 page.close()
