@@ -35,8 +35,7 @@ def _title_words(title: str) -> list[str]:
 
 def check(day: str) -> dict:
     from playwright.sync_api import sync_playwright
-    from .main import load_seen, open_targets, read_jobs
-    targets = [j for f in sorted((ROOT / "data" / "jobs").glob("*.json")) for j in read_jobs(f) if j.is_target]
+    from .main import load_seen, open_targets
     jobs = open_targets(day, [])
     seen = load_seen()
     closed = load()
@@ -78,19 +77,26 @@ def check(day: str) -> dict:
                 elif j.source in ("work24", "incruit"):
                     u = ex.get("detail_url") if j.source == "work24" else j.url
                     if u and ("work24.go.kr" in u or "incruit.com" in u):
-                        r = page.goto(u, wait_until="domcontentloaded", timeout=45000)
-                        page.wait_for_timeout(2500)
-                        txt = " ".join(page.inner_text("body").split())
-                        top = txt.split("게시중단 요청")[0][:4000]
                         words = _title_words(j.title)
-                        if r and r.status >= 400:
-                            why = f"{j.source} 상세 {r.status}"
+                        for attempt in range(2):     # 일시 오류(5xx)·느린 화면은 한 번 더
+                            r = page.goto(u, wait_until="domcontentloaded", timeout=45000)
+                            page.wait_for_timeout(2500 + attempt * 4000)
+                            txt = " ".join(page.inner_text("body").split())
+                            top = txt.split("게시중단 요청")[0][:4000]
+                            has_title = not words or sum(w in txt for w in words) >= max(1, len(words) // 2)
+                            if (r and r.status >= 500) or not has_title:
+                                continue
+                            break
+                        # 마감으로 보는 건 '없는 공고(404/410)'나 마감 안내가 있을 때만.
+                        # 서버 오류·제목 미확인은 마감 근거가 아니므로 '확인 불가'로 두고 마감일 기준 유지 (12/1 오판 9건)
+                        if r and r.status in (404, 410):
+                            why = f"{j.source} 상세 {r.status} (공고 없음)"
                         elif CLOSED_TOP.search(top):
                             why = f"{j.source} 상세: '{CLOSED_TOP.search(top).group(0)}'"
-                        elif words and sum(w in txt for w in words) < max(1, len(words) // 2):
-                            why = f"{j.source} 상세에 공고 제목이 없음 (삭제된 것으로 봄)"
-                        else:
+                        elif r and r.status < 400 and has_title:
                             alive = True
+                        else:
+                            print(f"[verify] 확인 불가 {j.key} {j.org} (상태 {r.status if r else '-'}, 제목 {'있음' if has_title else '없음'})")
             except Exception as e:  # noqa: BLE001
                 print(f"[verify] 확인 실패 {j.key}: {str(e)[:80]}")
                 page.close()
