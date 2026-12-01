@@ -205,6 +205,20 @@ def _wait_container(cid: str) -> None:
     raise RuntimeError(f"미디어 처리 시간 초과: {cid}")
 
 
+def _published_recently(ig: str, caption: str) -> bool:
+    import requests
+    if not caption:
+        return False
+    time.sleep(20)
+    try:
+        r = requests.get(f"{_graph()}/{ig}/media", params={"fields": "caption,timestamp", "limit": 5,
+                                                         "access_token": os.environ["IG_ACCESS_TOKEN"]}, timeout=30).json()
+        head = caption.strip()[:40]
+        return any((m.get("caption") or "").strip().startswith(head) for m in r.get("data", []))
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def publish_one(post: dict, dry: bool = False) -> None:
     base = os.environ.get("PAGES_BASE_URL", "https://example.github.io/nurse_jobs").rstrip("/")
     urls = [f"{base}/{p.relative_to(DOCS).as_posix()}" for p in post["images"]][:10]
@@ -235,6 +249,10 @@ def publish_one(post: dict, dry: bool = False) -> None:
     try:
         res = _post(f"{ig}/media_publish", creation_id=c["id"])
     except (SystemExit, LimitHit):
+        # 12/1: 한도 오류를 받고도 실제로는 게시된 일이 있음 → 잠시 뒤 최근 게시물에서 같은 캡션을 찾아 확인
+        if _published_recently(ig, post.get("caption", "")):
+            _mark(post["id"], f"container:{c['id']}")
+            print("   (오류 응답을 받았지만 실제로는 게시됨 → 기록하고 멈춤)")
         # 차단 응답이어도 실제로 올라간 경우가 있어, 기록을 남긴 뒤 멈춘다 (다시 시작할 때 중복 게시 방지)
         import requests
         st = requests.get(f"{_graph()}/{c['id']}", params={"fields": "status_code", "access_token": os.environ["IG_ACCESS_TOKEN"]}, timeout=30).json().get("status_code")
