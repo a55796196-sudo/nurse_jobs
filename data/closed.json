@@ -5,28 +5,22 @@
   "org": "한양류마디병원",
   "title": "[한양류마디병원] 환자 안전 전담 간호사 채용합니다(QPS)-- 전담경력1년이상"
  },
- "incruit:2612010004699": {
-  "why": "인크루트: 없는 공고 (520) — Web server is returning an unknown error Error code 520 Visi",
-  "at": "2026-12-02",
-  "org": "왕우종합건설(주)",
-  "title": "보건관리자 (건축공사현장)"
- },
  "incruit:2611280000208": {
-  "why": "인크루트: 없는 공고 (503) — Service Unavailable HTTP Error 503. The service is unavailab",
+  "why": "인크루트 상세가 2번 연속 열리지 않음 (520/503) — 내려간 공고로 봄",
   "at": "2026-12-02",
   "org": "에이치에스화성 주식회사",
   "title": "고양창릉 S-3BL 아파트 현장채용( 보건관리자 )공고"
  },
- "incruit:2611240000001": {
-  "why": "인크루트: 없는 공고 (520) — Web server is returning an unknown error Error code 520 Visi",
-  "at": "2026-12-02",
-  "org": "(주)샤니",
-  "title": "[샤니] 영남샤니 보건관리자 모집"
- },
  "incruit:2610080000009": {
-  "why": "인크루트: 없는 공고 (520) — Web server is returning an unknown error Error code 520 Visi",
+  "why": "인크루트 상세가 2번 연속 열리지 않음 (520/503) — 내려간 공고로 봄",
   "at": "2026-12-02",
   "org": "쿠팡",
   "title": "[쿠팡로지스틱스서비스] 보건관리자 (대전3)"
+ },
+ "work24:55686849": {
+  "why": "고용24 상세에 공고가 2번 연속 안 보임 + 같은 공고 인크루트판도 내려감",
+  "at": "2026-12-02",
+  "org": "에이치에스화성(주)",
+  "title": "[고양창릉 LH 5공구] 건설현장 보건관리자 계약직 채용"
  }
 }
