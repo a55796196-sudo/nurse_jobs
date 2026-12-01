@@ -83,7 +83,52 @@ def open_targets(day: str, today_targets: list[Job]) -> list[Job]:
             continue
         keys.add(j.key)
         out.append(j)
-    return out
+    return dedupe_jobs(out)
+
+
+ROLE_WORDS = ("보험심사", "심사", "보건관리", "산업간호", "CRC", "CRA", "연구", "감염관리", "환자안전", "QPS", "교육전담",
+              "보건교사", "보건", "예방접종", "결핵", "방문", "모자보건", "치매", "간호")
+SOURCE_RANK = {"alio": 0, "gojobs": 0, "sen": 0, "goe": 0, "site": 0, "manual": 0, "kaohn": 1, "work24": 2, "incruit": 2, "nursevillage": 3}
+
+
+def _core_org(o: str) -> str:
+    o = re.sub(r"\(.*?\)|㈜|주식회사|의료법인|재단법인|학교법인|사단법인|\s", "", o or "")
+    return re.sub(r"(병원|의원|보건소)$", r"\1", o)
+
+
+def _toks(t: str) -> set:
+    return {w for w in re.findall(r"[가-힣A-Za-z0-9]{2,}", t or "") if w not in ("채용", "공고", "모집", "간호사", "2026", "2027", "년도")}
+
+
+def _same_posting(a: Job, b: Job) -> bool:
+    oa, ob = _core_org(a.org), _core_org(b.org)
+    same_title = re.sub(r"\W|\[?끌올\]?|D-\d+", "", a.title or "") == re.sub(r"\W|\[?끌올\]?|D-\d+", "", b.title or "")
+    if same_title and oa and (oa in ob or ob in oa):
+        return True   # 같은 공고를 다시 올린 것(마감일만 바뀜)
+    if a.source == b.source and a.source != "nursevillage":
+        return False  # 같은 출처의 다른 공고 번호 = 다른 공고 (예: 대전·세종 따로 뽑는 공고)
+    if (a.deadline or "") != (b.deadline or ""):
+        return False
+    org_ok = bool(oa and ob and (oa in ob or ob in oa))
+    ta, tb = _toks(a.title), _toks(b.title)
+    title_ok = bool(ta and tb) and len(ta & tb) / max(1, min(len(ta), len(tb))) >= 0.6
+    ra = next((w for w in ROLE_WORDS if w in f"{a.job_role}{a.title}"), "")
+    rb = next((w for w in ROLE_WORDS if w in f"{b.job_role}{b.title}"), "")
+    return (org_ok and ra == rb) or (title_ok and (org_ok or ra == rb))
+
+
+def dedupe_jobs(jobs: list[Job]) -> list[Job]:
+    """같은 공고가 여러 출처·여러 날에 수집된 것을 하나로 (블로그 글로 쓴 것 → 공식 출처 → 원문 링크 있는 것 우선)."""
+    posted = load_posted()
+    rank = lambda j: (0 if (j.blog_pick or j.key in posted) else 1, SOURCE_RANK.get(j.source, 2),
+                      1 if "nursevillage.com" in (j.url or "") else 0, "~" if not j.deadline else "".join(chr(200 - ord(c)) for c in j.deadline))
+    out: list[Job] = []
+    for j in sorted(jobs, key=rank):
+        if any(_same_posting(j, k) for k in out):
+            continue
+        out.append(j)
+    order = {id(j): i for i, j in enumerate(jobs)}
+    return sorted(out, key=lambda j: order[id(j)])
 
 
 def backlog(day: str) -> list[Job]:
