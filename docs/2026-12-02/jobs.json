@@ -1654,7 +1654,8 @@
    "source_url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55705983",
    "homepage_url": null,
    "origin_site": "saramin",
-   "summary_page": true
+   "summary_page": true,
+   "apply": "우편 또는 방문 접수 — 강서구보건소 홈페이지 서식 이력서 (www.bsgangseo.go.kr/health)"
   },
   "is_target": true,
   "category": "공공",
@@ -1671,11 +1672,10 @@
    "부산간호사",
    "기간제"
   ],
-  "blog_pick": false,
+  "blog_pick": true,
   "qualifications": [
    "간호사 면허 소지자",
-   "학력: 대학교졸업(4년) 이상",
-   "모집인원: 2명"
+   "학력: 대학교졸업(4년) 이상"
   ],
   "preferred": [
    "국가결핵관리사업 관련 경력자",
@@ -1692,13 +1692,12 @@
   "salary": "월 283만원",
   "work_hours": "주 5일(월~금)",
   "benefits": [
-   "복지포인트 및 명절휴가비 (6개월 이상 근무 시)"
+   "복지포인트 및 명절휴가비 지급 (6개월 이상 근무 시)"
   ],
   "faq": [],
   "intro": "결핵·PPM 경험이 있다면 우대받을 수 있는 부산 보건소 결핵실 기간제 자리입니다. 2명을 뽑고 월 283만 원으로 보건소 기간제 중 높은 편입니다. 접수는 우편·방문만 됩니다.",
   "salary_detail": [
-   "월급 283만 원",
-   "6개월 이상 근무 시 복지포인트 및 명절휴가비 지급"
+   "월급 283만 원"
   ],
   "duties": [
    "국가결핵관리사업 업무 보조",

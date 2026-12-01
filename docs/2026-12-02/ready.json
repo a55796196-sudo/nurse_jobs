@@ -1,9 +1,10 @@
 {
- "reviewed_at": "2026-12-02T02:51+09:00",
+ "reviewed_at": "2026-12-02T02:58+09:00",
  "remaining_issues": [
-  "글5 신촌세브란스병원: 마감일 없음",
-  "글6 삼성서울병원: 원문에 있는데 비어 있음 → 계약기간",
-  "글6 삼성서울병원: 마감일 없음",
+  "글1 부산 강서구보건소: 사람인 원문 미수집 — 직무내용·우대·자격 상세가 빠졌을 가능성 큼 (사용자에게 캡처 요청)",
+  "글6 신촌세브란스병원: 마감일 없음",
+  "글7 삼성서울병원: 원문에 있는데 비어 있음 → 계약기간",
+  "글7 삼성서울병원: 마감일 없음",
   "링크 확인 실패 글1 기장군보건소: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.nursejob.co.kr/recruit/recruit_view.php?r_",
   "링크 확인 실패 글2 부산 강서구보건소: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_",
   "링크 확인 실패 글6 신촌세브란스병원: 페이지에 공고 내용이 안 보임 (링크 확인)"
