@@ -7,7 +7,11 @@ os.makedirs("probe_tmp/out", exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(); ctx = b.new_context(user_agent=UA, locale="ko-KR", accept_downloads=True); pg = ctx.new_page()
     for name, u in PAGES.items():
-        pg.goto(u, wait_until="networkidle", timeout=60000); pg.wait_for_timeout(2000)
+        
+        try:
+            pg.goto(u, wait_until="domcontentloaded", timeout=90000); pg.wait_for_timeout(5000)
+        except Exception as e:
+            print("GOTOFAIL", name, str(e)[:80]); continue
         open(f"probe_tmp/out/{name}.txt", "w").write(" ".join(pg.inner_text("body").split()))
         links = pg.eval_on_selector_all("a", "as=>as.map(a=>[a.innerText.trim().slice(0,80),a.href])")
         k = 0
