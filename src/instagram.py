@@ -156,6 +156,10 @@ def _post(path: str, **params) -> dict:
     import requests
     params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
     r = requests.post(f"{_graph()}/{path}", data=params, timeout=60)
+    # 메타가 알려 주는 한도 사용률(%) 기록 → 요청 수 문제인지 스팸 방지 쪽인지 구분용
+    use = {k: v for k, v in r.headers.items() if k.lower() in ("x-app-usage", "x-business-use-case-usage", "x-ad-account-usage")}
+    if use:
+        print(f"   [한도 사용률] {path.split('/')[-1]}: {use}")
     if r.status_code >= 400:
         if "Application request limit reached" in r.text:
             # '행동이 차단되었습니다' 문구가 같이 와도 계정 상태는 정상(11/30 확인) → 호출한 쪽에서 피드/스토리 따로 쉬게 함
