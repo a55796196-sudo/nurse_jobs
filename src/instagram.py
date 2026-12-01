@@ -35,6 +35,24 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 POSTED = ROOT / "data" / "ig_posted.json"
 COOLDOWN = ROOT / "data" / "ig_cooldown.json"   # 인스타 행동 차단 시 쉬는 기간
+FEED_COOLDOWN = ROOT / "data" / "ig_feed_cooldown.json"   # 피드만 막혔을 때 (스토리는 계속)
+
+
+class LimitHit(Exception):
+    """인스타 앱 호출 한도 응답."""
+
+
+def _rest(feed: bool, why: str, hours: int = 24) -> None:
+    until = (datetime.now(KST) + timedelta(hours=hours)).isoformat(timespec="minutes")
+    (FEED_COOLDOWN if feed else COOLDOWN).write_text(json.dumps({"until": until, "why": why}, ensure_ascii=False), encoding="utf-8")
+    print(f"인스타 호출 한도로 {'피드' if feed else '전체'} 업로드를 {until}까지 쉽니다" + (" (스토리는 계속)" if feed else ""))
+
+
+def _resting(path: Path) -> bool:
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("until", "") > datetime.now(KST).isoformat()
+    except (OSError, ValueError):
+        return False
 KST = timezone(timedelta(hours=9))
 # 계정 보호: 하루 상한 (넘으면 다음 날로)
 FEED_PER_DAY = 2
@@ -140,11 +158,8 @@ def _post(path: str, **params) -> dict:
     r = requests.post(f"{_graph()}/{path}", data=params, timeout=60)
     if r.status_code >= 400:
         if "Application request limit reached" in r.text:
-            # '행동이 차단되었습니다' 문구가 같이 와도 실제로는 앱 호출 한도(계정 상태는 정상, 11/30 확인) → 하루 쉬고 자동 재시도
-            until = (datetime.now(KST) + timedelta(hours=24)).isoformat(timespec="minutes")
-            COOLDOWN.write_text(json.dumps({"until": until, "why": r.text[:300]}, ensure_ascii=False), encoding="utf-8")
-            print(f"인스타 앱 호출 한도에 걸려 {until}까지 업로드를 쉽니다 (요청: {path})")
-            raise SystemExit(0)
+            # '행동이 차단되었습니다' 문구가 같이 와도 계정 상태는 정상(11/30 확인) → 호출한 쪽에서 피드/스토리 따로 쉬게 함
+            raise LimitHit(r.text[:300])
         if any(s in r.text for s in BLOCK_SIGNS):
             # 계정 행동 차단·스팸 의심 → 자동으로 다시 시도하지 않고 멈춘 뒤 사람을 부른다
             COOLDOWN.write_text(json.dumps({"until": "9999-12-31", "blocked": True, "at": datetime.now(KST).isoformat(timespec="minutes"),
@@ -219,7 +234,7 @@ def publish_one(post: dict, dry: bool = False) -> None:
     _wait_container(c["id"])
     try:
         res = _post(f"{ig}/media_publish", creation_id=c["id"])
-    except SystemExit:
+    except (SystemExit, LimitHit):
         # 차단 응답이어도 실제로 올라간 경우가 있어, 기록을 남긴 뒤 멈춘다 (다시 시작할 때 중복 게시 방지)
         import requests
         st = requests.get(f"{_graph()}/{c['id']}", params={"fields": "status_code", "access_token": os.environ["IG_ACCESS_TOKEN"]}, timeout=30).json().get("status_code")
@@ -277,14 +292,22 @@ def main(argv: list[str]) -> None:
         done_today = [k for k, v in _posted().items() if str(v.get("at", "")).startswith(today_s)]
         feed_left = FEED_PER_DAY - sum(1 for k in done_today if "story-" not in k and "remind-" not in k)
         story_left = STORY_PER_DAY - sum(1 for k in done_today if "story-" in k or "remind-" in k)
-        batch = feeds[:min(1, max(0, feed_left))] + stories[:max(0, min(STORY_PER_RUN, story_left))]
+        if _resting(FEED_COOLDOWN):
+            feeds = []
+        batch = stories[:max(0, min(STORY_PER_RUN, story_left))] + feeds[:min(1, max(0, feed_left))]   # 스토리 먼저
         if not batch:
             print(f"오늘 상한 도달 (피드 {FEED_PER_DAY}개·스토리 {STORY_PER_DAY}개) — 나머지는 다음 실행으로")
             return
         for i, p in enumerate(batch):
             if i and not dry:
                 time.sleep(random.randint(90, 180))
-            publish_one(p, dry)
+            try:
+                publish_one(p, dry)
+            except LimitHit as e:
+                if p.get("story"):
+                    _rest(False, str(e))
+                    return
+                _rest(True, str(e))   # 피드만 쉬고 나머지 스토리는 계속
         print(f"남은 피드 {max(0, len(feeds) - 1)}개 / 남은 스토리 {max(0, len(stories) - STORY_PER_RUN)}개")
         return
 
