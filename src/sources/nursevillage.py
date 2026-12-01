@@ -110,6 +110,32 @@ def fetch(scrolls: int = 12, max_detail: int = 30) -> list[Job]:
                 continue
             # 원문: 기관 채용 홈페이지(replaceUrl) → 원래 게시처(sourceUrl) 순. 없으면 널스빌리지 상세
             origin = api.get("replaceUrl") or api.get("sourceUrl") or next((u for u in orig if u and "nursevillage.com" not in u), None)
+            # 원문 본문도 읽어 둠 (널스빌리지 요약은 원문과 다를 때가 있음 — 사용자 확인 12/2).
+            # 네이버 카페는 모바일 주소로 열면 로그인 없이 읽힘. 사람인·잡코리아는 GitHub에서 막혀 실패할 수 있음
+            origin_text = ""
+            if origin:
+                ou = origin
+                m_c = re.search(r"cafe\.naver\.com/ca-fe/cafes/(\d+)/articles/(\d+)", ou)
+                if m_c:
+                    ou = f"https://m.cafe.naver.com/ca-fe/web/cafes/{m_c.group(1)}/articles/{m_c.group(2)}"
+                try:
+                    op = ctx.new_page()
+                    op.goto(ou, wait_until="domcontentloaded", timeout=30000)
+                    op.wait_for_timeout(3000)
+                    parts = []
+                    for fr in op.frames:
+                        try:
+                            parts.append(" ".join(fr.inner_text("body").split()))
+                        except Exception:  # noqa: BLE001
+                            pass
+                    origin_text = max(parts, key=len)[:9000] if parts else ""
+                    op.close()
+                except Exception as e:  # noqa: BLE001
+                    print(f"[nursevillage] 원문 실패 {sid}: {str(e)[:60]}")
+                    try:
+                        op.close()
+                    except Exception:  # noqa: BLE001
+                        pass
             jobs.append(Job(
                 source="nursevillage", source_id=sid, title=title[:150], url=origin or url, org=org,
                 deadline=dl, start_date=api.get("startDate"),
@@ -119,6 +145,7 @@ def fetch(scrolls: int = 12, max_detail: int = 30) -> list[Job]:
                 extra={"site_text": body[:8000], "detail_url": url, "origin_url": origin, "deadline_time": dl_time,
                        "list_text": " · ".join(parts), "source_name": "널스빌리지",
                        "source_url": api.get("sourceUrl"), "homepage_url": api.get("replaceUrl"), "origin_site": api.get("sourceSite"),
+                       "origin_text": origin_text,
                        # 널스빌리지 상세는 원문을 정리한 요약(AI 요약 표기)이므로 원문 링크로 대조
                        "summary_page": "AI 요약" in body},
             ))
