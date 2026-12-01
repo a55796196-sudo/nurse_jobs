@@ -1,0 +1,47 @@
+{
+ "글1 기장군보건소": {
+  "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1238697",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.nursejob.co.kr/recruit/recruit_view.php?r_"
+ },
+ "글2 부산 강서구보건소": {
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55705983",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_"
+ },
+ "글3 대광초등학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115658",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글4 크루솔루션스": {
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50448106",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ },
+ "글5 경산근로자건강센터": {
+  "url": "https://www.kaohn.or.kr/board/bbs81_1/1225",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글6 신촌세브란스병원": {
+  "url": "https://cafe.naver.com/ca-fe/cafes/15621235/articles/378195?menuid=19",
+  "ok": false,
+  "status": 200,
+  "hit": "0/12",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ },
+ "글7 삼성서울병원": {
+  "url": "https://cafe.naver.com/ca-fe/cafes/15621235/articles/378202?menuid=19",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ }
+}
