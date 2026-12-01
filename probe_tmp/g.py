@@ -1,28 +1,23 @@
 import re, os
 from playwright.sync_api import sync_playwright
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-PAGES = {"gijang": "https://www.gijang.go.kr/health/board/view.gijang?boardId=BBS_0000016&menuCd=DOM_000000404001000000&paging=ok&startPage=1&dataSid=251121",
-         "yongsan": "https://www.yongsan.go.kr/health/bbs/B0000114/view.do?nttId=772442&menuNo=300132&pageIndex=1"}
+UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+PAGES = {
+ "cafe_378195": "https://m.cafe.naver.com/ca-fe/web/cafes/15621235/articles/378195?menuid=19",
+ "cafe_378202": "https://m.cafe.naver.com/ca-fe/web/cafes/15621235/articles/378202?menuid=19",
+ "gangseo_search": "https://www.bsgangseo.go.kr/health/board/list.bsgangseo?boardId=BBS_0000058&menuCd=DOM_000000604001000000",
+ "gangseo_main": "https://www.bsgangseo.go.kr/health/index.bsgangseo",
+}
 os.makedirs("probe_tmp/out", exist_ok=True)
 with sync_playwright() as p:
-    b = p.chromium.launch(); ctx = b.new_context(user_agent=UA, locale="ko-KR", accept_downloads=True); pg = ctx.new_page()
+    b = p.chromium.launch(); ctx = b.new_context(user_agent=UA, locale="ko-KR"); pg = ctx.new_page()
     for name, u in PAGES.items():
-        
         try:
-            pg.goto(u, wait_until="domcontentloaded", timeout=90000); pg.wait_for_timeout(5000)
+            pg.goto(u, wait_until="domcontentloaded", timeout=60000); pg.wait_for_timeout(5000)
+            t = " ".join(pg.inner_text("body").split())
+            open(f"probe_tmp/out/{name}.txt", "w").write(t)
+            print("OK", name, pg.url[:80], t[:300])
+            for tx, h in pg.eval_on_selector_all("a", "as=>as.map(a=>[a.innerText.trim().slice(0,60),a.href])"):
+                if re.search(r"결핵|채용|기간제|공고", tx): print("   L", tx, h[:150])
         except Exception as e:
-            print("GOTOFAIL", name, str(e)[:80]); continue
-        open(f"probe_tmp/out/{name}.txt", "w").write(" ".join(pg.inner_text("body").split()))
-        links = pg.eval_on_selector_all("a", "as=>as.map(a=>[a.innerText.trim().slice(0,80),a.href])")
-        k = 0
-        for t, h in links:
-            if re.search(r"download|fileDown|FileDown|atchFile|\.hwp|\.pdf", h, re.I) and "link_2019" not in h:
-                try:
-                    with pg.expect_download(timeout=30000) as dl:
-                        pg.evaluate("h=>{const a=document.createElement('a');a.href=h;document.body.appendChild(a);a.click()}", h)
-                    d = dl.value; k += 1
-                    d.save_as(f"probe_tmp/out/{name}_{k}_{d.suggested_filename}")
-                    print("SAVED", name, d.suggested_filename)
-                except Exception as e:
-                    print("DLFAIL", name, t, h[:120], str(e)[:80])
+            print("FAIL", name, str(e)[:100])
     b.close()
