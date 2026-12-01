@@ -2,6 +2,7 @@
 
 작업실 페이지(GitHub Pages)의 [제목 복사]·[본문 복사] 버튼을 눌러 네이버 글쓰기에 붙여넣고
 썸네일을 맨 위에 넣은 뒤 '저장'(임시저장)까지만 한다. 발행 버튼은 사람이 직접 누른다.
+진행 중 공고 총정리 글만은 다음 날 09:00 예약 발행까지 한다 (실패하면 임시저장으로 남김).
 
 처음 한 번:
     pip install playwright
@@ -33,6 +34,8 @@ from pathlib import Path
 
 # 기본은 임시저장만. 09:00 예약 발행까지 하려면 환경변수 NAVER_AUTO_PUBLISH=1
 AUTO_PUBLISH = os.environ.get("NAVER_AUTO_PUBLISH", "0") == "1"
+# 진행 중 공고 총정리 글은 기본으로 다음 날 09:00 예약 발행 (끄려면 NAVER_AUTO_PUBLISH_SUMMARY=0)
+AUTO_PUBLISH_SUMMARY = os.environ.get("NAVER_AUTO_PUBLISH_SUMMARY", "1") == "1"
 
 BLOG_ID = os.environ.get("NAVER_BLOG_ID", "live_in_fact")
 PAGES = os.environ.get("PAGES_BASE_URL", "https://a55796196-sudo.github.io/nurse_jobs").rstrip("/")
@@ -315,7 +318,8 @@ def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thum
         except Exception:  # noqa: BLE001
             pass
         pub_day = day.split("/")[-1]
-        if AUTO_PUBLISH and cat and pub_day > datetime.now(KST).date().isoformat():
+        is_summary = body_btn.startswith("copyHtml('sb'")
+        if (AUTO_PUBLISH or (is_summary and AUTO_PUBLISH_SUMMARY)) and cat and pub_day > datetime.now(KST).date().isoformat():
             page.bring_to_front()
             if schedule_publish(page, fr, pub_day, cat):
                 _mark(key, title)
