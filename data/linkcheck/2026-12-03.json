@@ -8,10 +8,10 @@
  },
  "글2 강북삼성병원": {
   "url": "https://cafe.naver.com/ca-fe/cafes/15621235/articles/378323?menuid=19",
-  "ok": true,
+  "ok": false,
   "status": 200,
-  "hit": "6/6",
-  "why": ""
+  "hit": "0/6",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
  },
  "글3 동대문구보건소": {
   "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1130421",
@@ -19,11 +19,11 @@
   "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.nursejob.co.kr/recruit/recruit_view.php?r_"
  },
  "글4 국회사무처": {
-  "url": "https://gosi.assembly.go.kr/board/examDetail.do",
-  "ok": false,
-  "status": 404,
-  "hit": "0/7",
-  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+  "url": "https://gosi.assembly.go.kr/board/examList.do",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
  },
  "글5 안양시 만안구보건소": {
   "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K180412612010028&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
