@@ -73,7 +73,8 @@ def _graph() -> str:
     return f"https://{host}/{os.environ.get('IG_GRAPH_VERSION', 'v23.0')}"
 
 
-ROUNDUP_WEEKDAY = 0   # 총정리 피드 올리는 요일 (0=월 … 4=금)
+ROUNDUP_WEEKDAY = 0   # 총정리 피드 올리는 요일 (0=월 … 4=금) — ROUNDUP_DAILY 가 True면 무시
+ROUNDUP_DAILY = True  # 당분간 매일 (마감 임박 공고를 놓치지 않게, 사용자 요청 12/2). 주 1회로 돌리려면 False
 
 
 # ---------- 게시물 목록 ----------
@@ -93,13 +94,13 @@ def _day_posts(day: str) -> list[dict]:
     for p in sorted(d.glob("story-*.jpg")) + sorted(d.glob("remind-*.jpg")):   # 새 공고 → 내일 마감 알림
         out.append({"id": f"{day}/{p.stem}", "images": [p], "caption": "", "story": True})
     rc = sorted(d.glob("roundup-*.jpg"), key=lambda p: int(p.stem.split("-")[1]))
-    # 총정리 피드는 주 1회(월요일)만 — 매일 비슷한 목록이 피드에 쌓이지 않게. 스토리는 매일
+    # 총정리 피드: 지금은 매일(ROUNDUP_DAILY). 끄면 주 1회(월요일). 스토리는 매일
     from datetime import date as _date
     try:   # 요일을 놓친 주는 data/ig_roundup_extra.json 에 날짜를 넣어 그날 올림
         extra = set(json.loads((DOCS.parent / "data" / "ig_roundup_extra.json").read_text(encoding="utf-8")))
     except (OSError, ValueError):
         extra = set()
-    if rc and (_date.fromisoformat(day).weekday() == ROUNDUP_WEEKDAY or day in extra):
+    if rc and (ROUNDUP_DAILY or _date.fromisoformat(day).weekday() == ROUNDUP_WEEKDAY or day in extra):
         cap = (d / "roundup_caption.txt").read_text(encoding="utf-8") if (d / "roundup_caption.txt").exists() else ""
         out.append({"id": f"{day}/roundup", "images": rc, "caption": cap})
     return out
