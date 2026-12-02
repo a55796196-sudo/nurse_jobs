@@ -1,7 +1,8 @@
 {
- "reviewed_at": "2026-12-02T20:35+09:00",
+ "reviewed_at": "2026-12-03T00:59+09:00",
  "remaining_issues": [
-  "글5 삼성서울병원: 마감일 없음",
+  "글4 국회사무처: 마감 시각 17:00이 원문에서 안 보임 — 확인",
+  "글6 삼성서울병원: 마감일 없음",
   "링크 확인 실패 글1 제물포구보건소: 페이지에 공고 내용이 안 보임 (링크 확인)",
   "링크 확인 실패 글2 강북삼성병원: 페이지에 공고 내용이 안 보임 (링크 확인)",
   "링크 확인 실패 글3 동대문구보건소: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.nursejob.co.kr/recruit/recruit_view.php?r_"
