@@ -103,7 +103,7 @@ def open_targets(day: str, today_targets: list[Job]) -> list[Job]:
 
 ROLE_WORDS = ("보험심사", "심사", "보건관리", "산업간호", "CRC", "CRA", "연구", "감염관리", "환자안전", "QPS", "교육전담",
               "보건교사", "보건", "예방접종", "결핵", "방문", "모자보건", "치매", "간호")
-SOURCE_RANK = {"alio": 0, "gojobs": 0, "sen": 0, "goe": 0, "site": 0, "manual": 0, "kaohn": 1, "work24": 2, "incruit": 2, "nursevillage": 3}
+SOURCE_RANK = {"alio": 0, "gojobs": 0, "sen": 0, "goe": 0, "site": 0, "manual": 0, "kaohn": 1, "work24": 2, "incruit": 2, "navercafe": 2, "nursevillage": 3}
 
 
 def _core_org(o: str) -> str:
@@ -179,13 +179,20 @@ def collect() -> Path | None:
         today = (date.fromisoformat(today) + timedelta(days=1)).isoformat()
     seen = load_seen()
     jobs: list[Job] = []
-    from .sources import edu, gojobs, incruit, kaohn, nursevillage, work24
+    from .sources import edu, gojobs, incruit, kaohn, navercafe, nursevillage, work24
     for name, fn in (("alio", alio.fetch), ("saramin", saramin.fetch), ("edu", edu.fetch), ("gojobs", gojobs.fetch), ("work24", work24.fetch),
-                     ("incruit", incruit.fetch), ("nursevillage", nursevillage.fetch), ("kaohn", kaohn.fetch)):
+                     ("incruit", incruit.fetch), ("navercafe", navercafe.fetch), ("nursevillage", nursevillage.fetch), ("kaohn", kaohn.fetch)):
         try:
             jobs += fn()
         except Exception as e:  # 한 출처가 실패해도 나머지는 계속
             print(f"[{name}] 수집 실패: {e}")
+    # 같은 카페 글을 널스빌리지가 옮겨 실은 경우 카페 원문(navercafe)만 남김
+    cafe_ids = {j.source_id for j in jobs if j.source == "navercafe"}
+    seen_cafe = {k.split(":", 1)[1] for k in seen if k.startswith("navercafe:")} if isinstance(seen, (set, dict)) else set()
+    def _nv_cafe_id(j):
+        m = re.search(r"cafes/15621235/articles/(\d+)|cafe\.naver\.com/cracrc/(\d+)", f"{j.url} {(j.extra or {}).get('source_url') or ''}")
+        return (m.group(1) or m.group(2)) if m else None
+    jobs = [j for j in jobs if not (j.source == "nursevillage" and _nv_cafe_id(j) in (cafe_ids | seen_cafe))]
 
     uniq: dict[str, Job] = {}
     titles = set()
