@@ -47,7 +47,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보험심사",
+  "subcategory": "산업간호사/기업",
   "job_role": "보험심사 간호사",
   "summary": "영주적십자병원 정규직 보험심사 간호사 모집(여러 직종 통합 공고). 간호사 면허와 보험심사 업무 가능자 대상. 보건의료정보관리사·보험심사관리사·보험심사평가사 소지자 우대.",
   "requirements": [
@@ -128,7 +128,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "공공기관",
   "job_role": "심사행정사무",
   "summary": "자동차손해배상진흥원 전문직(경력) 계약직 중 심사행정사무 2명. 간호학 등 보건의료 전공 전문학사 이상, 병·의원 1년 이상 근무자 대상.",
   "requirements": [
@@ -747,7 +747,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보험심사",
+  "subcategory": "산업간호사/기업",
   "job_role": "보험심사 간호사",
   "summary": "건국대병원 보험심사팀 계약직 간호사(휴직자 대체, 최대 1년). 월~금 08:30~17:30. 종합병원 보험심사 경력 3년 이상. 12/1 23:59 마감.",
   "requirements": [
@@ -945,7 +945,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보험심사",
+  "subcategory": "산업간호사/기업",
   "job_role": "보험심사 간호사",
   "summary": "건국대병원 보험심사팀 계약직 간호사(최대 1년). 종합병원 보험심사 경력 3년 이상. 12/1 마감.",
   "requirements": [
@@ -1061,7 +1061,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "보건소",
   "job_role": "결핵관리 간호사",
   "summary": "금천구보건소 결핵관리사업 기간제 간호사 1명. 주5일 09:00~18:00, 월 266만 원. 2027.1.11~12.31 근무, 접수 12/3~12/15 18:00.",
   "requirements": [
@@ -1119,7 +1119,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "보건소",
   "job_role": "방문간호사",
   "summary": "제물포구보건소 건강증진과 기간제 간호사. 방문건강관리·AI·IoT 어르신 건강관리 사업, 평일 09:00~18:00. 월 230만~250만 원(면접 후 결정), 12/4 마감.",
   "requirements": [
@@ -1253,7 +1253,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "보건소",
   "job_role": "결핵관리 간호사",
   "summary": "남양주풍양보건소 결핵실 기간제 간호사 1명. 국가결핵관리사업 담당, 주5일 09:00~18:00. 2027.1.4~11.30 근무, 12/5 24:00 이메일 마감.",
   "requirements": [
@@ -1445,7 +1445,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보험심사",
+  "subcategory": "산업간호사/기업",
   "job_role": "심사 간호사",
   "summary": "서울세계로병원 보험심사 간호사 정규직. 월~금 09:00~18:00, 격주 토요 근무, 연봉 3,500만 원(협의). 심사 경력 없어도 지원 가능.",
   "requirements": [
@@ -1695,7 +1695,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "보건소",
   "job_role": "간호사",
   "summary": "금천구보건소 기간제 간호사 3명(방문간호사 2명·AI전담간호사 1명). 주5일 09:00~18:00, 월 279만 원. 경력 1년 이상, 12/2 마감.",
   "requirements": [
@@ -1846,7 +1846,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "보건소",
   "job_role": "예방접종 간호사",
   "summary": "중랑구보건소 예방접종사업 기간제 간호사 1명. 주5일 09:00~18:00, 월 255만 원. 2026.12.14~2027.10.31, 12/2 18:00 마감.",
   "requirements": [

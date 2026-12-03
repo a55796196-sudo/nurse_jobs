@@ -192,7 +192,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보험심사",
+  "subcategory": "산업간호사/기업",
   "job_role": "심사 간호사",
   "summary": "부안효요양병원 심사 간호사 정규직. 주5일 40시간, 경력·학력 무관.",
   "requirements": [
@@ -468,7 +468,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보험심사",
+  "subcategory": "산업간호사/기업",
   "job_role": "보험심사 간호사",
   "summary": "서울적십자병원 보험심사실 정규직 간호사 1명. 보험심사관리사 1급 필수, 12/16 10:00 마감.",
   "requirements": [
@@ -584,7 +584,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "보건소",
   "job_role": "결핵관리 간호사",
   "summary": "부산 강서구보건소 결핵실 기간제 간호사 2명. 주5일 근무, 월 283만 원. 12개월 계약, 12/8 18:00 우편·방문 마감.",
   "requirements": [
@@ -659,7 +659,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "보건소",
   "job_role": "예방접종 간호사",
   "summary": "부산진구보건소 예방접종사업 기간제 간호사 4명. 주5일 09:00~18:00, 일급 101,010원. 2027.1.4부터 4~8개월, 12/14 18:00 마감.",
   "requirements": [
@@ -823,7 +823,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보험심사",
+  "subcategory": "산업간호사/기업",
   "job_role": "보험심사 간호사",
   "summary": "영주적십자병원 정규직 보험심사 간호사 1명. 연봉 4,115만 원 이상, 12/14 마감.",
   "requirements": [
@@ -879,7 +879,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "보건소",
   "job_role": "심뇌혈관 간호사",
   "summary": "기장군보건소 심뇌혈관질환예방관리사업 기간제 간호사 1명. 주5일 09:00~18:00, 일급 98,912원. 자기차량 운행 필수, 12/4 마감.",
   "requirements": [
@@ -1381,7 +1381,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보험심사",
+  "subcategory": "산업간호사/기업",
   "job_role": "보험심사",
   "summary": "대청종합병원 보험심사팀 경력직 정규직. 12/8 마감.",
   "requirements": [
@@ -1493,7 +1493,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "보건소",
   "job_role": "간호사",
   "summary": "기장군보건소 치매안심센터 기간제 간호사 1명. 주5일 09:00~18:00, 월 270만 원(세전). 운전면허 필수, 12/4 17:00 본인 방문접수 마감.",
   "requirements": [
@@ -2083,7 +2083,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "보건소",
   "job_role": "간호사",
   "summary": "함양군 시간선택제 임기제 공무원(마급) 통합건강증진사업 간호사. 접수 12/7~12/8, 자격은 공고문 참조.",
   "requirements": [
@@ -2133,7 +2133,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "보건소",
   "job_role": "예방접종 간호사",
   "summary": "사하구보건소 코로나19 예방접종사업 기간제 간호사 1명. 2027.1.1~9.30, 12/11 18:00 마감.",
   "requirements": [
@@ -2780,7 +2780,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보험심사",
+  "subcategory": "산업간호사/기업",
   "job_role": "심사 간호사",
   "summary": "부안효요양병원 심사 간호사 정규직. 경력·학력 무관.",
   "requirements": [
@@ -3063,7 +3063,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관/공무원",
+  "subcategory": "보건소",
   "job_role": "결핵관리 전담간호사",
   "summary": "기장군보건소 결핵관리 전담간호사 1명. 기간제 2027.1.5~12.31, 월 265만원, 평일 09~18시. 12/10 18시까지 방문접수.",
   "requirements": [

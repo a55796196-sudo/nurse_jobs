@@ -15,15 +15,17 @@ CATEGORIES = {
 }
 
 # 세부 분류 (= 네이버 블로그 카테고리 이름). 값: (색을 정하는 CATEGORIES 키, 썸네일 왼쪽 위 칩 글자)
-# 정하는 순서: ① 직무(보험심사 → 보건관리자·산업간호사 → 임상연구 → 보건교사) → ② 기관(공공 → 공공기관/공무원) → ③ 기타
+# 정하는 순서: ① 직무(보건관리자·산업간호사·보험심사 → 임상연구 → 보건교사) → ② 기관(보건소·지자체 → 공공기관) → ③ 기타
+# (보건관리자·보험심사 공고는 칩만 직무 이름으로 나감 → src/render.py _pal)
 SUBCATEGORIES = {
     "산업간호사/기업": ("기업", "기업"),
-    "보험심사": ("기업", "보험심사"),
-    "공공기관/공무원": ("공공", "공공기관"),
+    "공공기관": ("공공", "공공기관"),
+    "보건소": ("공공", "보건소"),
     "임상연구": ("연구", "임상연구"),
     "보건교사": ("학교", "학교 보건실"),
     "기타": ("기타", "기타"),
 }
+LOCAL_GOV = r"보건소|보건지소|보건진료소|치매안심|정신건강복지|방문건강|[시군구]청|(특별|광역)?시\s*[가-힣]+구$|[가-힣]+[시군]$"
 
 
 def subcat(job: "Job") -> str:
@@ -31,11 +33,16 @@ def subcat(job: "Job") -> str:
     if job.subcategory in SUBCATEGORIES:
         return job.subcategory
     t = " ".join(str(x or "") for x in (job.org, job.title, job.job_role, job.department))
-    if re.search(r"보험심사|심사청구|심사간호|적정성", t) and not re.search(r"심사평가원|국민건강보험공단(?!\s*일산병원)", t):
-        return "보험심사"
-    if re.search(r"보건관리|산업간호|근로자건강센터|산업보건", t):
+    public_hq = re.search(r"심사평가원|국민건강보험공단(?!\s*일산병원)", t)
+    if re.search(r"보건관리|산업간호|근로자건강센터|산업보건", t) or (re.search(r"보험심사|심사청구|심사간호|적정성", t) and not public_hq):
         return "산업간호사/기업"
-    return {"연구": "임상연구", "학교": "보건교사", "공공": "공공기관/공무원", "기업": "산업간호사/기업"}.get(job.category or "", "기타")
+    if job.category == "연구":
+        return "임상연구"
+    if job.category == "학교":
+        return "보건교사"
+    if job.source == "gojobs" or re.search(LOCAL_GOV, job.org.strip()) or re.search(r"보건소|치매안심|정신건강복지", t):
+        return "보건소"
+    return {"공공": "공공기관", "기업": "산업간호사/기업"}.get(job.category or "", "기타")
 
 
 @dataclass
