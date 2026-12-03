@@ -15,14 +15,14 @@
   "why": "열기 실패: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1239743\nCall log:\n"
  },
  "글4 국립중앙의료원": {
-  "url": "https://job.alio.go.kr/recruitview.do?idx=307790",
+  "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274362",
   "ok": false,
-  "why": "열기 실패: Page.goto: Navigation to \"https://job.alio.go.kr/recruitview.do?idx=307790\" is interrupted by another navigation to \"chr"
+  "why": "열기 실패: Page.goto: Navigation to \"https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274362\" is inte"
  },
  "글5 국립중앙의료원": {
-  "url": "https://job.alio.go.kr/recruitview.do?idx=307780",
+  "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274353",
   "ok": false,
-  "why": "열기 실패: Page.goto: Navigation to \"https://job.alio.go.kr/recruitview.do?idx=307780\" is interrupted by another navigation to \"htt"
+  "why": "열기 실패: Page.goto: Navigation to \"https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274353\" is inte"
  },
  "글6 서울대학교병원 종양A팀": {
   "url": "https://cafe.naver.com/ca-fe/cafes/15621235/articles/378507?menuid=19",
