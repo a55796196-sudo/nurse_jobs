@@ -11,7 +11,7 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
-from .models import Job
+from .models import Job, subcat
 from .render import d_label
 
 BLOG_ID = "live_in_fact"
@@ -39,14 +39,12 @@ def ig_cta_html(center: bool = False, day: str | None = None) -> str:
 
 AUTHOR = "리브"
 
-# 블로그 카테고리 (네이버 블로그에 만든 이름과 같아야 함)
-BLOG_CATEGORY = {
-    "공공": "탈임상 채용공고 > 공공기관·공무원",
-    "학교": "탈임상 채용공고 > 보건교사",
-    "기업": "탈임상 채용공고 > 산업간호사·기업",
-    "연구": "탈임상 채용공고 > 임상연구",
-    "기타": "탈임상 채용공고 > 기타",
-}
+# 블로그 카테고리 (네이버 블로그에 만든 이름과 같아야 함): "탈임상 채용공고 > 세부 분류"
+BLOG_PARENT = "탈임상 채용공고"
+
+
+def blog_category(job: Job) -> str:
+    return f"{BLOG_PARENT} > {subcat(job)}"
 
 
 def _e(s) -> str:
@@ -199,7 +197,9 @@ def blog_tags(job: Job) -> list[str]:
         t = t.replace(" ", "").lstrip("#")
         if t and t not in tags:
             tags.append(t)
-    for t in ("간호사이직", "공공기관채용" if job.category == "공공" else "", "보건교사채용" if job.category == "학교" else ""):
+    extra = {"공공기관": "공공기관채용", "보건소/지자체": "보건소채용", "보건교사": "보건교사채용", "보험심사": "보험심사간호사",
+             "보건관리자": "보건관리자채용", "임상연구": "임상연구간호사"}.get(subcat(job), "")
+    for t in ("간호사이직", extra):
         if t and t not in tags:
             tags.append(t)
     return tags[:10]
@@ -314,7 +314,8 @@ def picks(jobs: list[Job]) -> list[Job]:
 
 # ---------- 매일 '진행 중 공고 전체 정리' 글 (주간 채용 총정리 카테고리) ----------
 SUMMARY_CATEGORY = "주간 채용 총정리"
-CAT_ORDER = [("기업", "🏭 산업간호사·기업"), ("공공", "🏛️ 공공기관·공기업"), ("연구", "🔬 임상연구"), ("학교", "🏫 보건교사·학교 보건실"), ("기타", "🌏 기타")]
+CAT_ORDER = [("보건관리자", "🏭 보건관리자·산업간호사"), ("보험심사", "📑 보험심사"), ("임상연구", "🔬 임상연구"),
+             ("공공기관", "🏛️ 공공기관"), ("보건소/지자체", "🏥 보건소·지자체"), ("보건교사", "🏫 보건교사·학교 보건실"), ("기타", "🌏 기타")]
 
 
 def summary_title(jobs: list[Job], today: date) -> str:
@@ -385,7 +386,7 @@ def summary_html(jobs: list[Job], today: date) -> str:
            + (f" <b>3일 안에 마감</b>되는 공고는 <b>{len(soon)}건</b>입니다." if soon else "") + "</p>",
            "<p>🆕 새로 올라온 공고 · 고용: 정규(정규직·무기계약직) / 비정규(계약·기간제 등)<br>📝 누르면 블로그 정리글 · 기관명을 누르면 공고 원문</p><p>&nbsp;</p>"]
     for cat, name in CAT_ORDER:
-        group = [j for j in jobs if j.category == cat]
+        group = [j for j in jobs if subcat(j) == cat]
         if not group:
             continue
         out.append(f"<h2>{name} ({len(group)}건)</h2>")

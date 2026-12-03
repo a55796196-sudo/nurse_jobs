@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .models import CATEGORIES, Job
 from .render import d_day
-from .blog import BLOG_CATEGORY, SUMMARY_CATEGORY, _emp, _org, blog_tags, picks, post_html, post_title, summary_html, summary_title
+from .blog import SUMMARY_CATEGORY, blog_category, _emp, _org, blog_tags, picks, post_html, post_title, summary_html, summary_title
 from .render import blog_thumb, summary_thumb, thumb
 
 STYLE = """
@@ -180,7 +180,7 @@ def build_day(jobs: list[Job], today: date, docs: Path, card_paths: list[list[Pa
         blog_thumb(j, post_day or today).save(day_dir / f"thumb-{n:02d}.png")  # 인스타 표지와 같은 색·형광펜
         tags = " ".join("#" + t for t in blog_tags(j))
         posts.append(f"""<div class="box"><div class="row"><b>글 {n}. {_e(j.org)} · {_e(j.job_role)}</b>
-<span class="muted">카테고리: <span id="ct{n}">{_e(BLOG_CATEGORY.get(j.category or '', '탈임상 채용공고'))}</span></span></div>
+<span class="muted">카테고리: <span id="ct{n}">{_e(blog_category(j))}</span></span></div>
 <pre id="pl{n}" style="display:none">{_e(place_query(j))}</pre>
 <div class="row" style="margin-top:8px"><pre id="pt{n}" style="flex:1;margin:0">{_e(post_title(j))}</pre>
 <button onclick="copyText('pt{n}',this)">제목 복사</button></div>

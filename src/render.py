@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .models import CATEGORIES, Job
+from .models import CATEGORIES, SUBCATEGORIES, Job, subcat
 
 W, H = 1080, 1350
 PAD = 80
@@ -30,7 +30,6 @@ LINE = "#E8E3D3"
 MARK = "#FFE24D"   # 형광펜
 RED = "#F03E3E"    # 마감 임박
 
-CAT_LABEL = {"공공": "공공기관", "학교": "학교", "기업": "기업", "연구": "연구"}
 
 _cache: dict = {}
 
@@ -153,7 +152,7 @@ def cover(jobs: list[Job], today: date, total: int) -> Image.Image:
 def job_card(job: Job, today: date, idx: int, total: int) -> Image.Image:
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    _header(d, f"{idx - 1:02d}  {CAT_LABEL.get(job.category or '', '기타')}", f"{idx} / {total}")
+    _header(d, f"{idx - 1:02d}  {subcat(job)}", f"{idx} / {total}")
 
     # 기관명 + 직무명(형광펜)
     y = 190
@@ -321,6 +320,15 @@ IG_PAL = {
     "학교": ("#DDF0E6", "#B8E6CF", "#2E9E6E", "학교 보건실"),
     "기타": ("#EEEBE4", "#DCD5C8", "#857760", "기타"),
 }
+
+
+def _pal(job: Job) -> tuple:
+    """(배경, 무늬, 강조색, 칩 글자): 색은 큰 분류(공공=노랑 등), 칩 글자는 세부 분류(보건소/지자체·공공기관 등)."""
+    sc = subcat(job)
+    bg, mark, pt, _ = IG_PAL.get(SUBCATEGORIES.get(sc) or job.category or "기타", IG_PAL["기타"])
+    return bg, mark, pt, sc
+
+
 SUMMARY_PAL = ("#E6E3FA", "#CFC7FF", "#6C5CE0")  # 총정리 글 전용 보라
 IG_SOURCE = {"alio": "잡알리오", "sen": "서울시교육청 교육일자리포털", "goe": "경기도교육청 구인정보",
              "gojobs": "나라일터", "konect": "KoNECT 구인게시판", "work24": "고용24", "incruit": "인크루트", "nursevillage": "널스빌리지", "kaohn": "직업건강협회", "hongseong": "홍성군 고시공고", "site": "기관 채용 홈페이지", "saramin": "사람인"}
@@ -375,7 +383,7 @@ def ig_post(job: Job, today: date, h: int = H) -> Image.Image:
     """h=1350 인스타 표지, h=1080 블로그 썸네일(정사각형)."""
     sq = h < H
     from .blog import _emp, _org  # 순환 import 방지
-    bg, mark, pt, lab = IG_PAL.get(job.category or "기타", IG_PAL["기타"])
+    bg, mark, pt, lab = _pal(job)
     role = job.job_role or ""
     emp = "" if "강사" in role else _emp(job)
     segs = [_org(job), job.department or "", " ".join(f"{role} {emp if emp not in role else ''} 채용".split())]
@@ -445,7 +453,7 @@ def ig_posts(jobs: list[Job], today: date, out_dir: Path) -> list[list[Path]]:
 
 # ---------- 인스타 상세 장 (표지 뒤에 넘겨보는 장) ----------
 def _ig_frame(job: Job):
-    bg, mark, pt, lab = IG_PAL.get(job.category or "기타", IG_PAL["기타"])
+    bg, mark, pt, lab = _pal(job)
     img = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(img)
     for i in range(0, W + 80, 120):
@@ -564,7 +572,7 @@ def blog_thumb(job: Job, today: date) -> Image.Image:
     """블로그 목록용 정사각형 썸네일: 인스타 표지와 같은 색·형광펜, 목록 크기에서도 읽히게 제목을 크게."""
     from .blog import _emp, _org
     S = 1080
-    bg, mark, pt, lab = IG_PAL.get(job.category or "기타", IG_PAL["기타"])
+    bg, mark, pt, lab = _pal(job)
     role = job.job_role or ""
     emp = "" if "강사" in role else _emp(job)
     segs = [s for s in (_org(job), job.department or "", " ".join(f"{role} {emp if emp not in role else ''} 채용".split())) if s]
@@ -661,7 +669,7 @@ def summary_thumb(today: date, total: int, counts: list[tuple[str, int]], soon: 
 
 # ---------- 인스타 스토리 (공고 1개 = 스토리 1장, 1080x1920) ----------
 def ig_story(job: Job, today: date, header: str = "오늘의 탈임상 공고") -> Image.Image:
-    bg, mark, pt, lab = IG_PAL.get(job.category or "기타", IG_PAL["기타"])
+    bg, mark, pt, lab = _pal(job)
     img = Image.new("RGB", (W, 1920), bg)
     d = ImageDraw.Draw(img)
     for i in range(0, W + 80, 120):
@@ -750,7 +758,7 @@ def roundup_cards(jobs: list[Job], today: date, per_page: int = 8, max_pages: in
                 y += HEAD
                 continue
             j = it[1]
-            c = IG_PAL.get(j.category or "기타", IG_PAL["기타"])
+            c = _pal(j)
             left = (date.fromisoformat(j.deadline) - today).days if j.deadline else None
             dd = ("D-DAY" if left == 0 else f"D-{left}") if left is not None else "상시"
             urgent = left is not None and left <= 3

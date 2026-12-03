@@ -47,6 +47,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -119,6 +120,7 @@
   },
   "is_target": true,
   "category": "공공",
+  "subcategory": "공공기관",
   "job_role": "재난심리 사무직",
   "summary": "대한적십자사 대전세종지사 2027년 사무직(재난심리직무, 세종 근무). 간호사 면허 소지자도 필수자격 충족, 12월 8일 마감.",
   "requirements": [
@@ -198,6 +200,7 @@
   },
   "is_target": true,
   "category": "공공",
+  "subcategory": "공공기관",
   "job_role": "재난심리 사무직",
   "summary": "대한적십자사 대전세종지사 2027년 사무직(재난심리직무, 대전 근무). 간호사 면허 소지자도 필수자격 충족, 12월 8일 마감.",
   "requirements": [
@@ -277,6 +280,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -349,6 +353,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -421,6 +426,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -468,6 +474,7 @@
   },
   "is_target": true,
   "category": "학교",
+  "subcategory": "보건교사",
   "job_role": "보건교사",
   "summary": "수원 연성초등학교 기간제 보건교사 1명(2026.12.1~2027.11.30, 1년). 주 40시간, 11월 25일 12:00 접수 마감.",
   "requirements": [
@@ -540,6 +547,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "환영철강공업 무기계약직 보건관리자(간호사). 충남 당진, 월 311~328만원, 주5일 08:30~18:00, 경력무관.",
   "requirements": [
@@ -613,6 +621,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "에스지씨이앤씨 국내 건설현장 보건관리자 신입·경력 모집. 간호사·인간공학기사·산업위생관리기사 중 1개 필수, 전국 현장 근무.",
   "requirements": [
@@ -682,6 +691,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "HDC현대산업개발 보건관리자 육아휴직 대체 채용. 서울 용산구, 신입·경력, 학력무관, 11월 29일 마감.",
   "requirements": [
@@ -736,6 +746,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "GS건설 대전 문화자이APT 현장 보건관리자 경력사원 채용. 경력 1년 이상, 학력무관.",
   "requirements": [
@@ -791,6 +802,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "라온건설 건축현장 보건관리자(계약직). 용인·대전 현장, 초대졸 이상 관련학과·관련 자격증 필수. 사원 초임 연봉 현장 기준 5,863만원 공개.",
   "requirements": [
@@ -873,6 +885,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRA",
   "summary": "디알리서치 CRA 경력직 1명. 정규직(수습 3개월), 서울 송파구 주 5일 08:30~17:30. CRA 경력 2년 이상, 간호학 등 전공 우대. 12월 22일 마감.",
   "requirements": [
@@ -952,6 +965,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRA",
   "summary": "제이앤파트너즈코리아(헤드헌팅) 국내 Top CRO CRA 모집. CRA 경력 2~6년, Oncology 모니터링 경력 우대, 정규직.",
   "requirements": [
@@ -1006,6 +1020,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRA",
   "summary": "휴엘리서치 CRO CRA 채용. 경기 성남 분당, 경력 2년 이상, 학력무관.",
   "requirements": [
@@ -1059,6 +1074,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRA",
   "summary": "클립스비엔씨 LPS CRA 경력 채용. 서울 마포구, 경력 1년 이상, 4년제 대졸, 채용 시 마감.",
   "requirements": [
@@ -1114,6 +1130,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRA",
   "summary": "국내 CRO 의약품 CRA(헤드헌팅). 모니터링 1년 이상(CRO 출신), 서울 본사(재택 협의), 학사 이상 전공무관.",
   "requirements": [
@@ -1168,6 +1185,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRA",
   "summary": "제이인츠바이오 임상팀 CRA·Sr. CRA 경력사원 모집. 서울 성동구, 경력 2년 이상, 4년제 대졸.",
   "requirements": [
@@ -1222,6 +1240,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRA",
   "summary": "클립스비엔씨 임상 PM·CRA 경력 채용. 서울 마포구, 경력 1년 이상, 4년제 대졸.",
   "requirements": [
@@ -1276,6 +1295,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "임상연구원",
   "summary": "의료 AI 기업 빔웍스 임상연구팀 임상연구원 채용. 대구, 경력무관·고졸 이상. 12월 20일 마감, 상세는 원문 확인.",
   "requirements": [
@@ -1330,6 +1350,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "임상연구관리 사무원",
   "summary": "강남세브란스병원 임상연구관리실 사무원(계약직). 서울 강남구 주 5일, 전공·경력 무관 전문대졸 이상. 12월 17일 마감.",
   "requirements": [
@@ -1384,6 +1405,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "의료기기 임상연구",
   "summary": "메디코아 의료기기 임상연구팀 신입·경력 채용. 경기 하남시, 전문대졸 이상. 2027년 1월 12일 마감, 상세는 원문 확인.",
   "requirements": [
@@ -1441,6 +1463,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "임상시험 간호사",
   "summary": "순천향대 서울병원 임상시험지원팀 계약직 간호사. 임상시험 대상자 등록·이상사례 보고·과제 관리 담당. 간호사 면허와 임상시험종사자(CRC) 교육 이수가 필수이며, 11월 25일 13:00 마감.",
   "requirements": [
@@ -1509,6 +1532,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사",
   "summary": "BHS한서병원 보험심사팀 간호사(휴직대체). 부산 수영구, 경력 1년 이상, 주5일, 채용 시 마감.",
   "requirements": [
@@ -1562,6 +1586,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRC",
   "summary": "노바씨알 SMO CRC·CRA 경력자 모집. 정규직(수습 3개월), 연봉 3,400~5,000만원, 간호사 면허 우대.",
   "requirements": [
@@ -1636,6 +1661,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -1680,6 +1706,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRA",
   "summary": "한국아스트라제네카(Alexion) CRA 계약직. 서울 송파구, CRA 모니터링 경력 1년 이상, 생명과학 등 관련 전공 학사.",
   "requirements": [
@@ -1733,6 +1760,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "임상운영",
   "summary": "글로벌 바이오의약품사 임상운영(Clinical Operations) 경력 9년 이상(헤드헌팅). 인천, 정규직, 간호학 등 관련 전공 우대.",
   "requirements": [
@@ -1786,6 +1814,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "한국지엠 GMTCK 보건관리자. 인천 부평구, 경력 2년 이상, 대졸 이상, 계약직 등.",
   "requirements": [
@@ -1838,6 +1867,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "에어프레미아 보건관리자(육아휴직 대체, 계약직). 서울 강서구, 경력 3년 이상, 학력무관.",
   "requirements": [
@@ -1890,6 +1920,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "샤니 영남샤니 보건관리자 정규직. 대구 달성군, 경력 2년 이상, 대졸 이상, 11월 29일 마감.",
   "requirements": [
@@ -1942,6 +1973,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "샤니 대구공장 보건관리자 정규직. 대구 달성군, 경력 2년 이상, 대졸, 11월 25일 마감.",
   "requirements": [
@@ -1994,6 +2026,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "쿠팡로지스틱스서비스 대전3 보건관리자 정규직. 경력 1년 이상, 대졸 이상, 채용 시 마감.",
   "requirements": [
@@ -2046,6 +2079,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "한미기술 본사 보건관리자 계약직. 서울 강남구, 경력 1년 이상, 학력무관, 12월 31일 마감.",
   "requirements": [
@@ -2099,6 +2133,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "쿠팡로지스틱스서비스 안산1 보건관리자 계약직. 간호사는 산업보건관리자 경력 1년 이상이면 지원 가능.",
   "requirements": [
@@ -2151,6 +2186,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": "보건관리자",
   "summary": "한국제지 울산공장 보건관리자(산업간호사) 육아휴직 대체 계약직(2026.12.1~2028.4.4). 간호사 면허, 경력 2년 이상, 주5일 08:30~17:30.",
   "requirements": [
@@ -2203,6 +2239,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -2247,6 +2284,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사",
   "summary": "청주삼성병원 심사과 심사·청구 정규직. 주 5일 08:30~17:30, 연봉 3,000만원 이상, 경력 1년 이상. 의/약학계열·보건행정 자격증 우대.",
   "requirements": [
@@ -2300,6 +2338,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -2344,6 +2383,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],

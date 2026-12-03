@@ -122,7 +122,8 @@ def sync_instagram() -> int:
 
 
 # ---------- 네이버 블로그 ----------
-JOB_LEAVES = ("공공기관·공무원", "보건교사", "산업간호사·기업", "임상연구", "기타", "탈임상 채용공고")   # src/blog.py BLOG_CATEGORY
+JOB_LEAVES = ("보건관리자", "보험심사", "임상연구", "공공기관", "보건소/지자체", "보건교사", "기타", "탈임상 채용공고",
+              "공공기관·공무원", "공공기관/공무원", "산업간호사·기업", "산업간호사/기업")   # src/models.py SUBCATEGORIES (+예전 이름)
 
 
 def _blog_kind(title: str, category: str) -> str:

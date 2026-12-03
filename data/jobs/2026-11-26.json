@@ -47,6 +47,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -92,6 +93,7 @@
   },
   "is_target": true,
   "category": "학교",
+  "subcategory": "보건교사",
   "job_role": "보건교사",
   "summary": "화성 동탄 세정초 기간제 보건교사 1명(채용 시~2027.1.5). 11월 27일 10:00 이메일 마감.",
   "requirements": [
@@ -145,6 +147,7 @@
   },
   "is_target": true,
   "category": "공공",
+  "subcategory": "보건소/지자체",
   "job_role": "정신건강간호사",
   "summary": "영암군 정신건강복지센터 자살예방사업 기간제 2명(2027.1.1~12.31). 정신건강간호사 등 정신건강전문요원 자격 필요, 11월 27일 마감.",
   "requirements": [
@@ -219,6 +222,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -263,6 +267,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRC",
   "summary": "김포우리병원 임상연구팀 CRC 간호사. 계약직 12개월(정규직 전환 검토), 경력무관, 11월 29일 마감.",
   "requirements": [
@@ -315,6 +320,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -362,6 +368,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "임상운영",
   "summary": "글로벌 바이오의약품사 임상운영(Clinical Operations) 경력 9년 이상(헤드헌팅). 인천, 정규직, 간호학 등 관련 전공 우대.",
   "requirements": [
@@ -430,6 +437,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": "보건관리자",
   "summary": "한국지엠 GMTCK 보건관리자. 인천 부평구, 경력 2년 이상, 대졸 이상, 계약직 등.",
   "requirements": [
@@ -482,6 +490,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "에어프레미아 보건관리자(육아휴직 대체, 계약직). 서울 강서구, 경력 3년 이상, 학력무관.",
   "requirements": [
@@ -549,6 +558,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "쿠팡로지스틱스서비스 안산1 보건관리자 계약직. 간호사는 산업보건관리자 경력 1년 이상이면 지원 가능.",
   "requirements": [
@@ -615,6 +625,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "임상시험 QC",
   "summary": "건강기능식품·의약품 CRO 네오뉴트라 QC팀 정규직(수습 3개월). 서울 종로, 주 5일 09~18시. 간호학 등 전공, CRA·임상시험 경력 1년 이상. 11월 30일 마감.",
   "requirements": [

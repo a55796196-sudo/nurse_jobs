@@ -20,6 +20,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": "보험심사",
   "summary": "청주삼성병원 심사과 정규직. 심사·청구·행정업무, 주 5일 08:30~17:30, 연봉 3,000만원 이상. 경력 1년 이상, 의/약학계열 우대. 채용 시 마감.",
   "requirements": [
@@ -114,6 +115,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -186,6 +188,7 @@
   },
   "is_target": true,
   "category": "공공",
+  "subcategory": "공공기관",
   "job_role": "재난심리 사무직",
   "summary": "대한적십자사 대전세종지사 2027년 사무직(재난심리직무, 세종 근무). 간호사 면허 소지자도 필수자격 충족, 12월 8일 마감.",
   "requirements": [
@@ -265,6 +268,7 @@
   },
   "is_target": true,
   "category": "공공",
+  "subcategory": "공공기관",
   "job_role": "재난심리 사무직",
   "summary": "대한적십자사 대전세종지사 2027년 사무직(재난심리직무, 대전 근무). 간호사 면허 소지자도 필수자격 충족, 12월 8일 마감.",
   "requirements": [
@@ -317,6 +321,7 @@
   },
   "is_target": true,
   "category": "학교",
+  "subcategory": "보건교사",
   "job_role": "보건교사",
   "summary": "화성 동탄 세정초등학교 기간제 보건교사 1명(채용 시~2027.1.5, 전일제). 11월 27일까지 이메일 접수.",
   "requirements": [
@@ -385,6 +390,7 @@
   },
   "is_target": true,
   "category": "학교",
+  "subcategory": "보건교사",
   "job_role": "보건교사",
   "summary": "수원 연성초 기간제 보건교사 1명(2026.12.1~2027.11.30). 오늘(11월 25일) 12:00 접수 마감.",
   "requirements": [
@@ -434,6 +440,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -480,6 +487,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "ASE코리아 파주 반도체 사업장 보건관리자 경력 정규직(오퍼레이터·배관실과 함께 모집). 12월 3일 마감.",
   "requirements": [
@@ -533,6 +541,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "삼호개발 영동대로 지하 복합개발 건설현장 보건관리자. 서울 강남구 삼성역 인근, 경력무관·학력무관, 계약직 후 정규직 전환 검토.",
   "requirements": [
@@ -591,6 +600,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "에이치에스화성 부산 범천동 주상복합 현장 보건관리자. 경력 2년 이상, 전문대졸 이상, 계약직 후 정규직 전환 검토.",
   "requirements": [
@@ -658,6 +668,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "산업보건 간호사",
   "summary": "인천 나은병원 산업보건전문관리실 간호사 모집. 경력 1년 이상, 4년제 대졸, 주5일.",
   "requirements": [
@@ -720,6 +731,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRC 간호사",
   "summary": "김포우리병원 임상연구팀 CRC 1명. 1년 계약직(정규직 전환 검토), 월~금 08:30~17:30 중심이나 임상연구 시 3교대·주말근무 가능. 간호사 면허(IV 가능) 필수.",
   "requirements": [
@@ -801,6 +813,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRA",
   "summary": "엠바이오 정규직 CRA 경력 채용. 서울 서초구, 경력 2년 이상, 4년제 대졸, 주5일.",
   "requirements": [
@@ -860,6 +873,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRA",
   "summary": "국내 CRO 의약품 CRA(헤드헌팅). 모니터링 1년 이상(CRO 출신), 서울 본사(재택 협의), 학사 이상 전공무관.",
   "requirements": [
@@ -912,6 +926,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "HDC현대산업개발 본사(서울 용산) 보건관리자 육아휴직 대체 계약직(1년 3개월). 건설업 보건관리 경력 4년 이상, 법정 선임자격 필수.",
   "requirements": [

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, asdict
 from typing import Optional
+import re
 
 # 탈임상 카테고리 (순서 = 화면·정리글에 나오는 순서, 주된 관심사가 위)
 CATEGORIES = {
@@ -12,6 +13,38 @@ CATEGORIES = {
     "학교": {"emoji": "🏫", "color": "#2E9E6E", "desc": "보건교사·학교 보건실"},
     "기타": {"emoji": "🌏", "color": "#6C5CE0", "desc": "미군부대 등 위 4개에 안 맞는 비임상"},
 }
+
+# 세부 분류 (= 네이버 블로그 카테고리 이름, 썸네일 왼쪽 위 칩). 값은 색을 정하는 CATEGORIES 키.
+# 정하는 순서: ① 직무(보건관리자·보험심사·임상연구·보건교사) → ② 기관(보건소/지자체 → 공공기관) → ③ 기타
+SUBCATEGORIES = {
+    "보건관리자": "기업",
+    "보험심사": "기업",
+    "임상연구": "연구",
+    "보건교사": "학교",
+    "보건소/지자체": "공공",
+    "공공기관": "공공",
+    "기타": "기타",
+}
+
+
+def subcat(job: "Job") -> str:
+    """세부 분류. 저장된 값이 없으면(예전 공고) 직무 → 기관 순서로 추정."""
+    if job.subcategory in SUBCATEGORIES:
+        return job.subcategory
+    t = " ".join(str(x or "") for x in (job.org, job.title, job.job_role, job.department))
+    if re.search(r"보건관리|산업간호|근로자건강센터|산업보건", t):
+        return "보건관리자"
+    if re.search(r"보험심사|심사청구|심사간호|적정성", t) and not re.search(r"심사평가원|국민건강보험공단(?!\s*일산병원)", t):
+        return "보험심사"
+    if job.category == "연구":
+        return "임상연구"
+    if job.category == "학교":
+        return "보건교사"
+    if job.source == "gojobs" or re.search(r"보건소|보건지소|치매안심|정신건강복지|방문건강|[시군구]청\b|(특별|광역)?시 [가-힣]+구$|[가-힣]+[시군]$", t):
+        return "보건소/지자체" if job.category == "공공" or job.source == "gojobs" else "기타"
+    if job.category == "공공":
+        return "공공기관"
+    return "기타"
 
 
 @dataclass
@@ -30,7 +63,8 @@ class Job:
 
     # AI 분류 결과
     is_target: Optional[bool] = None     # 간호사 대상 탈임상 공고인가
-    category: Optional[str] = None       # CATEGORIES 키
+    category: Optional[str] = None       # CATEGORIES 키 (색). subcategory 의 상위 분류와 같아야 함
+    subcategory: Optional[str] = None    # SUBCATEGORIES 키 (블로그 카테고리·칩 이름)
     job_role: Optional[str] = None       # 예: 산업간호사, CRC, 간호직 공무원
     summary: Optional[str] = None        # 2~3문장 한국어 요약
     requirements: list[str] = field(default_factory=list)  # 핵심 자격요건

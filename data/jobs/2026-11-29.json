@@ -19,6 +19,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -68,6 +69,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRC",
   "summary": "인제대 산학협력단 소속 부산백병원 임상약리학과 CRC. 주5일 08:00~17:00, 연 15회 내외 시간외·휴일 근무(수당 지급). CRC 경력자, 채혈·IV 능숙자 대상.",
   "requirements": [
@@ -151,6 +153,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "연구간호사(CRC)",
   "summary": "서울아산병원 종양내과 폐암팀 연구간호사(CRC). 월~금 09:00~17:00, 1년차 월 260만~270만 원(세전, 식대 별도). 신규 CRC 지원 가능, 4대보험 미적용.",
   "requirements": [
@@ -235,6 +238,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "인천 한림병원 산업안전보건팀 보건관리자. 주5일 08:30~17:30, 신입 지원 가능. 1년 근무 후 평가로 정규직 전환 가능, 12/11 마감(조기마감 가능).",
   "requirements": [
@@ -315,6 +319,7 @@
   },
   "is_target": true,
   "category": "공공",
+  "subcategory": "보건소/지자체",
   "job_role": "모자보건 보조",
   "summary": "금정구보건소 모자보건실 난임부부 지원사업 기간제 1명(7개월). 시급 12,171원, 간호사 면허 우대. 12/3 18:00 마감.",
   "requirements": [
@@ -372,6 +377,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRA",
   "summary": "서울대병원 신경과 개인교수연구실(CMA Research) CRA 정규직 1명. 다기관 IIT 운영·모니터링, 주5일 09:00~18:00 선택근로제. CRC 경력·CRA 교육 이수자, 12/27 마감.",
   "requirements": [
@@ -460,6 +466,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -509,6 +516,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "CRA",
   "summary": "서울대병원 신경과 개인교수연구실(CMA Research) CRA 정규직. 다기관 IIT 운영·모니터링, 선택근로제. 간호학 등 전공, CRA 교육 이수자. 12/27 마감.",
   "requirements": [
@@ -565,7 +573,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "심사 간호사",
   "summary": "광주 남구 김용욱정형외과의원 심사과 정규직. 주5일 09:00~17:30, 4년제 대졸 이상 경력자. 12/27 마감.",
   "requirements": [
@@ -623,6 +632,7 @@
   },
   "is_target": true,
   "category": "공공",
+  "subcategory": "보건소/지자체",
   "job_role": "모자보건 보조",
   "summary": "부산 북구보건소 가족보건팀 기간제 보조인력 1명(2027.1~4월). 주5일 09:00~18:00, 월 230만 원 이상. 간호사·사회복지사 우대.",
   "requirements": [
@@ -680,6 +690,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "연구간호사(CRC)",
   "summary": "강남성심병원 임상시험센터 정규직 간호사. 임상시험 코디네이터 교육 수료 간호사 대상, 12/6 마감.",
   "requirements": [
@@ -737,6 +748,7 @@
   },
   "is_target": true,
   "category": "학교",
+  "subcategory": "보건교사",
   "job_role": "보건 시간강사",
   "summary": "번동중학교 보건 시간강사 1명(경조사휴가 대체). 2026.12.28~2027.1.4 하루 8시간, 시간당 20,000원. 보건 교원자격증 필요, 11/30 마감.",
   "requirements": [
@@ -805,6 +817,7 @@
   },
   "is_target": true,
   "category": "학교",
+  "subcategory": "보건교사",
   "job_role": "보건교사",
   "summary": "서울언북초 보건 기간제교사 1명. 2026.12.7~2027.1.7 전일제(08:30~16:30), 호봉 봉급(고정급). 보건교사 자격증 필요, 11/30 15:00 이메일 마감.",
   "requirements": [
@@ -872,6 +885,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "울산 북구 대원종합관리 보건관리자(시간제, 주 25시간). 주5일 13:00~18:00, 월 140만 원. 3개월 계약 후 상용직 전환 검토.",
   "requirements": [
@@ -926,6 +940,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "기아 AutoLand광명 보건관리자 간호사 계약직. 12/4 마감, 상세 조건은 원문 확인.",
   "requirements": [
@@ -979,6 +994,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "에이치에스화성 고양창릉 LH 5공구 건설현장 보건관리자 계약직. 경력 2년, 전문대졸 이상. 12/27 마감.",
   "requirements": [
@@ -1033,6 +1049,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "현대백화점 목동점 간호사(보건관리자) 유기계약직. 월~금 10:00~19:00, 연봉 3,100만 원. 경력·학력 무관, 1/26 마감.",
   "requirements": [
@@ -1087,6 +1104,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "한국경남태양유전 보건관리자 육아휴직 대체 계약직. 전문대졸 이상, 경남 사천. 12/4 마감.",
   "requirements": [
@@ -1140,6 +1158,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "임상운영",
   "summary": "글로벌 바이오의약품사 임상운영(Clinical Operations) 경력 9년 이상 정규직. 간호학 등 전공 우대, 영어 능통자 우대.",
   "requirements": [
@@ -1196,7 +1215,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "환자안전 간호사",
   "summary": "부산 한양류마디병원 환자안전(QPS) 전담 간호사 정규직. 환자안전 전담 경력 1년 이상, 12/4 마감.",
   "requirements": [
@@ -1253,7 +1273,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "환자안전 간호사",
   "summary": "진주 목화요양병원 환자안전전담 간호사 정규직. 평일 08:30~17:30, 월 275만 원 이상. 임상경력 3년 이상, 12/25 마감.",
   "requirements": [
@@ -1311,6 +1332,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "연구간호사",
   "summary": "이화의료원 이화의료데이터사업단 계약직 연구간호사. AI 기반 보건의료서비스 선도사업 업무, 간호사 면허 소지자 대상. 12/3 17:00 마감.",
   "requirements": [
@@ -1382,6 +1404,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사 간호사",
   "summary": "영주적십자병원 보험심사실 정규직 간호사 1명(2027.1.1 임용). 보험심사관리사·평가사 우대, 12/14 10:00 마감.",
   "requirements": [
@@ -1438,7 +1461,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "환자안전 간호사",
   "summary": "목화의료재단 환자안전전담 간호사. 환자안전 지표·사고 관리, 임상경력 3년 이상. 12/27 마감.",
   "requirements": [
@@ -1495,7 +1519,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "광주 씨티재활의학과요양병원 감염관리 간호사 계약직 2~3개월. 전문대졸 이상, 12/27 마감.",
   "requirements": [
@@ -1552,7 +1577,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "환자안전 간호사",
   "summary": "인천 나은병원 QPS실 환자안전 전담 계약직(10개월 후 정규직 전환 가능). 주5일 08:30~17:30, 연봉 3,800만~5,000만 원. 임상 5년·QPS 3년 이상.",
   "requirements": [
@@ -1609,7 +1635,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "삼척의료원 감염관리실 간호직 8급 1명. 감염관리 자격증 또는 경력 3년 이상, 12/10 12:00 마감. 부서 변경 시 3교대 가능.",
   "requirements": [
@@ -1666,7 +1693,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "환자안전 간호사",
   "summary": "진주 목화요양병원 환자안전전담 간호사. 평일 08:30~17:30, 월 275만 원. 임상경력 3년 이상, 12/25 마감.",
   "requirements": [
@@ -1723,7 +1751,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "밀양 희윤요양병원 감염관리 전담 간호사(육아휴직 대체). 요양병원 감염관리 전담 경력 1년 이상, 12/27 마감.",
   "requirements": [
@@ -1780,7 +1809,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "안산중앙요양병원 감염관리 전담 간호사 정규직. 주5일 09:00~18:00, 연봉 3,900만 원. 간호 3년·감염관리 1년 이상.",
   "requirements": [
@@ -1837,7 +1867,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "화성 삼성우리요양병원 감염관리 전담간호사. 주 40시간, 연봉 3,800만~4,500만 원. 감염관리 경력 1년 이상.",
   "requirements": [
@@ -1894,7 +1925,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "화순중앙병원 감염관리 간호사. 주 40시간, 월 220만 원, 신입 지원 가능. 1/26 마감.",
   "requirements": [
@@ -1951,7 +1983,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "영천 해오름요양병원 감염관리 전담 간호사. 신입 또는 경력 1~3년, 전문대졸 이상. 12/27 마감.",
   "requirements": [
@@ -2008,7 +2041,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "심사 간호사",
   "summary": "서울세계로병원 심사과 간호사 정규직. 월~금 09:00~18:00·격주 토, 연봉 3,500만~4,500만 원(협의). 심사 경력 없어도 지원 가능.",
   "requirements": [

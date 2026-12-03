@@ -20,7 +20,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from .models import CATEGORIES, Job
+from .models import CATEGORIES, SUBCATEGORIES, Job
 from .render import ig_posts
 from .site import build_day, build_index
 from .sources import alio, saramin
@@ -263,6 +263,10 @@ def check(path: Path, strict: bool = True) -> list[str]:
             errors.append(f"#{i} 미분류: {j.title}")
         elif j.is_target and j.category not in CATEGORIES:
             errors.append(f"#{i} 잘못된 category '{j.category}': {j.title}")
+        elif j.is_target and j.subcategory not in SUBCATEGORIES:
+            errors.append(f"#{i} subcategory 비어있거나 잘못됨 '{j.subcategory}' ({'/'.join(SUBCATEGORIES)} 중 하나): {j.title}")
+        elif j.is_target and SUBCATEGORIES[j.subcategory] != j.category:
+            errors.append(f"#{i} category '{j.category}' ≠ subcategory '{j.subcategory}'의 분류 '{SUBCATEGORIES[j.subcategory]}': {j.title}")
         elif j.is_target and not (j.summary and j.job_role):
             errors.append(f"#{i} summary/job_role 비어있음: {j.title}")
         elif j.blog_pick and not (j.is_target and (j.qualifications or j.requirements) and (j.ig_tip or j.blog_comment) and j.intro):

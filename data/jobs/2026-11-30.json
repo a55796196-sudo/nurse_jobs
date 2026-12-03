@@ -24,6 +24,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "인천 한림병원 산업안전보건팀 보건관리자 계약직 1년(정규직 전환 가능). 주5일 08:30~17:30, 신입 가능. 12/11 마감(조기마감 가능).",
   "requirements": [
@@ -81,6 +82,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사 간호사",
   "summary": "영주적십자병원 보험심사실 정규직 간호사 1명(2027.1.1 임용). 보험심사 업무 가능자, 12/14 10:00 마감.",
   "requirements": [
@@ -138,6 +140,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -187,6 +190,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -236,6 +240,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사 간호사",
   "summary": "인천기독병원 보험심사 간호사 계약직 12개월(정규직 전환 가능). 평일 08:30~17:30·토 08:30~12:30, 내규 호봉제. 종합병원 이상 심사 5년 이상.",
   "requirements": [
@@ -315,7 +320,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "대구 앤드요양병원 감염관리 간호사 2명(경력자 1·무경험자 1). 4년제 대졸 이상, 12/28 마감.",
   "requirements": [
@@ -373,6 +379,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사 파트장",
   "summary": "대림성모병원 보험심사팀 파트장(팀장) 정규직. 평일 08:30~17:30·격주 토. 임상 3년·심사 5년 이상, 보험심사관리사 1급 필수. 2/27 마감.",
   "requirements": [
@@ -447,7 +454,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "안산중앙요양병원 감염관리 전담 간호사 정규직. 평일 09:00~18:00, 연봉 3,800만~3,900만 원. 감염관리 경력 1년 이상, 12/27 마감.",
   "requirements": [
@@ -502,6 +510,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "경기도의료원 수원병원 보건관리자(육아휴직 대직, 일반계약직) 1명. 연봉 4,000만 원 이상, 신입·경력 가능. 12/7 마감, 상세는 공고문 확인.",
   "requirements": [
@@ -554,6 +563,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "울산 북구 대원종합관리 보건관리자(시간제, 주 25시간). 주5일 13:00~18:00, 월 140만 원.",
   "requirements": [
@@ -606,6 +616,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "에이치에스화성 고양창릉 S-3BL 아파트 현장 보건관리자 계약직. 2년제 이상 관련학과·보건 관련 자격 보유 경력자.",
   "requirements": [
@@ -663,6 +674,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "인천 한림병원 산업안전보건팀 보건관리자. 연봉 3,080만 원+α, 계약직 1년 후 정규직 전환 가능. 12/11 24:00 마감.",
   "requirements": [
@@ -720,6 +732,7 @@
   },
   "is_target": true,
   "category": "공공",
+  "subcategory": "보건소/지자체",
   "job_role": "결핵관리 간호사",
   "summary": "금천구보건소 결핵관리사업 기간제 간호사 1명. 주5일 09:00~18:00, 월 266만 원. 2027.1.11~12.31 근무, 접수 12/3~12/15 18:00.",
   "requirements": [
@@ -822,6 +835,7 @@
   },
   "is_target": true,
   "category": "공공",
+  "subcategory": "공공기관",
   "job_role": "심사행정사무",
   "summary": "자동차손해배상진흥원 심사행정사무 계약직 2명. 손해배상의료심사위원회 의료심사 지원 실무, 연 3,600만 원 수준. 보건의료 전공·병의원 1년 이상, 12/17 10:00 마감.",
   "requirements": [
@@ -896,6 +910,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "데이터입력 CRC",
   "summary": "세브란스 부인암센터 GLORY 연구팀 데이터입력 전담 CRC. 평일 12:00~20:00, 세전 월 260만 원. 채혈 가능 간호사, 임상시험종사자교육 필수 아님.",
   "requirements": [

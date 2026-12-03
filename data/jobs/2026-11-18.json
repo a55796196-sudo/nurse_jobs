@@ -47,6 +47,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -57,6 +58,7 @@
   "process": null,
   "headcount": null,
   "blog_comment": null,
+  "ig_tip": null,
   "department": null,
   "salary": null,
   "work_hours": null,
@@ -120,6 +122,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -130,6 +133,7 @@
   "process": null,
   "headcount": null,
   "blog_comment": null,
+  "ig_tip": null,
   "department": null,
   "salary": null,
   "work_hours": null,
@@ -164,6 +168,7 @@
   },
   "is_target": true,
   "category": "학교",
+  "subcategory": "보건교사",
   "job_role": "보건 시간강사",
   "summary": "서울매헌초(서초구 양재동)에서 11월 23~27일 5일간 하루 2시간(14:30~16:30) 보건업무를 맡을 시간강사를 구합니다. 보수는 시급, 접수는 전화로 받아요.",
   "requirements": [
@@ -182,6 +187,7 @@
   "process": null,
   "headcount": null,
   "blog_comment": null,
+  "ig_tip": null,
   "department": null,
   "salary": null,
   "work_hours": null,
@@ -216,6 +222,7 @@
   },
   "is_target": true,
   "category": "학교",
+  "subcategory": "보건교사",
   "job_role": "보건 시간강사",
   "summary": "서울명신초(종로구 창신동) 보건 시간강사로 11월 27일까지 근무합니다. 1일 8시간, 일급 16만원이며 전화로 접수해요.",
   "requirements": [
@@ -237,6 +244,7 @@
   "process": "전화접수 → 채용 시 서류 제출",
   "headcount": "1명",
   "blog_comment": "이미 근무기간이 시작된 공고라 관심 있다면 오늘 바로 학교에 전화로 문의해 보세요. 채용 시 채용신체검사서·마약류 검사 결과 등 서류가 필요하니 미리 준비해 두면 좋아요.",
+  "ig_tip": "바로 근무 가능한 보건교사 자격 소지자에게 추천합니다. 11/27까지 단기, 전화 접수.",
   "department": null,
   "salary": "일급 16만원 (월 환산 약 320만원)",
   "work_hours": "1일 8시간",
@@ -253,8 +261,7 @@
   "contract_period": "2026.11.16~2026.11.27",
   "address": "서울특별시 종로구 낙산길 250 (창신동)",
   "deadline_time": null,
-  "education": "학력무관 (보건교사 자격 필요)",
-  "ig_tip": "바로 근무 가능한 보건교사 자격 소지자에게 추천합니다. 11/27까지 단기, 전화 접수."
+  "education": "학력무관 (보건교사 자격 필요)"
  },
  {
   "source": "sen",
@@ -277,6 +284,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -287,6 +295,7 @@
   "process": null,
   "headcount": null,
   "blog_comment": null,
+  "ig_tip": null,
   "department": null,
   "salary": null,
   "work_hours": null,
@@ -321,6 +330,7 @@
   },
   "is_target": true,
   "category": "학교",
+  "subcategory": "보건교사",
   "job_role": "기간제 보건교사",
   "summary": "수원 서연초등학교 기간제 보건교사(계약제교원) 1명 모집으로 11월 24일부터 12월 31일까지 근무합니다. 접수는 11월 18~20일, 이메일·방문으로 받아요.",
   "requirements": [
@@ -342,6 +352,7 @@
   "process": null,
   "headcount": "1명",
   "blog_comment": "학기 말 단기 기간제는 다음 학기 채용 때 경력으로 이어지기 좋아요. 온라인 접수는 안 되고 이메일·방문 접수이니, 첨부 공고문(hwp)에서 제출서류를 꼭 확인하세요.",
+  "ig_tip": "다음 학기 채용 전 학교 경력을 쌓고 싶은 보건교사 자격 소지자에게 적합. 이메일·방문 접수.",
   "department": null,
   "salary": null,
   "work_hours": null,
@@ -357,8 +368,7 @@
   "contract_period": "2026.11.24~2026.12.31",
   "address": null,
   "deadline_time": null,
-  "education": null,
-  "ig_tip": "다음 학기 채용 전 학교 경력을 쌓고 싶은 보건교사 자격 소지자에게 적합. 이메일·방문 접수."
+  "education": null
  },
  {
   "source": "site",
@@ -387,6 +397,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -397,6 +408,7 @@
   "process": null,
   "headcount": null,
   "blog_comment": null,
+  "ig_tip": null,
   "department": null,
   "salary": null,
   "work_hours": null,
@@ -437,6 +449,7 @@
   },
   "is_target": true,
   "category": "공공",
+  "subcategory": "공공기관",
   "job_role": "간호사",
   "summary": "국민건강보험공단 일산병원 일차의료개발센터 기간제 간호사(상근, 1년 계약) 상시 모집입니다. 연 4,052만원+α 수준이며 간호경력 2년(종합병원급 1년 이상)과 운전면허가 필요해요.",
   "requirements": [
@@ -466,6 +479,7 @@
   "process": "서류 → 면접 → 증빙서류 확인 → 채용 신체검사",
   "headcount": "1명",
   "blog_comment": "교대 없이 상근으로 일하면서 건강보험공단 직영병원 경력을 쌓을 수 있다는 게 포인트예요. 다만 1년 기간제이고 운전면허가 필수라, 직무설명자료를 먼저 확인하고 지원하세요. 같은 공고의 '시범사업 거점지원단'은 이미 마감됐어요.",
+  "ig_tip": "교대 없는 상근직으로 공단 직영병원 경력을 쌓고 싶은 임상 2년 차 이상에게 추천합니다. 1년 기간제, 운전면허 필수.",
   "department": "일차의료개발센터",
   "salary": "약 337만원 +α",
   "work_hours": "상근 08:30~17:30",
@@ -491,8 +505,7 @@
   "contract_period": "임용일로부터 1년",
   "address": null,
   "deadline_time": "17:00",
-  "education": "학력무관",
-  "ig_tip": "교대 없는 상근직으로 공단 직영병원 경력을 쌓고 싶은 임상 2년 차 이상에게 추천합니다. 1년 기간제, 운전면허 필수."
+  "education": "학력무관"
  },
  {
   "source": "site",
@@ -521,6 +534,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -531,6 +545,7 @@
   "process": null,
   "headcount": null,
   "blog_comment": null,
+  "ig_tip": null,
   "department": null,
   "salary": null,
   "work_hours": null,

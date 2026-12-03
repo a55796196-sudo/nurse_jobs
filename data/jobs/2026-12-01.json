@@ -22,7 +22,8 @@
    "attach_text": "(사용자 제공 공고문 [경기도의료원 수원병원 공고 제2026-51호]) 보건관리자(간호사) 비정규직 1명, 감염관리실, 임용일~2028.04.18 육아휴직대체. 자격: 간호사 면허 필수, 학력·전공·성별 무관, 18~60세. 전형: 서류확인→면접(전문지식30·가치관30·발전가능성20·성실성20, 70점 과락)→임용선정→최종합격. 접수 2026.11.27~12.07 12:00 온라인. 근무: 통상근무 08:30~17:30(휴게 12:30~13:30), 당직·휴일근무 가능. 보수 年 42,000천원 수준(간호직 7급 1호봉, 기본급·명절휴가비·정액급식비·각종수당 포함), 야간·시간외수당 별도, 공정수당(1년 미만). 4대보험, 퇴직급여(1년 이상)."
   },
   "is_target": true,
-  "category": "공공",
+  "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자(간호사)",
   "summary": "경기도의료원 수원병원 감염관리실 보건관리자(간호사) 1명. 육아휴직대체 비정규직(~2028.4.18), 통상근무 08:30~17:30, 연 4,200만원 수준. 12/7 12시 마감.",
   "requirements": [
@@ -128,6 +129,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -200,6 +202,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -272,6 +275,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -349,6 +353,7 @@
   },
   "is_target": true,
   "category": "공공",
+  "subcategory": "공공기관",
   "job_role": "간호사",
   "summary": "대한적십자사 혈액관리본부 간호직 7급 정규직 41명(일반 35·보훈 6). 각 혈액원 관할 헌혈의 집·헌혈버스 근무, 간호사 면허(취득 예정자 포함). 12/15 17:00 마감.",
   "requirements": [
@@ -458,6 +463,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사 간호사",
   "summary": "서울적십자병원 보험심사실 정규직 간호사 1명(2027.1.1 임용). 평일 08:30~17:30. 보험심사관리사 1급, 병동 1년·종합병원 심사 6개월 이상. 12/16 10:00 마감.",
   "requirements": [
@@ -553,6 +559,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사 간호사",
   "summary": "서울적십자병원 보험심사실 휴직대체 간호사. 보험심사관리사 1급, 간호학 졸업, 병동 경력 3년 이상. 12/16 마감.",
   "requirements": [
@@ -633,6 +640,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -682,6 +690,7 @@
   },
   "is_target": true,
   "category": "학교",
+  "subcategory": "보건교사",
   "job_role": "보건교사",
   "summary": "서울목운초 2027학년도 1학기 기간제 보건교사 1명(2027.3.1~8.31). 전일제, 호봉 봉급(고정급). 초등 보건교사 자격증(정교사) 필요, 12/3 16:00 마감.",
   "requirements": [
@@ -753,6 +762,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -799,6 +809,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "경기도의료원 수원병원 보건관리자 간호사(육아휴직 대체). 신입·경력 가능, 12/7 마감. 병원 채용 사이트 접수.",
   "requirements": [
@@ -853,6 +864,7 @@
   },
   "is_target": true,
   "category": "기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사 간호사",
   "summary": "영주적십자병원 정규직 보험심사 간호사 1명. 주5일 08:30~17:30, 연봉 4,115만 원 이상. 12/14 마감.",
   "requirements": [
@@ -906,7 +918,8 @@
    "source_name": "고용24"
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "심사 간호사",
   "summary": "부안효요양병원 심사 간호사. 주5일 40시간, 월 220만~230만 원, 경력·학력 무관.",
   "requirements": [
@@ -959,6 +972,7 @@
   },
   "is_target": false,
   "category": null,
+  "subcategory": null,
   "job_role": null,
   "summary": null,
   "requirements": [],
@@ -1004,6 +1018,7 @@
   },
   "is_target": true,
   "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "임상운영",
   "summary": "글로벌 바이오의약품사 임상운영(Clinical Operations) 경력 9년 이상 정규직. 간호학 등 전공 우대.",
   "requirements": [
@@ -1060,7 +1075,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "교육전담 간호사",
   "summary": "김포 히즈메디병원 교육전담 간호사 정규직. 수습 3개월 DE 교대 후 평일 08:30~17:30 상근. 종합병원 이상 임상 3년 이상.",
   "requirements": [
@@ -1117,7 +1133,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "환자안전 간호사",
   "summary": "서울 구로구 남서울요양병원 QPS 환자안전 전담 간호사 정규직. 주5일 전일제(야간 없음), 연봉 3,500만~4,000만 원. 병원 경력 3년 이상.",
   "requirements": [
@@ -1175,6 +1192,7 @@
   },
   "is_target": true,
   "category": "공공",
+  "subcategory": "보건소/지자체",
   "job_role": "간호사",
   "summary": "군포시 치매안심센터 간호사 2명. 주5일 09:00~18:00, 연 3,400만~3,600만 원(일급 121,440원). 운전면허 2종 이상, 군포시 거주 필수. 12/3 17:00 마감.",
   "requirements": [
@@ -1250,7 +1268,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "환자안전 간호사",
   "summary": "부천사랑병원 QPS 전담 간호사 정규직. 주5일 09:00~18:00, 연봉 3,400만~3,600만 원. 경력 1년 이상, 1/28 13:00 마감.",
   "requirements": [
