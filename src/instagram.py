@@ -132,11 +132,13 @@ def _posted() -> dict:
         return {}
 
 
-def _mark(post_id: str, media_id: str) -> None:
+def _mark(post_id: str, media_id: str, caption: str = "") -> None:
     data = _posted()
     data[post_id] = {"media_id": media_id, "at": datetime.now(KST).isoformat(timespec="minutes")}
     POSTED.parent.mkdir(parents=True, exist_ok=True)
     POSTED.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    from src.uploadlog import log_instagram   # 사람이 읽는 업로드 기록 (data/upload_log.md)
+    log_instagram(post_id, media_id, caption, at=data[post_id]["at"])
 
 
 def pending() -> list[dict]:
@@ -256,13 +258,13 @@ def publish_one(post: dict, dry: bool = False) -> None:
     except (SystemExit, LimitHit):
         # 12/1: 한도 오류를 받고도 실제로는 게시된 일이 있음 → 잠시 뒤 최근 게시물에서 같은 캡션을 찾아 확인
         if _published_recently(ig, post.get("caption", "")):
-            _mark(post["id"], f"container:{c['id']}")
+            _mark(post["id"], f"container:{c['id']}", post.get("caption", ""))
             print("   (오류 응답을 받았지만 실제로는 게시됨 → 기록하고 멈춤)")
         # 차단 응답이어도 실제로 올라간 경우가 있어, 기록을 남긴 뒤 멈춘다 (다시 시작할 때 중복 게시 방지)
         import requests
         st = requests.get(f"{_graph()}/{c['id']}", params={"fields": "status_code", "access_token": os.environ["IG_ACCESS_TOKEN"]}, timeout=30).json().get("status_code")
         if st == "PUBLISHED":
-            _mark(post["id"], f"container:{c['id']}")
+            _mark(post["id"], f"container:{c['id']}", post.get("caption", ""))
         raise
     except RuntimeError:
         # 인스타가 '행동이 차단되었습니다' 오류를 주면서도 실제로는 게시하는 경우가 있음 → 컨테이너 상태로 확인
@@ -273,7 +275,7 @@ def publish_one(post: dict, dry: bool = False) -> None:
             raise
         res = {"id": f"container:{c['id']}"}
         print("   (오류 응답을 받았지만 실제로는 게시됨)")
-    _mark(post["id"], str(res.get("id")))
+    _mark(post["id"], str(res.get("id")), post.get("caption", ""))
     print(f"   업로드 완료: media id {res.get('id')}")
 
 
