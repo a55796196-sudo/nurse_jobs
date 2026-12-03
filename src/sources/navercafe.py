@@ -99,7 +99,7 @@ def fetch(days: int = 10, per_menu: int = 40, max_detail: int = 40) -> list[Job]
         print(f"[navercafe] 후보 {len(cands)}건")
         for mid, mname, aid, subj, when, nick, summ in cands[:max_detail]:
             url = f"https://cafe.naver.com/cracrc/{aid}"
-            body, imgs = summ, []
+            body, imgs, links = summ, [], []
             try:
                 page.goto(f"https://m.cafe.naver.com/ca-fe/web/cafes/{CID}/articles/{aid}?menuid={mid}", wait_until="domcontentloaded", timeout=45000)
                 page.wait_for_timeout(2500)
@@ -111,21 +111,48 @@ def fetch(days: int = 10, per_menu: int = 40, max_detail: int = 40) -> list[Job]
                                                         "is=>is.map(i=>i.getAttribute('data-src')||i.src).filter(Boolean)")
                     except Exception:  # noqa: BLE001
                         pass
+                links = []
+                for fr in page.frames:
+                    try:
+                        links += fr.eval_on_selector_all("a[href]", "as=>as.map(a=>a.href)")
+                    except Exception:  # noqa: BLE001
+                        pass
                 txt = max(parts, key=len) if parts else ""
                 i = txt.find(subj[:12])
                 body = (txt[i:] if i >= 0 else txt).split("댓글")[0][:9000] or summ
             except Exception as e:  # noqa: BLE001
                 print(f"[navercafe] 본문 실패 {aid}: {str(e)[:60]}")
-            dl, dl_time = _deadline(body, today)
+            # 본문이 회사 채용 사이트 링크만 있는 경우가 많다(ninehire·greetinghr·회사 careers 등) → 그 원문을 읽어 둠
+            origin, origin_text = None, ""
+            for u in list(dict.fromkeys(links)) + re.findall(r"https?://[^\s<>\"']+", body):
+                if re.search(r"naver\.(com|net)|pstatic|navercorp|nid\.|help\.|policy|javascript:", u):
+                    continue
+                origin = u.rstrip(".,)")
+                break
+            if origin:
+                try:
+                    op = ctx.new_page()
+                    op.goto(origin, wait_until="domcontentloaded", timeout=30000)
+                    op.wait_for_timeout(3500)
+                    origin_text = " ".join(op.inner_text("body").split())[:9000]
+                    op.close()
+                except Exception as e:  # noqa: BLE001
+                    print(f"[navercafe] 원문 링크 실패 {aid}: {str(e)[:60]}")
+                    try:
+                        op.close()
+                    except Exception:  # noqa: BLE001
+                        pass
+            links = []
+            dl, dl_time = _deadline(body + " " + origin_text, today)
             if dl and dl < today.isoformat():
                 continue
-            loc = re.search(r"(서울|경기|인천|부산|대구|광주|대전|울산|세종|강원|충북|충남|전북|전남|경북|경남|제주)[가-힣]*\s*([가-힣]+[시군구])?", body)
+            loc = re.search(r"(서울|경기|인천|부산|대구|광주|대전|울산|세종|강원|충북|충남|전북|전남|경북|경남|제주)[가-힣]*\s*([가-힣]+[시군구])?", body + " " + origin_text)
             jobs.append(Job(
-                source="navercafe", source_id=aid, title=subj[:150], url=url, org=_org(subj, nick),
+                source="navercafe", source_id=aid, title=subj[:150], url=origin or url, org=_org(subj, nick),
                 deadline=dl, start_date=when.date().isoformat(),
                 location=" ".join(x for x in loc.groups() if x) if loc else None, employment_type=None,
                 raw_text=(subj + " " + body)[:3000],
-                extra={"site_text": body, "origin_text": body, "list_text": summ, "source_name": f"네이버 카페 신약개발임상 ({mname})",
+                extra={"site_text": body, "origin_text": origin_text or body, "origin_url": origin, "cafe_url": url, "list_text": summ, "source_name": f"네이버 카페 신약개발임상 ({mname})",
                        "board": mname, "writer": nick, "deadline_time": dl_time, "image_urls": imgs[:8],
                        "detail_url": f"https://m.cafe.naver.com/ca-fe/web/cafes/{CID}/articles/{aid}"},
             ))
