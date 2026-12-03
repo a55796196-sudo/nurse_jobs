@@ -1692,7 +1692,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "예방접종 간호사",
   "summary": "부산 동래구보건소 예방접종실 기간제 간호사(2027년). 12/11 마감.",
   "requirements": [
@@ -1925,7 +1925,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "예방접종 간호사",
   "summary": "기장군보건소 예방접종실(코로나19) 기간제 간호사(2027년). 12/11 마감.",
   "requirements": [
@@ -2096,7 +2096,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "건강증진 간호사",
   "summary": "인천 연수구보건소 통합건강증진사업 기간제 간호사(2027.1.2~9.30). 월 240만~250만 원, 12/8 마감.",
   "requirements": [
@@ -2154,7 +2154,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "국가암관리 간호사",
   "summary": "구로구보건소 2027년 기간제(국가암관리·임상병리사·방사선사) 3명. 국가암관리는 간호사 면허, 월 2,666,210원. 12/16 마감.",
   "requirements": [
@@ -2552,7 +2552,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "결핵관리 간호사",
   "summary": "수원 권선구보건소 결핵관리전담요원 기간제 간호사 1명(2027.1.1~6.30). 결핵 시스템 관리·접촉자 검진 독려·잠복결핵 환자 관리 등, 월~금 09:00~18:00. 12/7 방문 접수 마감.",
   "requirements": [
@@ -2697,7 +2697,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "방문간호사",
   "summary": "성북구보건소 어르신 건강주치의 사업 기간제 간호사 2명(2027.1.1~12.31). 정기 방문간호·건강상담, 월 266.7만 원+출장여비(월 최대 20만 원). 12/7~12/10 본인 방문 접수.",
   "requirements": [
@@ -2779,7 +2779,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "간호사",
   "summary": "인천 영종구보건소 건강돌봄과 기간제 간호사. 방문건강관리 4명 등 간호사 분야 9명, 월~금 09:00~18:00, 월 기본급 214.9만~227.8만 원+수당. 운전 필수, 12/7 방문 접수 마감.",
   "requirements": [

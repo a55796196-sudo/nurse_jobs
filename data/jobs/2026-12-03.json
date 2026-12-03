@@ -477,7 +477,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "재택의료 간호사",
   "summary": "영암군보건소 장기요양 재택의료센터 기간제 간호사(2027년). 12/4 마감, 상세는 공고문.",
   "requirements": [
@@ -527,7 +527,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "예방접종 간호사",
   "summary": "대전 서구보건소 예방접종등록센터 기간제 간호사(2027년). 12/9 마감.",
   "requirements": [
@@ -577,7 +577,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "결핵관리 간호사",
   "summary": "대전 서구보건소 결핵관리사업 기간제 간호사(2027년). 12/9 마감.",
   "requirements": [
@@ -1053,7 +1053,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "방문간호사",
   "summary": "부산 수영구보건소 ICT융합 방문건강관리사업 방문간호사(육아휴직 대체). 12/7 마감.",
   "requirements": [
@@ -1304,7 +1304,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "모자보건 간호사",
   "summary": "제물포구보건소 건강증진과 모자보건사업 기간제 간호사 1명. 평일 09:00~18:00, 월 230만~250만 원(면접 후 결정). 12/4 마감.",
   "requirements": [
@@ -1379,7 +1379,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "간호사",
   "summary": "함평군보건소 건강증진과 기간제(2027년). 12/3 마감.",
   "requirements": [
@@ -1664,7 +1664,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "결핵관리 간호사",
   "summary": "부산 중구보건소 국가결핵관리사업 기간제 간호사(2027 상반기). 12/8 마감.",
   "requirements": [
@@ -1722,7 +1722,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "모자보건 간호사",
   "summary": "안양 만안구보건소 모자보건사업·산모신생아 건강관리 지원사업 기간제 간호사 각 1명. 주5일 09:00~18:00, 일급 102,980원(주휴·유급휴일수당 별도, 월 약 269만 원). 12/11 18:00 마감.",
   "requirements": [
@@ -1852,7 +1852,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "심뇌혈관 간호사",
   "summary": "동대문구보건소 심뇌혈관질환 예방관리사업 기간제 간호사 1명. 주5일 09:00~16:00(하루 6시간), 월 200만 원(세전). 12/8 마감.",
   "requirements": [
@@ -2036,7 +2036,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "모자보건 간호사",
   "summary": "안양 만안구보건소 모자보건·산모신생아 건강관리 기간제 간호사 2명. 월 240만~270만 원, 12/11 마감.",
   "requirements": [
@@ -2503,7 +2503,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소",
+  "subcategory": "보건소/지자체",
   "job_role": "결핵관리 간호사",
   "summary": "안양 동안구보건소 결핵관리사업 기간제 간호사 1명(2027.1.1~12.31). 주5일 09:00~18:00, 일급 102,980원. 12/8 18:00 마감.",
   "requirements": [
