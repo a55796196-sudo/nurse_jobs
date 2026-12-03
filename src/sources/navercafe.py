@@ -124,11 +124,11 @@ def fetch(days: int = 10, per_menu: int = 40, max_detail: int = 40) -> list[Job]
                 print(f"[navercafe] 본문 실패 {aid}: {str(e)[:60]}")
             # 본문이 회사 채용 사이트 링크만 있는 경우가 많다(ninehire·greetinghr·회사 careers 등) → 그 원문을 읽어 둠
             origin, origin_text = None, ""
-            for u in list(dict.fromkeys(links)) + re.findall(r"https?://[^\s<>\"']+", body):
-                if re.search(r"naver\.(com|net)|pstatic|navercorp|nid\.|help\.|policy|javascript:", u):
-                    continue
-                origin = u.rstrip(".,)")
-                break
+            cand = [u.rstrip(".,)") for u in list(dict.fromkeys(links)) + re.findall(r"https?://[^\s<>\"']+", body)
+                    if not re.search(r"naver\.(com|net)|pstatic|navercorp|nid\.|help\.|policy|javascript:|kakao|instagram|youtube|facebook|linkedin\.com/company|mailto:", u)]
+            # 채용 공고 주소처럼 보이는 링크 우선 (ninehire·greetinghr·careers·jobs·recruit 등)
+            cand.sort(key=lambda u: 0 if re.search(r"ninehire|greetinghr|recruit|career|jobs?[./]|job_posting|apply|workday|lever|wanted", u, re.I) else 1)
+            origin = cand[0] if cand else None
             if origin:
                 try:
                     op = ctx.new_page()
