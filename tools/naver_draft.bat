@@ -5,10 +5,12 @@ set PYTHONUTF8=1
 cd /d "%~dp0"
 set "LOGF=%USERPROFILE%\.nurse_jobs_naver\run.txt"
 if not exist "%USERPROFILE%\.nurse_jobs_naver" mkdir "%USERPROFILE%\.nurse_jobs_naver"
-rem 괄호 블록은 한 번에 읽혀서, git pull 이 이 .bat 파일 자체를 바꿔도 안전함
+set "RAW=https://raw.githubusercontent.com/a55796196-sudo/nurse_jobs/main/tools"
+rem Update naver_draft.py to the latest version before every run (no git needed).
+rem If the download fails, keep running with the current file.
 (
-  rem 실행할 때마다 최신 코드를 먼저 받음 (실패해도 지금 있는 코드로 계속 진행)
-  echo [%date% %time%] 최신 코드 받는 중>> "%LOGF%"
-  git -C .. pull --ff-only -q >> "%LOGF%" 2>&1 || echo [%date% %time%] 최신 코드 받기 실패 - 기존 코드로 실행>> "%LOGF%"
+  echo [%date% %time%] update naver_draft.py>> "%LOGF%"
+  curl.exe -fsSL -o naver_draft.py.new "%RAW%/naver_draft.py" >> "%LOGF%" 2>&1 && move /y naver_draft.py.new naver_draft.py >nul || echo [%date% %time%] update failed - using current file>> "%LOGF%"
+  if exist naver_draft.py.new del naver_draft.py.new
   python naver_draft.py %* >> "%LOGF%" 2>&1
 )
