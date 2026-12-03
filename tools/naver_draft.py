@@ -132,6 +132,19 @@ def insert_image(page, fr, path: Path) -> None:
     pause(1.5, 2.5)
 
 
+def _place_debug(page, fr, tag: str) -> None:
+    """장소 넣기 실패 시 원인을 볼 수 있게 화면과 장소 창 HTML을 저장."""
+    try:
+        SHOTS.mkdir(parents=True, exist_ok=True)
+        stamp = f"{datetime.now(KST):%m%d_%H%M%S}"
+        page.screenshot(path=str(SHOTS / f"place_{tag}_{stamp}.png"))
+        pop = fr.locator(".se-popup, [class*='place']").first
+        if pop.count():
+            (SHOTS / f"place_{tag}_{stamp}.html").write_text(pop.evaluate("e => e.outerHTML"), encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def insert_place(page, fr, queries: list[str]) -> bool:
     """글 맨 아래에 네이버 지도 '장소'를 넣음 (블로그 지도에 글이 표시됨). 못 찾으면 건너뜀."""
     for q in queries:
@@ -146,28 +159,49 @@ def insert_place(page, fr, queries: list[str]) -> bool:
             box.press_sequentially(q, delay=60)   # 한 번에 채우면 검색이 안 걸리는 경우가 있어 사람처럼 입력
             pause(0.5, 0.8)
             page.keyboard.press("Enter")
-            add = None
-            for _ in range(16):   # 검색 결과가 늦게 뜨는 경우 최대 8초 기다림
-                for loc in (fr.locator(".se-place-map-search-result-item button, button.se-place-add-button"),
-                            fr.get_by_role("button", name="추가"), fr.get_by_role("button", name="선택"),
-                            fr.locator("[class*='place'] [class*='result'] button, [class*='place'] li button")):
+            # 검색 결과 첫 항목 찾기. '추가' 버튼은 항목에 마우스를 올려야 보이는 경우가 많아서
+            # (보이는 버튼만 찾던 예전 방식은 결과가 떠도 그냥 넘어갔음) 항목을 먼저 찾고 hover 한 뒤 누른다.
+            item = None
+            for _ in range(20):   # 검색 결과가 늦게 뜨는 경우 최대 10초 기다림
+                for loc in (fr.locator(".se-place-map-search-result-item"),
+                            fr.locator("[class*='place'] [class*='result'] li, [class*='place'] li[class*='item']"),
+                            fr.locator("[class*='place'] [class*='list'] li")):
                     if loc.count() and loc.first.is_visible():
-                        add = loc.first
+                        item = loc.first
                         break
-                if add:
+                if item:
                     break
                 time.sleep(0.5)
-            if not add:
-                try:   # 다음에 원인을 볼 수 있게 장소 창 화면 저장
-                    SHOTS.mkdir(parents=True, exist_ok=True)
-                    page.screenshot(path=str(SHOTS / f"place_{datetime.now(KST):%m%d_%H%M%S}.png"))
-                except Exception:  # noqa: BLE001
-                    pass
+            if not item:
+                _place_debug(page, fr, "noresult")
                 raise RuntimeError("검색 결과 없음")
-            add.click()
+            before = fr.locator(".se-component").count()
+            item.scroll_into_view_if_needed()
+            item.hover()
+            pause(0.6, 1)
+            added = False
+            for loc in (item.locator("button.se-place-add-button, button[class*='add']"),
+                        item.get_by_role("button", name="추가"), item.get_by_role("button", name="선택"),
+                        item.locator("button")):
+                if loc.count():
+                    loc.first.click(force=True)   # hover 후에도 숨김 처리된 버튼이 있어 force
+                    added = True
+                    break
+            if not added:   # 버튼이 없는 화면: 항목 자체를 눌러 선택
+                item.click()
             pause(1, 1.5)
-            fr.locator("button.se-popup-button-confirm, .se-place-confirm-button").first.click()
+            confirmed = False
+            for loc in (fr.locator("button.se-popup-button-confirm, .se-place-confirm-button"),
+                        fr.get_by_role("button", name="확인")):
+                if loc.count() and loc.first.is_visible():
+                    loc.first.click()
+                    confirmed = True
+                    break
             pause(1.5, 2)
+            # 정말 들어갔는지 확인: 본문에 지도/장소 컴포넌트가 생겼는지
+            if fr.locator(".se-component").count() <= before:
+                _place_debug(page, fr, "notinserted")
+                raise RuntimeError(f"결과는 찾았지만 본문에 안 들어감 (추가버튼={'O' if added else 'X'}, 확인={'O' if confirmed else 'X'})")
             log(f"  장소 추가: {q}")
             return True
         except Exception as e:  # noqa: BLE001
