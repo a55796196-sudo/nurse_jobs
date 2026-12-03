@@ -1,0 +1,32 @@
+{
+ "글1 수원시 권선구보건소": {
+  "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1239531",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.nursejob.co.kr/recruit/recruit_view.php?r_"
+ },
+ "글2 영종구보건소": {
+  "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1239699",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.nursejob.co.kr/recruit/recruit_view.php?r_"
+ },
+ "글3 성북구보건소": {
+  "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1239743",
+  "ok": false,
+  "why": "열기 실패: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1239743\nCall log:\n"
+ },
+ "글4 국립중앙의료원": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=307790",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Navigation to \"https://job.alio.go.kr/recruitview.do?idx=307790\" is interrupted by another navigation to \"chr"
+ },
+ "글5 국립중앙의료원": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=307780",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Navigation to \"https://job.alio.go.kr/recruitview.do?idx=307780\" is interrupted by another navigation to \"htt"
+ },
+ "글6 서울대학교병원 종양A팀": {
+  "url": "https://cafe.naver.com/ca-fe/cafes/15621235/articles/378507?menuid=19",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Navigation to \"https://cafe.naver.com/ca-fe/cafes/15621235/articles/378507?menuid=19\" is interrupted by anoth"
+ }
+}
