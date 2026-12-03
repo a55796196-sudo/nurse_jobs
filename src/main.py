@@ -75,6 +75,17 @@ def mark_posted(jobs: list[Job], day: str) -> None:
     POSTED_FILE.write_text(json.dumps(posted, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
 
 
+# 헤드헌팅(서치펌) 공고: 실제 채용 회사가 가려져 있어 글·총정리 모두 제외 (사용자 요청 12/3)
+HEADHUNT = re.compile(r"주요사업\s*[^|]{0,15}헤드헌팅|업종\s*[^|]{0,15}(헤드헌팅|서치펌)|\[의뢰사\]|전문\s*컨설턴트|헤드헌팅\s*(회사|업체|진행)|서치펌|써치펌")
+
+
+def is_headhunt(j: Job) -> bool:
+    ex = j.extra or {}
+    if ex.get("headhunt"):
+        return True
+    return bool(HEADHUNT.search(" ".join(str(ex.get(k) or "") for k in ("origin_text", "site_text", "list_text"))))
+
+
 def open_targets(day: str, today_targets: list[Job]) -> list[Job]:
     """오늘 기준 마감 전인 탈임상 공고 전체 (지난 날짜 파일 + 오늘)."""
     out, keys = [], set()
@@ -83,7 +94,7 @@ def open_targets(day: str, today_targets: list[Job]) -> list[Job]:
     except (OSError, ValueError):
         closed = set()
     for j in today_targets + [j for f in sorted((DATA / "jobs").glob("*.json"), reverse=True) for j in read_jobs(f)]:
-        if not j.is_target or j.key in keys or j.key in closed or (j.deadline and j.deadline < day):
+        if not j.is_target or j.key in keys or j.key in closed or (j.deadline and j.deadline < day) or is_headhunt(j):
             continue
         keys.add(j.key)
         out.append(j)
@@ -141,7 +152,7 @@ def backlog(day: str) -> list[Job]:
     files = sorted((DATA / "jobs").glob("*.json"), reverse=True)
     for f in files:
         for j in read_jobs(f):
-            if not j.is_target or j.key in posted or j.key in seen_keys:
+            if not j.is_target or j.key in posted or j.key in seen_keys or is_headhunt(j):
                 continue
             if j.deadline and j.deadline <= day:
                 continue
