@@ -122,12 +122,16 @@ def sync_instagram() -> int:
 
 
 # ---------- 네이버 블로그 ----------
+JOB_LEAVES = ("공공기관·공무원", "보건교사", "산업간호사·기업", "임상연구", "기타", "탈임상 채용공고")   # src/blog.py BLOG_CATEGORY
+
+
 def _blog_kind(title: str, category: str) -> str:
-    if "총정리" in title or "진행 중" in title:
+    category = category.split(">")[-1].strip()
+    if "총정리" in category or "총정리" in title:
         return "총정리"
-    if category and "채용" not in category and "공고" not in category:
-        return f"가이드 ({category})"
-    return "공고"
+    if category in JOB_LEAVES:
+        return f"공고 ({category})"
+    return f"가이드 ({category})" if category else "블로그 글"
 
 
 def sync_blog() -> int:
