@@ -631,7 +631,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "국회사무처 관리국 전문임기제공무원 마급(보건관리자) 1명. 산업안전보건법상 보건관리자 업무 전반, 연봉은 경력·자격에 따라 협의(상한 5,467만 8천 원). 간호사 지원 가능, 12/9 17:00 마감.",
   "requirements": [
@@ -866,7 +866,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "포스코GYS테크 보건관리자 채용. 상세는 원문 확인.",
   "requirements": [
@@ -917,7 +917,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "국회사무처 관리국 전문임기제공무원 마급(보건관리자). 12/9 마감.",
   "requirements": [
@@ -1190,7 +1190,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사 간호사",
   "summary": "강동경희대병원 적정관리본부 보험심사팀 심사간호사(임시직). 12/3 마감.",
   "requirements": [
@@ -1246,8 +1246,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "심사 간호사",
   "summary": "광주 씨티재활의학과요양병원 심사과 간호사. 12/31 마감.",
   "requirements": [
@@ -1435,8 +1435,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "대구 남대구요양병원 감염관리 전담 간호사(계약직).",
   "requirements": [
@@ -1492,8 +1492,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "교육전담 간호사",
   "summary": "명지춘혜재활병원 교육전담 간호사(서울 영등포).",
   "requirements": [
@@ -1549,8 +1549,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "창원 복음요양병원 감염관리 전담자(경력 1년 이상). 12/31 마감.",
   "requirements": [
@@ -1606,8 +1606,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "포항 장성요양병원 감염관리 전담간호사.",
   "requirements": [
@@ -1921,8 +1921,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "대구 남대구요양병원 감염관리 전담 간호사 경력(계약직). 12/31 마감.",
   "requirements": [
@@ -1978,8 +1978,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "결핵전담 간호사",
   "summary": "군산 동군산병원 감염관리팀 결핵전담 간호사.",
   "requirements": [
@@ -2092,8 +2092,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "감염관리 간호사",
   "summary": "부산 미남동의요양병원 감염관리 전담간호사. 12/31 마감.",
   "requirements": [
@@ -2149,8 +2149,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "심사과",
   "summary": "경남 고성제일요양병원 심사과. 12/30 마감.",
   "requirements": [
@@ -2257,8 +2257,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "환자안전 간호사",
   "summary": "충북 진천 도은병원 환자안전담당 간호사(QPS). 12/31 마감.",
   "requirements": [
@@ -2401,7 +2401,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "콜마비앤에이치 보건관리자(산업간호사) 경력 채용, 세종. 12/13 마감.",
   "requirements": [

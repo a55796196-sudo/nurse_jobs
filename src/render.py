@@ -325,9 +325,6 @@ IG_PAL = {
 def _pal(job: Job) -> tuple:
     """(배경, 무늬, 강조색, 칩 글자): 색은 큰 분류(공공=노랑 등), 칩 글자는 세부 분류(보험심사 등)."""
     cat, chip = SUBCATEGORIES[subcat(job)]
-    if chip == "기업":   # 병원·공공기관 소속 보건관리자·보험심사가 '기업'으로 보이지 않게 직무 이름으로
-        t = f"{job.job_role} {job.title}"
-        chip = "보건관리자" if re.search(r"보건관리|산업간호|근로자건강센터", t) else "보험심사" if re.search(r"보험심사|심사청구|심사간호", t) else chip
     bg, mark, pt, _ = IG_PAL.get(cat, IG_PAL["기타"])
     return bg, mark, pt, chip
 

@@ -23,7 +23,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자(간호사)",
   "summary": "경기도의료원 수원병원 감염관리실 보건관리자(간호사) 1명. 육아휴직대체 비정규직(~2028.4.18), 통상근무 08:30~17:30, 연 4,200만원 수준. 12/7 12시 마감.",
   "requirements": [
@@ -463,7 +463,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사 간호사",
   "summary": "서울적십자병원 보험심사실 정규직 간호사 1명(2027.1.1 임용). 평일 08:30~17:30. 보험심사관리사 1급, 병동 1년·종합병원 심사 6개월 이상. 12/16 10:00 마감.",
   "requirements": [
@@ -559,7 +559,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사 간호사",
   "summary": "서울적십자병원 보험심사실 휴직대체 간호사. 보험심사관리사 1급, 간호학 졸업, 병동 경력 3년 이상. 12/16 마감.",
   "requirements": [
@@ -809,7 +809,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "subcategory": "보건관리자",
   "job_role": "보건관리자",
   "summary": "경기도의료원 수원병원 보건관리자 간호사(육아휴직 대체). 신입·경력 가능, 12/7 마감. 병원 채용 사이트 접수.",
   "requirements": [
@@ -864,7 +864,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "subcategory": "보험심사",
   "job_role": "보험심사 간호사",
   "summary": "영주적십자병원 정규직 보험심사 간호사 1명. 주5일 08:30~17:30, 연봉 4,115만 원 이상. 12/14 마감.",
   "requirements": [
@@ -918,8 +918,8 @@
    "source_name": "고용24"
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "심사 간호사",
   "summary": "부안효요양병원 심사 간호사. 주5일 40시간, 월 220만~230만 원, 경력·학력 무관.",
   "requirements": [
@@ -1075,8 +1075,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "교육전담 간호사",
   "summary": "김포 히즈메디병원 교육전담 간호사 정규직. 수습 3개월 DE 교대 후 평일 08:30~17:30 상근. 종합병원 이상 임상 3년 이상.",
   "requirements": [
@@ -1133,8 +1133,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "환자안전 간호사",
   "summary": "서울 구로구 남서울요양병원 QPS 환자안전 전담 간호사 정규직. 주5일 전일제(야간 없음), 연봉 3,500만~4,000만 원. 병원 경력 3년 이상.",
   "requirements": [
@@ -1268,8 +1268,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기업",
-  "subcategory": "산업간호사/기업",
+  "category": "기타",
+  "subcategory": "기타",
   "job_role": "환자안전 간호사",
   "summary": "부천사랑병원 QPS 전담 간호사 정규직. 주5일 09:00~18:00, 연봉 3,400만~3,600만 원. 경력 1년 이상, 1/28 13:00 마감.",
   "requirements": [
