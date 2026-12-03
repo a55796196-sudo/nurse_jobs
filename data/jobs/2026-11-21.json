@@ -145,7 +145,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "간호사",
   "summary": "대구경북혈액원 헌혈의집 구미센터 초단시간 간호사 1명(2027년 1년 계약). 일·월 10:00~18:00 근무, 채혈 업무 담당.",
   "requirements": [
@@ -214,7 +214,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "간호사",
   "summary": "횡성군 보건소 한시임기제 8호 간호사 3명 재공고. 주 35시간, 급여기준액 월 2,081,010원+수당, 1년(연장 가능). 간호사 면허+실무 1년, 11/24~26 방문·등기우편 접수.",
   "requirements": [
@@ -288,7 +288,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "간호사",
   "summary": "홍성군보건소 의료취약지 원격협진 사업 기간제 간호사 2명(2027년 12개월). 주5일 09:00~18:00, 월 250만원, 운전면허 필수.",
   "requirements": [
@@ -367,7 +367,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "간호사",
   "summary": "사천시 보건소 정신건강복지센터 간호사 3명(시간선택제임기제 마급, 주 35시간, 1년·최대 5년 연장). 간호사 면허+실무 1년, 11/25~27 18시 방문·등기우편 접수.",
   "requirements": [
@@ -444,7 +444,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "결핵관리요원",
   "summary": "홍성군보건소 결핵관리요원 기간제 1명(2027년 12개월). 주5일 09:00~18:00, 결핵환자 사례관리·역학조사 담당, 간호사 또는 임상병리사 지원 가능.",
   "requirements": [
@@ -517,7 +517,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "정신건강 사례관리",
   "summary": "홍성군보건소 정신건강복지센터 정신보건팀 기간제 2명. 정신질환자 등록·사례관리·위기대응, 주간재활프로그램. 간호사·임상심리사·사회복지사 등, 11/25 마감(방문·우편).",
   "requirements": [
@@ -563,7 +563,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "금연상담사",
   "summary": "홍성군보건소 건강증진과 금연상담사 기간제 1명. 금연상담서비스 제공 등. 간호학 등 보건의료 전공자 지원 가능, 11/27 18시까지 방문·우편 접수.",
   "requirements": [
@@ -609,7 +609,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "보건진료소장 대체",
   "summary": "홍성군보건소 보건진료소장 대체인력 4명(진료·투약 등 일차보건의료). 간호사·조산사 면허+보건진료 직무교육 이수자. 같은 공고에 보건지소 접수(간호(조무)사·의료기사) 10명도 모집, 11/27 마감.",
   "requirements": [
@@ -655,7 +655,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "간호사",
   "summary": "홍성군 건강생활지원센터 간호사 기간제 1명(건강상담실 운영 등 기본사업 보조). 일급 85,600원+정액급식비 월 14만원, 주 5일 09~18시. 11/24까지 방문·우편 접수.",
   "requirements": [
@@ -700,7 +700,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "암조기검진사업",
   "summary": "홍성군보건소 2027년 암조기검진사업 기간제 1명(간호사·보건의료 관련 전공자·간호조무사). 2027.1.1~12.31, 11/27 마감.",
   "requirements": [

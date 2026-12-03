@@ -147,7 +147,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "정신건강간호사",
   "summary": "영암군 정신건강복지센터 자살예방사업 기간제 2명(2027.1.1~12.31). 정신건강간호사 등 정신건강전문요원 자격 필요, 11월 27일 마감.",
   "requirements": [
@@ -490,7 +490,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "에어프레미아 보건관리자(육아휴직 대체, 계약직). 서울 강서구, 경력 3년 이상, 학력무관.",
   "requirements": [
@@ -558,7 +558,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "쿠팡로지스틱스서비스 안산1 보건관리자 계약직. 간호사는 산업보건관리자 경력 1년 이상이면 지원 가능.",
   "requirements": [

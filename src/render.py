@@ -152,7 +152,7 @@ def cover(jobs: list[Job], today: date, total: int) -> Image.Image:
 def job_card(job: Job, today: date, idx: int, total: int) -> Image.Image:
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    _header(d, f"{idx - 1:02d}  {subcat(job)}", f"{idx} / {total}")
+    _header(d, f"{idx - 1:02d}  {SUBCATEGORIES[subcat(job)][1]}", f"{idx} / {total}")
 
     # 기관명 + 직무명(형광펜)
     y = 190
@@ -323,10 +323,10 @@ IG_PAL = {
 
 
 def _pal(job: Job) -> tuple:
-    """(배경, 무늬, 강조색, 칩 글자): 색은 큰 분류(공공=노랑 등), 칩 글자는 세부 분류(보건소/지자체·공공기관 등)."""
-    sc = subcat(job)
-    bg, mark, pt, _ = IG_PAL.get(SUBCATEGORIES.get(sc) or job.category or "기타", IG_PAL["기타"])
-    return bg, mark, pt, sc
+    """(배경, 무늬, 강조색, 칩 글자): 색은 큰 분류(공공=노랑 등), 칩 글자는 세부 분류(보험심사 등)."""
+    cat, chip = SUBCATEGORIES[subcat(job)]
+    bg, mark, pt, _ = IG_PAL.get(cat, IG_PAL["기타"])
+    return bg, mark, pt, chip
 
 
 SUMMARY_PAL = ("#E6E3FA", "#CFC7FF", "#6C5CE0")  # 총정리 글 전용 보라

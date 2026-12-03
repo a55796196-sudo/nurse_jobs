@@ -126,7 +126,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "장애인보건 간호사",
   "summary": "제주대학교병원 지역장애인보건의료센터 사업인력 계약직으로, 간호사·물리치료사·작업치료사 중 선발합니다. 성별·학력 제한은 없고 세부 자격은 공고문을 확인해야 해요.",
   "requirements": [
@@ -489,7 +489,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "방문건강관리",
   "summary": "홍성군보건소 ICT융합 방문건강관리 사업 기간제 1명(2027.1~12월) 모집입니다. 간호사 면허 또는 간호조무사 자격이면 지원 가능하고 방문·우편 접수예요.",
   "requirements": [
@@ -539,7 +539,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "원격협진 간호사",
   "summary": "홍성군보건소 의료취약지 원격협진 사업 기간제(2027.1~12월)로 간호사 2명을 뽑습니다. 방문·우편 접수, 11월 27일 마감이에요.",
   "requirements": [
@@ -589,7 +589,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "임기제 간호사",
   "summary": "횡성군 지방임기제공무원(한시임기제 8호) 간호사 분야 재공고입니다. 접수는 11월 24~26일 방문·등기우편으로 받고, 세부 자격은 공고문을 확인하세요.",
   "requirements": [
@@ -640,7 +640,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "정신건강 간호사",
   "summary": "사천시 임기제공무원 채용 중 정신건강복지센터 간호사 분야입니다. 접수는 11월 25~27일이며 경력·면허 요건은 공고문을 확인해야 해요.",
   "requirements": [
@@ -692,7 +692,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "간호사",
   "summary": "서울 광진구보건소 모자보건사업 기간제 간호사 2명(난임부부 인건비 지원·임신사전 건강관리 지원). 주 5일 09~18시, 생활임금 월 약 267만원 보전, 2027.1.4~6.30, 12/4 18시 마감.",
   "requirements": [
@@ -768,7 +768,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "자살예방사업",
   "summary": "홍성군정신건강복지센터 자살예방사업 기간제 8명(2027년 1년) 모집입니다. 간호사·임상심리사·사회복지사·작업치료사 면허 소지자가 지원할 수 있어요.",
   "requirements": [
@@ -818,7 +818,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "결핵관리요원",
   "summary": "홍성군보건소 결핵관리요원 기간제 1명(2027년 12개월) 모집입니다. 간호사 또는 임상병리사가 지원 가능하고 직접방문·등기우편으로 접수해요.",
   "requirements": [
@@ -911,7 +911,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "방문건강관리",
   "summary": "원주시보건소 2027년 방문건강관리사업 기간제 간호사 공개채용입니다. 11월 23일까지 본인 방문 접수만 받고, 자격은 첨부 공고문을 참고하세요.",
   "requirements": [

@@ -188,7 +188,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "재난심리 사무직",
   "summary": "대한적십자사 대전세종지사 2027년 사무직(재난심리직무, 세종 근무). 간호사 면허 소지자도 필수자격 충족, 12월 8일 마감.",
   "requirements": [
@@ -268,7 +268,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "재난심리 사무직",
   "summary": "대한적십자사 대전세종지사 2027년 사무직(재난심리직무, 대전 근무). 간호사 면허 소지자도 필수자격 충족, 12월 8일 마감.",
   "requirements": [
@@ -487,7 +487,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "ASE코리아 파주 반도체 사업장 보건관리자 경력 정규직(오퍼레이터·배관실과 함께 모집). 12월 3일 마감.",
   "requirements": [
@@ -541,7 +541,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "삼호개발 영동대로 지하 복합개발 건설현장 보건관리자. 서울 강남구 삼성역 인근, 경력무관·학력무관, 계약직 후 정규직 전환 검토.",
   "requirements": [
@@ -600,7 +600,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "에이치에스화성 부산 범천동 주상복합 현장 보건관리자. 경력 2년 이상, 전문대졸 이상, 계약직 후 정규직 전환 검토.",
   "requirements": [
@@ -668,7 +668,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "산업보건 간호사",
   "summary": "인천 나은병원 산업보건전문관리실 간호사 모집. 경력 1년 이상, 4년제 대졸, 주5일.",
   "requirements": [
@@ -926,7 +926,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "HDC현대산업개발 본사(서울 용산) 보건관리자 육아휴직 대체 계약직(1년 3개월). 건설업 보건관리 경력 4년 이상, 법정 선임자격 필수.",
   "requirements": [

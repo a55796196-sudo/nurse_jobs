@@ -94,7 +94,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "한국경남태양유전 보건관리자 육아휴직 대체 계약직(경남 사천). 전문대졸 이상, 12/4 마감.",
   "requirements": [
@@ -411,8 +411,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "심사 간호사",
   "summary": "추병원 심사과 정규직 간호사. 상세 조건은 원문 확인.",
   "requirements": [
@@ -527,7 +527,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "경기도의료원 수원병원 보건관리자(육아휴직 대체). 12/7 12:00 마감.",
   "requirements": [
@@ -584,7 +584,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "결핵관리 간호사",
   "summary": "부산 강서구보건소 결핵실 기간제 간호사 2명. 주5일 근무, 월 283만 원. 12개월 계약, 12/8 18:00 우편·방문 마감.",
   "requirements": [
@@ -659,7 +659,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "예방접종 간호사",
   "summary": "부산진구보건소 예방접종사업 기간제 간호사 4명. 주5일 09:00~18:00, 일급 101,010원. 2027.1.4부터 4~8개월, 12/14 18:00 마감.",
   "requirements": [
@@ -716,8 +716,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "교육전담 간호사",
   "summary": "MS재건병원 교육전담 간호사 정규직. 상세 조건은 원문 확인.",
   "requirements": [
@@ -879,7 +879,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "심뇌혈관 간호사",
   "summary": "기장군보건소 심뇌혈관질환예방관리사업 기간제 간호사 1명. 주5일 09:00~18:00, 일급 98,912원. 자기차량 운행 필수, 12/4 마감.",
   "requirements": [
@@ -936,8 +936,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "심사 간호사",
   "summary": "해피뷰병원 심사과 간호사 정규직. 상세 조건은 원문 확인.",
   "requirements": [
@@ -992,8 +992,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "감염관리 간호사",
   "summary": "경희재활요양병원 감염관리 간호사 정규직. 12/30 마감.",
   "requirements": [
@@ -1048,8 +1048,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "감염관리 간호사",
   "summary": "마음편한요양병원 감염관리 전담간호사(후임) 정규직. 12/11 마감.",
   "requirements": [
@@ -1104,8 +1104,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "교육전담 간호사",
   "summary": "MS재건병원 교육전담 간호사 경력 채용 정규직. 12/30 마감.",
   "requirements": [
@@ -1211,8 +1211,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "감염관리·QPS",
   "summary": "하나노인전문병원 감염관리·QPS 전담 간호사 정규직. 1/29 마감.",
   "requirements": [
@@ -1267,8 +1267,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "심사 청구",
   "summary": "마디튼튼365의원 심사 청구 경력자(의사랑 프로그램 경력자만). 12/30 마감.",
   "requirements": [
@@ -1325,7 +1325,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "경기도의료원 수원병원 보건관리자 간호사(16개월 육아휴직 대체). 12/7 마감.",
   "requirements": [
@@ -1436,8 +1436,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "감염관리 간호사",
   "summary": "부여노인전문병원 감염관리 전담 간호사(행정직) 정규직. 12/30 마감.",
   "requirements": [
@@ -1493,7 +1493,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "간호사",
   "summary": "기장군보건소 치매안심센터 기간제 간호사 1명. 주5일 09:00~18:00, 월 270만 원(세전). 운전면허 필수, 12/4 17:00 본인 방문접수 마감.",
   "requirements": [
@@ -2083,7 +2083,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "간호사",
   "summary": "함양군 시간선택제 임기제 공무원(마급) 통합건강증진사업 간호사. 접수 12/7~12/8, 자격은 공고문 참조.",
   "requirements": [
@@ -2133,7 +2133,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "예방접종 간호사",
   "summary": "사하구보건소 코로나19 예방접종사업 기간제 간호사 1명. 2027.1.1~9.30, 12/11 18:00 마감.",
   "requirements": [
@@ -2187,7 +2187,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "왕우건설 건축공사현장 보건관리자 계약직. 1/31 마감.",
   "requirements": [
@@ -2240,7 +2240,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "에이치제이중공업 부산진해 명지지구 현장 보건관리자. 12/10 마감.",
   "requirements": [
@@ -2293,7 +2293,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "대보정보통신 전사 보건관리자 경력직(서울 송파). 12/13 마감, 상세는 원문 확인.",
   "requirements": [
@@ -2393,7 +2393,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "KCC건설 양평이천 고속도로 현장 보건관리자 계약직. 12/30 마감.",
   "requirements": [
@@ -2446,7 +2446,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "크루솔루션스 평택 사업장 보건관리자 경력직. 월~금 09:00~18:00, 연봉 3,600만~4,500만 원(면접 후 결정). 법정 자격요건 충족 경력자, 12/28 마감.",
   "requirements": [
@@ -2628,7 +2628,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "왕우종합건설 건축공사현장 보건관리자 계약직.",
   "requirements": [
@@ -2679,7 +2679,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "에이치제이중공업 부산진해 명지지구 현장 보건관리자 계약직.",
   "requirements": [
@@ -2835,8 +2835,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "심사 간호사",
   "summary": "해피뷰병원 심사과 간호사 정규직. 12/30 마감.",
   "requirements": [
@@ -2891,8 +2891,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "감염관리 간호사",
   "summary": "파주드림요양병원 감염관리 전담간호사 정규직. 평일 09:00~18:00, 연봉 3,800만 원 이상. 12/30 마감.",
   "requirements": [
@@ -2944,7 +2944,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "간호사",
   "summary": "직업건강협회 경산근로자건강센터 간호사. 뇌심혈관계질환 예방상담, 주40시간(화 09:00~20:00) 시차출근제, 월 265만 원. 2027년 계약직, 12/16 마감.",
   "requirements": [
@@ -3063,7 +3063,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "결핵관리 전담간호사",
   "summary": "기장군보건소 결핵관리 전담간호사 1명. 기간제 2027.1.5~12.31, 월 265만원, 평일 09~18시. 12/10 18시까지 방문접수.",
   "requirements": [

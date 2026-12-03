@@ -452,7 +452,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "연구원",
   "summary": "국립중앙의료원 임상역량강화팀 계약직 연구원 1명. 공공보건의료 인력 교육 프로그램 개발·운영. 보건학·간호학·교육학 학사 이상, 12/17 마감.",
   "requirements": [
@@ -541,7 +541,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "간호사",
   "summary": "국립중앙의료원 해외의료지원팀 계약직 간호사 1명. 해외긴급구호대(KDRT) 이동식병원 물품·운영 행정과 파견 지원, 월 321.8만~360만 원. 12/17 마감.",
   "requirements": [
@@ -1404,8 +1404,8 @@
    "source_name": "고용24"
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "심사 간호사",
   "summary": "광주 씨티재활의학과요양병원 심사과 간호사(경력 필수). 1/1 마감.",
   "requirements": [
@@ -1456,7 +1456,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "한솔제지 천안공장 보건관리자 채용. 상세는 원문 확인.",
   "requirements": [
@@ -1507,7 +1507,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "콜마비앤에이치 세종3공장 보건관리자(산업간호사) 경력. 간호사 면허 필수, 임상 2~5년.",
   "requirements": [
@@ -1692,7 +1692,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "예방접종 간호사",
   "summary": "부산 동래구보건소 예방접종실 기간제 간호사(2027년). 12/11 마감.",
   "requirements": [
@@ -1867,8 +1867,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "교육전담 간호사",
   "summary": "인천사랑병원 간호본부 행정교육팀 교육전담 간호사.",
   "requirements": [
@@ -1925,7 +1925,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "예방접종 간호사",
   "summary": "기장군보건소 예방접종실(코로나19) 기간제 간호사(2027년). 12/11 마감.",
   "requirements": [
@@ -1981,8 +1981,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "교육전담 간호사",
   "summary": "고양 자인메디병원 교육전담 간호사.",
   "requirements": [
@@ -2038,8 +2038,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "감염관리 간호사",
   "summary": "부산 영도참편한요양병원 감염관리 전담간호사. 1/2 마감.",
   "requirements": [
@@ -2096,7 +2096,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "건강증진 간호사",
   "summary": "인천 연수구보건소 통합건강증진사업 기간제 간호사(2027.1.2~9.30). 월 240만~250만 원, 12/8 마감.",
   "requirements": [
@@ -2154,7 +2154,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "국가암관리 간호사",
   "summary": "구로구보건소 2027년 기간제(국가암관리·임상병리사·방사선사) 3명. 국가암관리는 간호사 면허, 월 2,666,210원. 12/16 마감.",
   "requirements": [
@@ -2212,8 +2212,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "감염관리 간호사",
   "summary": "전주 효사랑가족요양병원 감염관리 전담자 경력직(간호사 면허 필수). 12/31 마감.",
   "requirements": [
@@ -2270,8 +2270,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "감염관리 간호사",
   "summary": "포항 송도 경희요양병원 감염관리 전담간호사.",
   "requirements": [
@@ -2492,8 +2492,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "감염관리 간호사",
   "summary": "경기 광주 선한빛요양병원 감염관리실 전담 간호사.",
   "requirements": [
@@ -2552,7 +2552,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "결핵관리 간호사",
   "summary": "수원 권선구보건소 결핵관리전담요원 기간제 간호사 1명(2027.1.1~6.30). 결핵 시스템 관리·접촉자 검진 독려·잠복결핵 환자 관리 등, 월~금 09:00~18:00. 12/7 방문 접수 마감.",
   "requirements": [
@@ -2697,7 +2697,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "방문간호사",
   "summary": "성북구보건소 어르신 건강주치의 사업 기간제 간호사 2명(2027.1.1~12.31). 정기 방문간호·건강상담, 월 266.7만 원+출장여비(월 최대 20만 원). 12/7~12/10 본인 방문 접수.",
   "requirements": [
@@ -2779,7 +2779,7 @@
   },
   "is_target": true,
   "category": "공공",
-  "subcategory": "보건소/지자체",
+  "subcategory": "공공기관/공무원",
   "job_role": "간호사",
   "summary": "인천 영종구보건소 건강돌봄과 기간제 간호사. 방문건강관리 4명 등 간호사 분야 9명, 월~금 09:00~18:00, 월 기본급 214.9만~227.8만 원+수당. 운전 필수, 12/7 방문 접수 마감.",
   "requirements": [
@@ -2980,8 +2980,8 @@
    "summary_page": false
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "감염관리 간호사",
   "summary": "화성 삼성우리요양병원 감염관리 전담 간호사. 1/1 마감.",
   "requirements": [
@@ -3037,8 +3037,8 @@
    "summary_page": true
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "기업",
+  "subcategory": "산업간호사/기업",
   "job_role": "QPS·감염관리",
   "summary": "청주탑요양병원 QPS(간호사 3년 이상)·감염관리(1년 이상) 경력자. 1/31 마감.",
   "requirements": [
@@ -3275,7 +3275,7 @@
   },
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "인천 한림병원 산업안전보건팀 보건관리자. 주5일 08:30~17:30 상근, 연봉 3,080만 원+@. 1년 계약 후 평가로 정규직 전환 가능, 12/11 마감(조기마감 가능).",
   "requirements": [

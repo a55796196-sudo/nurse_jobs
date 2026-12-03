@@ -13,7 +13,7 @@
   "extra": {},
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "재난심리 사무직",
   "summary": "대한적십자사 충남지사에서 재난심리 직무 사무직을 정규직으로 뽑아요. 간호사 면허가 있으면 지원 자격이 됩니다.",
   "requirements": [
@@ -543,7 +543,7 @@
   "extra": {},
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "치매사례관리 행정",
   "summary": "국립중앙의료원 치매사례관리팀 계약직 행정 채용이에요. 필수 자격 제한은 없고, 간호학 학사 이상이나 노인 관련 간호·보건 경력 2년 이상이면 우대받아요.",
   "requirements": [
@@ -763,7 +763,7 @@
   "extra": {},
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "혈액원 간호사",
   "summary": "대한적십자사 강원혈액원 초단시간 간호사 채용이에요. 간호사 면허 소지자나 취득 예정자, 신입도 지원할 수 있어요.",
   "requirements": [
@@ -1005,7 +1005,7 @@
   "extra": {},
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "근로능력평가직",
   "summary": "국민연금공단 서울북부지역본부 기간제 근로능력평가직(의학적평가)이에요. 간호사 면허가 있으면 지원할 수 있고, 정보·사무 자격증이 있으면 우대받아요.",
   "requirements": [
@@ -1052,7 +1052,7 @@
   "extra": {},
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "방사선비상진료 간호직",
   "summary": "동남권원자력의학원 방사선비상진료센터 별정직 간호직이에요. 방사선영향클리닉 운영, 방사선비상진료 교육·훈련 등을 맡고, 08:30~17:30 근무에 계약 기간은 1년입니다.",
   "requirements": [
@@ -1100,7 +1100,7 @@
   "extra": {},
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "복지시설 간호사",
   "summary": "대한적십자사 인천사할린동포복지회관 육아휴직대체 계약직 간호사예요. 병원이 아닌 복지시설 근무이고, 2026년 12월 1일부터 근무할 수 있어야 해요.",
   "requirements": [
@@ -1272,7 +1272,7 @@
   "extra": {},
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "의료분쟁 조사직",
   "summary": "한국의료분쟁조정중재원 정규직 조사직 채용이 있어요. 간호사 면허 취득 후 보건의료기관에서 3년 이상 근무했으면 지원할 수 있어요.",
   "requirements": [
@@ -1319,7 +1319,7 @@
   "extra": {},
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "제주국제자유도시개발센터(JDC) 육아휴직 대체 보건관리 인력이에요. 학력·전공 제한이 없고 간호사 면허만 있으면 지원할 수 있어요. 한국사 4급 이상이면 우대받아요.",
   "requirements": [
@@ -1522,7 +1522,7 @@
   "extra": {},
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "한국사회보장정보원 기간제·육아휴직대체 채용 중 행정다급 보건관리자 자리가 있어요. 간호사로 2년 이상 경력이 있으면 지원할 수 있어요.",
   "requirements": [
@@ -1686,7 +1686,7 @@
   "extra": {},
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "혈액원 간호사",
   "summary": "대한적십자사 충북혈액원 초단시간 간호사로, 육군훈련소에서 토요일에 근무해요. 면허 취득 예정자와 신입도 지원할 수 있어요.",
   "requirements": [
@@ -1733,7 +1733,7 @@
   "extra": {},
   "is_target": true,
   "category": "공공",
-  "subcategory": "공공기관",
+  "subcategory": "공공기관/공무원",
   "job_role": "혈액원 간호사",
   "summary": "대한적십자사 충북혈액원 헌혈의집 충주센터 초단시간 간호사예요. 면허 취득 예정자와 신입도 지원할 수 있어요.",
   "requirements": [
@@ -1858,7 +1858,7 @@
   "extra": {},
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "한전KPS 하반기 계약근로자 채용 중 보건관리(휴직대체) 자리예요. 간호사면 지원할 수 있고, 산업위생관리기사 등 자격증이 있으면 우대받아요.",
   "requirements": [
@@ -1944,7 +1944,7 @@
   "extra": {},
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "한국수력원자력 새울원자력본부 기간제 간호사(보건관리자) 채용이에요. 보건관리자 선임이 가능해야 하고, 구급차 운전을 위해 1종 보통 운전면허가 필요해요.",
   "requirements": [
@@ -1992,7 +1992,7 @@
   "extra": {},
   "is_target": true,
   "category": "기업",
-  "subcategory": "보건관리자",
+  "subcategory": "산업간호사/기업",
   "job_role": "보건관리자",
   "summary": "한국남부발전 육아휴직대체 기간제 간호사 채용으로, 보건관리자 업무를 맡아요. 산업간호사 경력이 있으면 우대받고, 합숙소와 통근수단은 제공되지 않아요.",
   "requirements": [
