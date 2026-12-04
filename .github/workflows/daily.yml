@@ -15,7 +15,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 70   # 수집 25분+마감 확인 20분이 45분을 넘겨 저장 전에 취소된 적 있음(12/4)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
