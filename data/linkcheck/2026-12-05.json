@@ -1,0 +1,51 @@
+{
+ "글1 서초구보건소": {
+  "url": "https://www.seocho.go.kr/site/sh/ex/bbs/View.do?cbIdx=91&bcIdx=413035",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글2 원주세브란스기독병원": {
+  "url": "https://ywmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274437",
+  "ok": true,
+  "status": 200,
+  "hit": "8/9",
+  "why": ""
+ },
+ "글3 (주)앰앰아이": {
+  "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612040002668",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ },
+ "글4 서울CRO": {
+  "url": "https://cafe.naver.com/cracrc/378311",
+  "ok": true,
+  "status": 200,
+  "hit": "3/9",
+  "why": ""
+ },
+ "글5 서울대학교병원": {
+  "url": "https://cafe.naver.com/cracrc/378725",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ },
+ "글6 강남세브란스병원": {
+  "url": "https://cafe.naver.com/cracrc/378634",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글7 서울아산병원": {
+  "url": "https://cafe.naver.com/cracrc/378633",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ }
+}
