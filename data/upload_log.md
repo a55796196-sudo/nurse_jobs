@@ -4,6 +4,9 @@
 
 | 올라간 시각 (KST) | 채널 | 종류 | 내용 | 링크 |
 |---|---|---|---|---|
+| 2026-12-05 05:57 | 인스타 | 스토리·공고 | 강남세브란스병원 CRC | [열기](https://www.instagram.com/stories/live_in_fact/4044968389176973846) |
+| 2026-12-05 05:54 | 인스타 | 스토리·공고 | 서울대학교병원 연구간호사 | [열기](https://www.instagram.com/stories/live_in_fact/4044966898135385789) |
+| 2026-12-05 05:51 | 인스타 | 스토리·공고 | 서울CRO CRA | [열기](https://www.instagram.com/stories/live_in_fact/4044965651454028756) |
 | 2026-12-05 02:56 | 인스타 | 스토리·공고 | (주)앰앰아이 보건관리자 | [열기](https://www.instagram.com/stories/live_in_fact/4044877424789976399) |
 | 2026-12-05 02:54 | 인스타 | 스토리·공고 | 원주세브란스기독병원 심사간호사 | [열기](https://www.instagram.com/stories/live_in_fact/4044876142515737319) |
 | 2026-12-05 02:51 | 인스타 | 스토리·공고 | 서초구보건소 간호사 | [열기](https://www.instagram.com/stories/live_in_fact/4044874700539217712) |
