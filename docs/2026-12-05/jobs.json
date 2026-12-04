@@ -3008,11 +3008,9 @@
   "blog_pick": true,
   "qualifications": [
    "간호사 면허 필수(투약 O, 채혈 O)",
-   "CRC 경력자"
+   "CRC 경력자(종양 파트 경력 우대)"
   ],
-  "preferred": [
-   "종양 파트 경력"
-  ],
+  "preferred": [],
   "process": "1차 서류 → 2차 면접 (서류 합격자 개별 연락)",
   "headcount": "1명",
   "blog_comment": null,
