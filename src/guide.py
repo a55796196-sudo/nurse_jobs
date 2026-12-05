@@ -71,7 +71,8 @@ def check(g: dict) -> list[str]:
             if re.match(r"^\d+[.)]\s", c):   # 카드에 번호(01, 02…)가 자동으로 붙어 '01 1.'처럼 겹침
                 errs.append(f"섹션 {i}: card 문장 앞 번호는 빼기: '{c[:15]}'")
     import json as _json
-    txt = _json.dumps({k: v for k, v in g.items() if k != "links"}, ensure_ascii=False)
+    # 표지(cover)는 짧은 카피라 "-세요" 허용 (사용자 12/5)
+    txt = _json.dumps({k: v for k, v in g.items() if k not in ("links", "cover")}, ensure_ascii=False)
     bad = sorted(set(re.findall(r"[가-힣]+(?:세요|해요|예요|이에요|돼요)(?=[^가-힣])", txt)))
     if bad:
         errs.append(f"해요체·'-세요' 말투 금지 (합니다체로): {', '.join(bad[:6])}")
