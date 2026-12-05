@@ -275,7 +275,7 @@ def schedule_publish(page, fr, day: str, category: str, tags: str = "") -> bool:
     (그 경우 호출한 쪽에서 임시저장으로 남김). 성공하면 True."""
     y, m, d = (int(x) for x in day.split("-"))
     try:
-        fr.locator("button[class*='publish_btn'], button:has-text('발행')").first.click()
+        open_publish(fr)
         pause(1.5, 2.5)
         # 1) 카테고리: 'A > B' 이면 마지막 이름으로 고름
         base = category.split(">")[-1].strip()
@@ -329,13 +329,24 @@ def schedule_publish(page, fr, day: str, category: str, tags: str = "") -> bool:
         return False
 
 
+def open_publish(fr) -> None:
+    """맨 위 '발행' 버튼만 누름. '예약 발행 3건'(예약 글 목록)도 '발행'이 들어가 잘못 눌리던 문제 (12/6)."""
+    import re
+    btn = fr.locator("button[class*='publish_btn']")
+    if not btn.count():
+        btn = fr.locator("button").filter(has_text=re.compile(r"^\s*발행\s*$"))
+    if not btn.count():
+        raise RuntimeError("'발행' 버튼을 찾지 못함")
+    btn.first.click()
+
+
 def draft_tags(page, fr, tags: str) -> None:
     """임시저장 글에도 태그를 미리 넣어 둠: 발행 창을 열어 태그 칸에 입력 → 발행하지 않고 창만 닫음.
     (네이버가 임시저장에 태그를 같이 저장하는 경우에만 남음. 실패해도 저장은 계속)"""
     if not tags:
         return
     try:
-        fr.locator("button[class*='publish_btn'], button:has-text('발행')").first.click()
+        open_publish(fr)
         pause(1.5, 2.5)
         fill_tags(page, fr, tags)
         closed = False
