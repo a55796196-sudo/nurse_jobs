@@ -223,20 +223,51 @@ def insert_place(page, fr, queries: list[str]) -> bool:
 
 
 def fill_tags(page, fr, tags: str) -> None:
-    """발행 창의 태그 칸에 태그 입력 (본문에는 해시태그를 넣지 않음, 사용자 12/6). 실패해도 발행은 계속."""
+    """발행 창의 태그 칸에 태그 입력 (본문에는 해시태그를 넣지 않음, 사용자 12/6). 실패해도 발행은 계속.
+    실패하면 발행 창 화면·HTML을 screenshots/tag_*.png/html 로 저장 (칸 위치 확인용)."""
     words = [t.lstrip("#") for t in (tags or "").split() if t.strip("#")][:30]
     if not words:
         return
+    sels = ["input[placeholder*='태그']", "input[class*='tag_input']", "input[id*='tag']",
+            "[class*='tag'] input", "[class*='tag'] [contenteditable='true']", "textarea[placeholder*='태그']"]
+    box = None
+    for _ in range(10):   # 발행 창이 뜨는 동안 기다리며 찾기 (iframe 안·밖 모두)
+        for root in (fr, page):
+            for sel in sels:
+                loc = root.locator(sel)
+                for k in range(loc.count()):
+                    if loc.nth(k).is_visible():
+                        box = loc.nth(k)
+                        break
+                if box:
+                    break
+            if box:
+                break
+        if box:
+            break
+        time.sleep(0.5)
     try:
-        box = fr.locator("input[placeholder*='태그'], input[class*='tag_input'], #tag-input").first
-        box.click()
+        if not box:
+            raise RuntimeError("태그 칸을 찾지 못함")
+        box.scroll_into_view_if_needed()
+        box.click(force=True)
         for w in words:
-            box.type(w, delay=40)
+            page.keyboard.type(w, delay=40)
             page.keyboard.press("Enter")
             pause(0.2, 0.4)
         log(f"  태그 {len(words)}개 입력")
     except Exception as e:  # noqa: BLE001
-        log(f"  태그 입력 못 함 ({str(e)[:60]}) — 발행 후 직접 추가하세요")
+        log(f"  태그 입력 못 함 ({str(e)[:60]}) — 발행할 때 [태그 복사]로 넣으세요")
+        try:
+            SHOTS.mkdir(parents=True, exist_ok=True)
+            stamp = f"{datetime.now(KST):%m%d_%H%M%S}"
+            page.screenshot(path=str(SHOTS / f"tag_{stamp}.png"))
+            lay = fr.locator("[class*='layer_publish'], [class*='publish_layer'], [class*='layer_popup']").first
+            if lay.count():
+                (SHOTS / f"tag_{stamp}.html").write_text(lay.evaluate("e => e.outerHTML"), encoding="utf-8")
+            log(f"  발행 창 화면 저장: {SHOTS / f'tag_{stamp}.png'}")
+        except Exception:  # noqa: BLE001
+            pass
 
 
 def schedule_publish(page, fr, day: str, category: str, tags: str = "") -> bool:
