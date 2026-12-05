@@ -2468,7 +2468,8 @@
    "homepage_url": null,
    "origin_site": "saramin",
    "origin_text": "",
-   "summary_page": true
+   "summary_page": true,
+   "shortlist": true
   },
   "is_target": true,
   "category": "공공",

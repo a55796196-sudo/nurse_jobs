@@ -1191,7 +1191,8 @@
    "source_url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3784707",
    "homepage_url": null,
    "origin_site": "medijob",
-   "summary_page": true
+   "summary_page": true,
+   "shortlist": true
   },
   "is_target": true,
   "category": "기타",
