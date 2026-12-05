@@ -88,6 +88,10 @@ def ig_describe(post_id: str, caption: str = "") -> tuple[str, str]:
         n = int(name.split("-")[1])
         picks = _pick_titles(day)
         return "스토리·공고", picks[n - 1] if 0 < n <= len(picks) else f"{day} 공고 {n}"
+    if name.startswith("feed-"):
+        n = int(name.split("-")[1])
+        picks = _pick_titles(day)
+        return "피드·공고 카드뉴스", picks[n - 1] if 0 < n <= len(picks) else (first or f"{day} 공고 {n}")
     if name.startswith("remind-"):
         return "스토리·마감 알림", f"{day} 내일 마감 알림 {name.split('-')[1]}"
     return "인스타", post_id

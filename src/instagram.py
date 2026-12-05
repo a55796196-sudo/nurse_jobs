@@ -56,7 +56,7 @@ def _resting(path: Path) -> bool:
 KST = timezone(timedelta(hours=9))
 QUIET_START, QUIET_END = 1, 7   # 이 시간(KST)에는 예약 업로드를 하지 않음
 # 계정 보호: 하루 상한 (넘으면 다음 날로)
-FEED_PER_DAY = 2
+FEED_PER_DAY = 1   # 12/5: 매일 총정리 뒤 한도 응답이 반복돼 하루 1개로 줄임 (사용자 요청)
 STORY_PER_DAY = 8
 # 이 말이 응답에 있으면 '행동 차단'으로 보고 완전히 멈춤 (호출 한도 초과 code 4 는 6시간 쉬기)
 BLOCK_SIGNS = ('"error_subcode":2207051', '"code":368', "temporarily blocked", "Action Blocked", "spam")
@@ -75,7 +75,8 @@ def _graph() -> str:
 
 
 ROUNDUP_WEEKDAY = 0   # 총정리 피드 올리는 요일 (0=월 … 4=금) — ROUNDUP_DAILY 가 True면 무시
-ROUNDUP_DAILY = True  # 당분간 매일 (마감 임박 공고를 놓치지 않게, 사용자 요청 12/2). 주 1회로 돌리려면 False
+ROUNDUP_DAILY = False  # 12/5 사용자 요청으로 다시 주 1회(월요일). 매일로 돌리려면 True
+JOB_FEED = True  # 총정리·가이드가 없는 날은 그날 고른 공고 중 1개를 카드뉴스(ig-NN-*.jpg)로 피드에 올림 (사용자 요청 12/5)
 
 
 # ---------- 게시물 목록 ----------
@@ -105,6 +106,34 @@ def _day_posts(day: str) -> list[dict]:
         cap = (d / "roundup_caption.txt").read_text(encoding="utf-8") if (d / "roundup_caption.txt").exists() else ""
         out.append({"id": f"{day}/roundup", "images": rc, "caption": cap})
     return out
+
+
+METRO = ("서울", "경기", "인천")
+
+
+def _job_feed(day: str) -> list[dict]:
+    """그날 고른 공고 중 1개를 피드용 카드뉴스로: ⓪ 공공기관 → ① 보건관리자·보험심사·임상연구·보건교사 → 수도권 → 마감 가까운 순."""
+    d = DOCS / day
+    try:
+        from src.blog import picks
+        from src.models import Job
+        from src.site import ig_caption
+        jobs = picks([Job.from_dict(x) for x in json.loads((d / "jobs.json").read_text(encoding="utf-8"))])
+    except (OSError, ValueError):
+        return []
+    cands = []
+    for n, j in enumerate(jobs, start=1):
+        imgs = sorted(d.glob(f"ig-{n:02d}-*.jpg"), key=lambda p: int(p.stem.rsplit("-", 1)[1]))
+        if not imgs or (j.deadline and j.deadline <= day):   # 오늘 마감은 피드로 올리지 않음
+            continue
+        sub = j.subcategory or ""
+        rank = 0 if sub == "공공기관" else 1 if sub in ("보건관리자", "보험심사", "임상연구", "보건교사") else 2
+        metro = 0 if any(m in (j.location or "") for m in METRO) else 1
+        cands.append(((rank, metro, j.deadline or "9999"), n, j, imgs))
+    if not cands:
+        return []
+    _, n, j, imgs = min(cands, key=lambda c: c[0])
+    return [{"id": f"{day}/feed-{n:02d}", "images": imgs[:10], "caption": ig_caption(j, date.fromisoformat(day))}]
 
 
 def _guide_posts(day: str) -> list[dict]:
@@ -150,9 +179,14 @@ def pending() -> list[dict]:
     out = []
     for d in range(0, MAX_AGE_DAYS + 1):
         day = (today - timedelta(days=d)).isoformat()
-        out += _day_posts(day) if (DOCS / day).is_dir() else []          # 그날 총정리가 먼저
-        out += _guide_posts(day) if (DOCS / "guides" / day).is_dir() else []
-    return [p for p in out if p["id"] not in done and not p.get("expired")]
+        g = _guide_posts(day) if (DOCS / "guides" / day).is_dir() else []
+        dp = _day_posts(day) if (DOCS / day).is_dir() else []
+        out += g + dp   # 피드는 가이드 → 총정리 순 (12/5: 총정리 뒤 한도에 걸려 가이드가 밀리던 문제)
+        if JOB_FEED and d == 0 and not g and not any(p["id"].endswith("/roundup") for p in dp) and (DOCS / day).is_dir():
+            out += _job_feed(day)   # 총정리·가이드 없는 날만 공고 1개
+    out = [p for p in out if p["id"] not in done and not p.get("expired")]
+    # 밀린 가이드·총정리가 있으면 그날 공고 피드보다 먼저
+    return sorted(out, key=lambda p: 1 if "/feed-" in p["id"] else 0)
 
 
 # ---------- API ----------
