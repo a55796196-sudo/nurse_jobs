@@ -258,7 +258,7 @@ def check(path: Path, strict: bool = True) -> list[str]:
         if strict and j.blog_pick and j.is_target:
             miss = _missing(j)
             if miss:
-                errors.append(f"#{i} 원문에 있는데 비어 있음({', '.join(miss)}): {j.title} — 원문 확인 후 채우고, 정말 없으면 해당 칸에 '공고에 기재 없음'처럼 독자용으로 적기 (출처·작업 메모 금지)")
+                errors.append(f"#{i} 원문에 있는데 비어 있음({', '.join(miss)}): {j.title} — 원문 확인 후 채우고, 정말 없으면 해당 칸에 '공고문 확인 필요' 등 사실대로 적기 (널스빌리지·사람인 같은 출처 메모는 금지)")
         if j.is_target is None:
             errors.append(f"#{i} 미분류: {j.title}")
         elif j.is_target and j.category not in CATEGORIES:
