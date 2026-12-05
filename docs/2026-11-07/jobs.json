@@ -13,6 +13,7 @@
   "extra": {},
   "is_target": true,
   "category": "공공",
+  "subcategory": "공공기관",
   "job_role": "혈액원 간호사",
   "summary": "대한적십자사 인천혈액원의 한시적 비정규직 간호사 모집입니다. 주말·공휴일 근무가 가능해야 하고, 간호사 면허 소지 신입도 지원할 수 있어요.",
   "requirements": [
@@ -32,6 +33,7 @@
   "process": null,
   "headcount": null,
   "blog_comment": null,
+  "ig_tip": null,
   "department": null,
   "salary": null,
   "work_hours": null,

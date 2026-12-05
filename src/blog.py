@@ -149,7 +149,7 @@ def _lines(text: str) -> list[str]:
     return out
 
 
-NEED = "공고문 확인 필요"
+NEED = "공고에 기재 없음"  # 글에 그대로 나가는 말 — 작업 메모처럼 보이지 않게 (사용자 12/6)
 
 
 def _is_site_home(url: str) -> bool:
