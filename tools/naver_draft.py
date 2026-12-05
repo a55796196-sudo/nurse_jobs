@@ -14,6 +14,7 @@
     python tools/naver_draft.py 2026-11-20        특정 날짜
     python tools/naver_draft.py --only 1          글 1번만 (시험용)
     python tools/naver_draft.py 2026-12-04 --redo --no-summary --only 1,3,5   그날 1·3·5번 글만 다시
+    python tools/naver_draft.py 2026-12-06 --redo --only 0         그날 총정리만 다시 (0 = 총정리)
     python tools/naver_draft.py --no-summary      전체 정리 글은 빼고 (기본: 함께 저장)
     python tools/naver_draft.py 2026-11-22 --redo 이미 임시저장한 날짜를 다시 저장 (글이 수정됐을 때)
 
@@ -514,7 +515,7 @@ def run(day: str, only: int | None, with_summary: bool, redo: bool = False) -> N
                 for n in range(1, n_posts + 1):
                     if only is None or n in only:
                         jobs.append((f"{day}/{n}", f"copyText('pt{n}',this)", f"copyHtml('pb{n}',this)", f"thumb-{n:02d}.png"))
-                if with_summary and only is None:
+                if with_summary and (only is None or 0 in only):   # --only 0 = 총정리
                     jobs.append((f"{day}/summary", "copyText('st',this)", "copyHtml('sb',this)", "thumb-summary.png"))
             todo = [x for x in jobs if x[0] not in done]
             for x in jobs:
