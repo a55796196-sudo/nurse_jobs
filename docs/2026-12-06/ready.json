@@ -1,0 +1,9 @@
+{
+ "reviewed_at": "2026-12-05T21:08+09:00",
+ "remaining_issues": [
+  "글3 삼성서울병원: 마감일 없음",
+  "글4 신촌세브란스병원: 마감일 없음",
+  "글5 서울아산병원: 마감일 없음",
+  "링크 확인 실패 글1 강남구보건소: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.nursejob.co.kr/recruit/recruit_view.php?r_"
+ ]
+}
