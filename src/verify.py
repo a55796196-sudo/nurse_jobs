@@ -105,7 +105,7 @@ def check(day: str) -> dict:
                     elif has_title:
                         alive = True
                     origin = ex.get("origin_url")
-                    if alive and origin and "naver" not in origin:
+                    if alive and origin and origin.startswith("http") and "naver" not in origin:
                         try:
                             op = ctx.new_page()
                             ro = op.goto(origin, wait_until="domcontentloaded", timeout=30000)
