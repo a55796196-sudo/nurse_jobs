@@ -298,6 +298,31 @@ def schedule_publish(page, fr, day: str, category: str, tags: str = "") -> bool:
         return False
 
 
+def draft_tags(page, fr, tags: str) -> None:
+    """임시저장 글에도 태그를 미리 넣어 둠: 발행 창을 열어 태그 칸에 입력 → 발행하지 않고 창만 닫음.
+    (네이버가 임시저장에 태그를 같이 저장하는 경우에만 남음. 실패해도 저장은 계속)"""
+    if not tags:
+        return
+    try:
+        fr.locator("button[class*='publish_btn'], button:has-text('발행')").first.click()
+        pause(1.5, 2.5)
+        fill_tags(page, fr, tags)
+        closed = False
+        for sel in ("[class*='layer_publish'] button[class*='close']", "button[class*='btn_close']", "button[aria-label*='닫기']"):
+            b = fr.locator(sel).first
+            if b.count():
+                b.click()
+                closed = True
+                break
+        if not closed:
+            page.keyboard.press("Escape")
+        pause(1, 1.5)
+    except Exception as e:  # noqa: BLE001
+        log(f"  임시저장 글 태그 넣기 못 함 ({str(e)[:60]}) — 발행할 때 [태그 복사]로 넣으세요")
+        page.keyboard.press("Escape")
+        pause(1, 1.5)
+
+
 def save_draft(fr) -> None:
     for loc in (fr.get_by_role("button", name="저장", exact=True), fr.locator("button[class*='save_btn']")):
         try:
@@ -372,18 +397,20 @@ def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thum
             pass
         pub_day = day.split("/")[-1]
         is_summary = body_btn.startswith("copyHtml('sb'")
+        tags = ""
+        try:
+            tid = "stg" if is_summary else ("tg" + (bid[2:] if bid.startswith("pb") else ""))
+            tl = work.locator(f"#{tid}")
+            tags = (tl.text_content() or "").strip() if tl.count() else ""
+        except Exception:  # noqa: BLE001
+            pass
         if (AUTO_PUBLISH or (is_summary and AUTO_PUBLISH_SUMMARY)) and cat and pub_day > datetime.now(KST).date().isoformat():
             page.bring_to_front()
-            tags = ""
-            try:
-                tid = "stg" if is_summary else ("tg" + (bid[2:] if bid.startswith("pb") else ""))
-                tl = work.locator(f"#{tid}")
-                tags = (tl.text_content() or "").strip() if tl.count() else ""
-            except Exception:  # noqa: BLE001
-                pass
             if schedule_publish(page, fr, pub_day, cat, tags):
                 _mark(key, title)
                 return
+        page.bring_to_front()
+        draft_tags(page, fr, tags)
         save_draft(fr)
         _mark(key, title)
         log(f"  임시저장 완료")
