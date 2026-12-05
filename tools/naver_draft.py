@@ -332,9 +332,9 @@ def schedule_publish(page, fr, day: str, category: str, tags: str = "") -> bool:
 def open_publish(fr) -> None:
     """맨 위 '발행' 버튼만 누름. '예약 발행 3건'(예약 글 목록)도 '발행'이 들어가 잘못 눌리던 문제 (12/6)."""
     import re
-    btn = fr.locator("button[class*='publish_btn']")
+    btn = fr.locator("button").filter(has_text=re.compile(r"^\s*발행\s*$"))   # 글자가 정확히 '발행'인 버튼 우선
     if not btn.count():
-        btn = fr.locator("button").filter(has_text=re.compile(r"^\s*발행\s*$"))
+        btn = fr.locator("button[class*='publish_btn']").filter(has_not_text="예약")
     if not btn.count():
         raise RuntimeError("'발행' 버튼을 찾지 못함")
     btn.first.click()
