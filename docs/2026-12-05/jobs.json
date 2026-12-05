@@ -61,12 +61,12 @@
   "ig_tip": "보험심사로 경력 전환을 노리는 간호사에게 적합. 2028년 4월까지 근무하는 대체직.",
   "department": "보험심사팀",
   "salary": null,
-  "work_hours": "원문에 근무시간 없음 (병원 규정)",
+  "work_hours": "공고에 기재 없음",
   "benefits": [],
   "faq": [],
   "intro": "원주세브란스기독병원 보험심사팀에서 심사간호사를 뽑습니다.\n육아휴직 대체 계약직이지만 근무기간이 2028년 4월까지로 1년 넘게 심사 경력을 쌓을 수 있습니다.\n보험심사관리사 1급이나 심사청구 경험이 있다면 우대받습니다.",
   "salary_detail": [
-   "원문에 급여 금액 없음 (병원 규정에 따름)"
+   "공고에 급여 금액 기재 없음"
   ],
   "duties": [
    "보험심사팀 심사간호사 업무 (육아휴직 대체)"
@@ -2445,7 +2445,7 @@
   "faq": [],
   "intro": "차병원그룹 계열 CRO인 서울씨알오에서 경력 CRA를 뽑습니다.\n08~10시 사이 자유 출근하는 선택적 근무시간제이고 연차에 따라 재택근무도 가능합니다.\n항암 과제 경험이 있다면 우대받을 수 있습니다.",
   "salary_detail": [
-   "회사 내규에 따름 (원문에 금액 없음)",
+   "회사 내규에 따름 (공고에 금액 기재 없음)",
    "지원 시 직전 연봉 기재 필수"
   ],
   "duties": [
@@ -2548,7 +2548,8 @@
     "https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fprofiles.greetinghr.com%2Fgroup%2F6b7fdae2-0128-45f2-8970-e72117b58add%22&type=ff500_300",
     "https://cafeptthumb-phinf.pstatic.net/MjAyMzA3MTRfMTMw/MDAxNjg5MzM0MTg4MzE5.ke5EMKztSp6UZCiHGAo45BK_qUgMqITsRLwjgfyIw8Yg.IDxXqP9O-4kzguhmaXPCPA89RSDBDOq5CPgnuxawsisg.JPEG/20230714_wanted_banner_dm_to_user_scaled.jpg?type=w1600"
    ],
-   "detail_url": "https://m.cafe.naver.com/ca-fe/web/cafes/15621235/articles/378283"
+   "detail_url": "https://m.cafe.naver.com/ca-fe/web/cafes/15621235/articles/378283",
+   "shortlist": true
   },
   "is_target": true,
   "category": "연구",
@@ -3206,7 +3207,8 @@
    "writer": "검정티티새",
    "deadline_time": null,
    "image_urls": [],
-   "detail_url": "https://m.cafe.naver.com/ca-fe/web/cafes/15621235/articles/378511"
+   "detail_url": "https://m.cafe.naver.com/ca-fe/web/cafes/15621235/articles/378511",
+   "shortlist": true
   },
   "is_target": true,
   "category": "연구",
