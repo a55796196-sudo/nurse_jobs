@@ -129,7 +129,7 @@ def post_html(g: dict, day: str = "") -> str:
     out += [_br(ASK), _gap()]
     from .blog import ig_cta_html
     out += [ig_cta_html(center=True), _br("읽어주셔서 감사합니다."), _gap()]
-    out.append(f"<p {C}>" + " ".join(f"#{_e(t)}" for t in tags(g)) + "</p>")
+    # 해시태그는 본문에 넣지 않고 발행할 때 태그 칸에만 (사용자 12/6). 작업실 [태그 복사]
     return "\n".join(x for x in out if x)
 
 

@@ -190,6 +190,9 @@ def _manwon(thousand: int) -> str:
     return f"약 {round(thousand / 10):,}만 원"
 
 
+SUMMARY_TAGS = "#탈임상 #탈임상간호사 #간호사채용 #간호사이직 #간호사채용공고 #공공기관채용 #보건교사채용 #채용공고총정리"
+
+
 def blog_tags(job: Job) -> list[str]:
     """네이버 태그 칸에 넣을 태그 (5~10개)."""
     tags = [f"{_org(job).replace(' ', '')}채용", "간호사채용", "탈임상", "탈임상간호사"]
@@ -302,7 +305,7 @@ def post_html(job: Job, today: date) -> str:
     out.append("</ul><p>※ 공고 내용을 요약한 글입니다. 지원 전 원문 공고문을 꼭 확인하세요.</p><p>&nbsp;</p>")
     out.append(ig_cta_html())
 
-    out.append("<p>" + " ".join(f"#{_e(t)}" for t in blog_tags(job)) + "</p>")
+    # 해시태그는 본문에 넣지 않는다 — 발행할 때 태그 칸에만 (본문 #태그가 태그로 또 붙어 이중으로 보임, 사용자 12/6). 작업실 [태그 복사] 사용
     return "\n".join(out)
 
 
@@ -420,5 +423,5 @@ def summary_html(jobs: list[Job], today: date) -> str:
     out.append("<p>📝 정리글에는 급여·자격요건·전형 절차·근무시간을 공고별로 자세히 정리해 두었습니다.</p>")
     out.append("<p>※ 마감일은 공고 기준이며, 조기 마감될 수 있으니 원문을 꼭 확인하세요.</p><p>&nbsp;</p>")
     out.append(ig_cta_html())
-    out.append("<p>#탈임상 #탈임상간호사 #간호사채용 #간호사이직 #간호사채용공고 #공공기관채용 #보건교사채용 #채용공고총정리</p>")
+    # 해시태그는 본문에 넣지 않고 발행할 때 태그 칸에만 (사용자 12/6) — SUMMARY_TAGS, 작업실 [태그 복사]
     return "\n".join(out)

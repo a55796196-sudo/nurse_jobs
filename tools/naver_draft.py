@@ -221,7 +221,24 @@ def insert_place(page, fr, queries: list[str]) -> bool:
     return False
 
 
-def schedule_publish(page, fr, day: str, category: str) -> bool:
+def fill_tags(page, fr, tags: str) -> None:
+    """발행 창의 태그 칸에 태그 입력 (본문에는 해시태그를 넣지 않음, 사용자 12/6). 실패해도 발행은 계속."""
+    words = [t.lstrip("#") for t in (tags or "").split() if t.strip("#")][:30]
+    if not words:
+        return
+    try:
+        box = fr.locator("input[placeholder*='태그'], input[class*='tag_input'], #tag-input").first
+        box.click()
+        for w in words:
+            box.type(w, delay=40)
+            page.keyboard.press("Enter")
+            pause(0.2, 0.4)
+        log(f"  태그 {len(words)}개 입력")
+    except Exception as e:  # noqa: BLE001
+        log(f"  태그 입력 못 함 ({str(e)[:60]}) — 발행 후 직접 추가하세요")
+
+
+def schedule_publish(page, fr, day: str, category: str, tags: str = "") -> bool:
     """'발행' → 카테고리 선택 → 예약(발행일 09:00) → 발행. 화면 값이 맞는지 확인하고, 하나라도 어긋나면 발행하지 않음
     (그 경우 호출한 쪽에서 임시저장으로 남김). 성공하면 True."""
     y, m, d = (int(x) for x in day.split("-"))
@@ -267,6 +284,7 @@ def schedule_publish(page, fr, day: str, category: str) -> bool:
         import re
         if not re.search(rf"{y}\D+0?{m}\D+0?{d}(\D|$)", date_txt or "") or hour != "09":
             raise RuntimeError(f"예약 날짜·시각 확인 실패 ({date_txt} {hour}시)")
+        fill_tags(page, fr, tags)
         # 3) 최종 발행(예약)
         fr.locator("button[class*='confirm_btn']:has-text('발행'), [class*='layer_btn_area'] button:has-text('발행')").first.click()
         pause(3, 5)
@@ -355,7 +373,14 @@ def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thum
         is_summary = body_btn.startswith("copyHtml('sb'")
         if (AUTO_PUBLISH or (is_summary and AUTO_PUBLISH_SUMMARY)) and cat and pub_day > datetime.now(KST).date().isoformat():
             page.bring_to_front()
-            if schedule_publish(page, fr, pub_day, cat):
+            tags = ""
+            try:
+                tid = "stg" if is_summary else ("tg" + (bid[2:] if bid.startswith("pb") else ""))
+                tl = work.locator(f"#{tid}")
+                tags = (tl.text_content() or "").strip() if tl.count() else ""
+            except Exception:  # noqa: BLE001
+                pass
+            if schedule_publish(page, fr, pub_day, cat, tags):
                 _mark(key, title)
                 return
         save_draft(fr)

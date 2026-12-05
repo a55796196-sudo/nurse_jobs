@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .models import CATEGORIES, Job
 from .render import d_day
-from .blog import SUMMARY_CATEGORY, blog_category, _emp, _org, blog_tags, picks, post_html, post_title, summary_html, summary_title
+from .blog import SUMMARY_TAGS, SUMMARY_CATEGORY, blog_category, _emp, _org, blog_tags, picks, post_html, post_title, summary_html, summary_title
 from .render import blog_thumb, summary_thumb, thumb
 
 STYLE = """
@@ -90,7 +90,7 @@ def blog_html(jobs: list[Job], today: date) -> str:
     tags = {"탈임상", "간호사채용", "간호사이직", "탈임상간호사"}
     for j in jobs:
         tags.update(t.replace(" ", "") for t in j.tags)
-    out.append("<p>" + " ".join(f"#{_e(t)}" for t in list(tags)[:25]) + "</p>")
+    # 해시태그는 본문에 넣지 않고 발행할 때 태그 칸에만 (사용자 12/6) — 작업실 #stg [태그 복사]
     return "\n".join(out)
 
 
@@ -253,6 +253,8 @@ def build_day(jobs: list[Job], today: date, docs: Path, card_paths: list[list[Pa
 <div id="sb" class="post">{summary_html(open_jobs, today)}</div></details>
 <div class="row"><span class="muted">이 글은 매일 새로 올리거나, 기존 글을 수정해서 갱신해도 돼요</span>
 <button onclick="copyHtml('sb',this)">본문 복사</button></div>
+<div class="row" style="margin-top:10px"><pre id="stg" style="flex:1;margin:0">{_e(SUMMARY_TAGS)}</pre>
+<button onclick="copyText('stg',this)">태그 복사</button></div>
 <div class="row" style="margin-top:10px;align-items:flex-start"><a href="thumb-summary.png" download><img src="thumb-summary.png" alt="정리 썸네일" style="width:160px;border-radius:8px;border:1px solid var(--line)"></a>
 <span class="muted">썸네일: 이미지를 눌러 저장</span></div></div>
 
