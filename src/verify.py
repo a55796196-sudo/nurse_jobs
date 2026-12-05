@@ -81,6 +81,48 @@ def check(day: str) -> dict:
                         why = f"마감일 {d['endDate']} 지남"
                     else:
                         alive = True
+                elif j.source == "navercafe":
+                    # 카페 글: 삭제됐거나 제목에 [마감]·채용완료가 붙었는지, 글이 가리키는 회사 채용 페이지가 마감인지 (사용자 12/6: 상시 공고도 매일 확인)
+                    page.goto("about:blank")
+                    r = page.goto(ex.get("detail_url") or f"https://m.cafe.naver.com/ca-fe/web/cafes/15621235/articles/{j.source_id}",
+                                  wait_until="domcontentloaded", timeout=45000)
+                    page.wait_for_timeout(3000)
+                    parts = []
+                    for fr in page.frames:
+                        try:
+                            parts.append(" ".join(fr.inner_text("body").split()))
+                        except Exception:  # noqa: BLE001
+                            pass
+                    txt = max(parts, key=len) if parts else ""
+                    words = _title_words(re.sub(r"\[[^\]]*\]", " ", j.title))
+                    has_title = not words or sum(w in txt for w in words) >= max(1, len(words) // 2)
+                    gone = re.search(r"삭제되었거나|삭제된 게시글|존재하지 않는 게시글|게시글이 없습니다|권한이 없", txt)
+                    head = txt[:400]
+                    if r and r.status in (404, 410) or gone:
+                        why = f"카페 글 삭제됨 ({gone.group(0) if gone else r.status})"
+                    elif re.search(r"[\[(【]\s*(마감|모집\s*완료|채용\s*완료|종료)\s*[\])】]|채용\s*완료|모집\s*완료|마감되었습니다", head):
+                        why = "카페 글 제목·본문 위쪽에 마감 표시"
+                    elif has_title:
+                        alive = True
+                    origin = ex.get("origin_url")
+                    if alive and origin and "naver" not in origin:
+                        try:
+                            op = ctx.new_page()
+                            ro = op.goto(origin, wait_until="domcontentloaded", timeout=30000)
+                            op.wait_for_timeout(3000)
+                            ot = " ".join(op.inner_text("body").split())[:3000]
+                            op.close()
+                            if ro and ro.status in (404, 410):
+                                why, alive = f"회사 채용 페이지 {ro.status} (공고 없음)", False
+                            elif CLOSED_TOP.search(ot) or re.search(r"(지원|모집|채용)(이|은)?\s*마감(되었|된)|마감된\s*(포지션|공고)|종료된\s*(포지션|공고)|더 이상 지원할 수 없", ot):
+                                why, alive = "회사 채용 페이지에 마감 표시", False
+                        except Exception as e:  # noqa: BLE001
+                            print(f"[verify] 카페 원문 링크 확인 실패 {j.key}: {str(e)[:60]}")
+                    if not why and not alive:
+                        strikes[j.key] = strikes.get(j.key, 0) + 1
+                        if strikes[j.key] >= 2:
+                            why = f"카페 글이 {strikes[j.key]}번 연속 확인되지 않음 — 내려간 공고로 봄"
+                        print(f"[verify] 확인 불가 {j.key} {j.org} 화면: {txt[:120]}")
                 elif j.source in ("work24", "incruit"):
                     u = ex.get("detail_url") if j.source == "work24" else j.url
                     if u and ("work24.go.kr" in u or "incruit.com" in u):
