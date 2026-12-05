@@ -1,35 +1,41 @@
 {
  "글1 강남구보건소": {
-  "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1240450",
-  "ok": false,
-  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.nursejob.co.kr/recruit/recruit_view.php?r_"
+  "url": "https://health.gangnam.go.kr/web/community/gosi/66167/view.do?&pgno=2",
+  "ok": true,
+  "status": 200,
+  "hit": "6/7",
+  "why": ""
  },
- "글2 국립중앙의료원": {
+ "글2 양산부산대학교병원": {
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55752558",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_"
+ },
+ "글3 국립중앙의료원": {
   "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274359",
   "ok": true,
   "status": 200,
   "hit": "6/6",
   "why": ""
  },
- "글3 삼성서울병원": {
+ "글4 동군산병원": {
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55761207",
+  "ok": false,
+  "why": "열기 실패: Page.goto: net::ERR_CONNECTION_RESET at https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55761207\nCall log:\n  -"
+ },
+ "글5 삼성서울병원": {
   "url": "https://cafe.naver.com/cracrc/378202",
-  "ok": true,
-  "status": 200,
-  "hit": "3/7",
-  "why": ""
+  "ok": false,
+  "why": "열기 실패: Page.goto: Navigation to \"https://cafe.naver.com/cracrc/378202\" is interrupted by another navigation to \"chrome-error://"
  },
- "글4 신촌세브란스병원": {
+ "글6 신촌세브란스병원": {
   "url": "https://cafe.naver.com/cracrc/378195",
-  "ok": true,
-  "status": 200,
-  "hit": "12/12",
-  "why": ""
+  "ok": false,
+  "why": "열기 실패: Page.goto: Navigation to \"https://cafe.naver.com/cracrc/378195\" is interrupted by another navigation to \"https://cafe.na"
  },
- "글5 서울아산병원": {
+ "글7 서울아산병원": {
   "url": "https://cafe.naver.com/cracrc/377769",
-  "ok": true,
-  "status": 200,
-  "hit": "8/8",
-  "why": ""
+  "ok": false,
+  "why": "열기 실패: Page.goto: Navigation to \"https://cafe.naver.com/cracrc/377769\" is interrupted by another navigation to \"https://cafe.na"
  }
 }
