@@ -54,6 +54,7 @@ def _resting(path: Path) -> bool:
     except (OSError, ValueError):
         return False
 KST = timezone(timedelta(hours=9))
+QUIET_START, QUIET_END = 1, 7   # 이 시간(KST)에는 예약 업로드를 하지 않음
 # 계정 보호: 하루 상한 (넘으면 다음 날로)
 FEED_PER_DAY = 2
 STORY_PER_DAY = 8
@@ -295,6 +296,11 @@ def main(argv: list[str]) -> None:
             return
 
     if target == "next":
+        # GitHub 예약 실행이 몇 시간씩 늦게 와서 새벽에 올라가는 것 방지 (KST 01~07시는 건너뜀, 다음 실행 때 올림)
+        h = datetime.now(KST).hour
+        if QUIET_START <= h < QUIET_END and not dry:
+            print(f"새벽 시간(KST {h}시)이라 건너뜁니다. 다음 예약 실행 때 올립니다.")
+            return
         try:
             cd = json.loads(COOLDOWN.read_text(encoding="utf-8"))
             if cd.get("blocked"):
