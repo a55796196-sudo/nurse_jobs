@@ -193,6 +193,18 @@ def collect() -> Path | None:
         m = re.search(r"cafes/15621235/articles/(\d+)|cafe\.naver\.com/cracrc/(\d+)", f"{j.url} {(j.extra or {}).get('source_url') or ''}")
         return (m.group(1) or m.group(2)) if m else None
     jobs = [j for j in jobs if not (j.source == "nursevillage" and _nv_cafe_id(j) in (cafe_ids | seen_cafe))]
+    # 반대로, 널스빌리지가 예전에 옮겨 실어 이미 수집한 카페 글은 카페 쪽을 건너뜀 (12/6: 12/2에 올린 글이 카페판으로 다시 뽑힘)
+    nv_had = set()
+    for f in list((ROOT / "data" / "jobs").glob("*.json")) + list((ROOT / "data" / "inbox").glob("*.json")):
+        try:
+            for d in json.loads(f.read_text(encoding="utf-8")):
+                if d.get("source") == "nursevillage":
+                    cid = _nv_cafe_id(Job(**{k: v for k, v in d.items() if k in Job.__dataclass_fields__}))
+                    if cid:
+                        nv_had.add(cid)
+        except Exception:  # noqa: BLE001
+            pass
+    jobs = [j for j in jobs if not (j.source == "navercafe" and j.source_id in nv_had)]
 
     uniq: dict[str, Job] = {}
     titles = set()
