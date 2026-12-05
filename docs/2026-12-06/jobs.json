@@ -4,7 +4,7 @@
   "source_id": "K141322611300013",
   "title": "[영주적십자병원] 정규직 보험 심사 간호사 모집",
   "org": "영주적십자병원",
-  "url": "https://www.redcross.or.kr/redrecruit/",
+  "url": "https://www.redcross.or.kr/redrecruit/reMenuAction.do",
   "deadline": "2026-12-14",
   "location": "경북 영주시",
   "employment_type": "정규직",
@@ -385,9 +385,9 @@
  {
   "source": "nursevillage",
   "source_id": "107356",
-  "title": "2027년 시흥시보건소 행복건강센터 기간제근로자(간호사) 채용 공고 D-5",
+  "title": "2027년 시흥시보건소 행복건강센터 기간제근로자(간호사) 모집 공고",
   "org": "시흥시보건소",
-  "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1240419",
+  "url": "https://www.siheung.go.kr/main/saeol/gosi/view.do?seCode=01&&notAncmtMgtNo=87025&mId=0401040100",
   "deadline": "2026-12-10",
   "location": "경기 시흥시",
   "employment_type": "기간제 (계약직)",
@@ -399,18 +399,19 @@
    "origin_url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1240419",
    "deadline_time": null,
    "list_text": "시흥시보건소 · 2027년 시흥시보건소 행복건강센터 기간제근로자(간호사) 채용 공고 D-5 · 시흥시 · 계약직 · 경력 무관 · 상근직",
-   "source_name": "널스빌리지",
+   "source_name": "시흥시 고시/공고",
    "source_url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1240419",
-   "homepage_url": null,
+   "homepage_url": "https://www.siheung.go.kr/main/saeol/gosi/view.do?seCode=01&&notAncmtMgtNo=87025&mId=0401040100",
    "origin_site": "nursejob",
    "origin_text": "",
-   "summary_page": true
+   "summary_page": true,
+   "apply": "방문접수(시흥시 호현로 55, 시흥시보건소 4층 건강증진과) 또는 전자우편(annesuri@korea.kr), 우편 불가 / 문의 031-310-5874"
   },
   "is_target": true,
   "category": "공공",
   "subcategory": "보건소/지자체",
   "job_role": "간호사",
-  "summary": "시흥시 행복건강센터 기간제 간호사 8명. 일급 80,640원, 1일 6시간, 운전 필수.",
+  "summary": "시흥시 행복건강센터 8곳에서 일할 기간제 간호사 8명. 2027년 1년 계약, 1일 6시간 주5일, 일급 80,640원. 운전 필수.",
   "requirements": [
    "간호사 면허",
    "운전 가능"
@@ -424,43 +425,50 @@
   ],
   "blog_pick": true,
   "qualifications": [
+   "만 18세 이상 (2008.12.1. 이전 출생자, 공고일 2026.12.1. 기준)",
    "간호사 면허 소지자",
    "운전면허 소지 및 실제 운전 가능한 자",
-   "만 18세 이상 (2008.12.01 이전 출생자)"
+   "「지방공무원법」 제31조 결격사유에 해당하지 않는 자",
+   "「부패방지권익위법」 제82조에 따른 비위면직자 등 취업제한 사유가 없는 자"
   ],
   "preferred": [
-   "국가유공자·보훈대상자·취업보호대상자",
-   "고용촉진장려금 대상자",
-   "장애인, 중장년층, 여성(우대 가능한 경우)"
+   "채용분야 관련 경력자",
+   "시흥시 장기 거주자 (공고일 기준 주민등록상 현재 거주자에 한해 총 거주기간 인정)",
+   "업무 관련 자격증 소지자 (PC 활용 또는 보건의료 분야)",
+   "자원봉사 실적 보유자 (1365·VMS 실적)",
+   "※ 우대사항은 증빙자료 제출 필수 / 법정·사회형평·기타 가점 별도 (최대 10점)"
   ],
-  "process": "서류전형 → 면접전형",
-  "headcount": "8명",
+  "process": "서류전형(12/15 발표) → 면접(12/17) → 최종합격 발표(12/22)",
+  "headcount": "8명 (센터별 1명)",
   "blog_comment": null,
-  "ig_tip": "짧은 근무시간의 보건소 일을 찾는 간호사에게 적합. 운전 필수, 근무 센터는 배정.",
+  "ig_tip": "짧은 근무시간의 보건소 일을 찾는 간호사에게 적합. 운전 필수, 시흥 장기 거주·관련 경력은 서류 점수에 반영.",
   "department": "행복건강센터",
-  "salary": "일급 80,640원",
-  "work_hours": "주 5일(월~금) 10:00~17:00 (휴게 1시간 포함, 1일 6시간)",
+  "salary": "월 약 210만원 (일급 80,640원 환산)",
+  "work_hours": "1일 6시간, 주 5일(월~금) 10:00~17:00 (휴게 1시간 포함)",
   "benefits": [
-   "4대보험",
-   "주휴·연차수당, 출장비 별도"
+   "국민연금",
+   "건강보험(노인장기요양보험 포함)",
+   "고용보험",
+   "산재보험"
   ],
   "faq": [],
-  "intro": "시흥시보건소가 관내 행복건강센터에서 일할 기간제 간호사 8명을 한꺼번에 뽑습니다.\n1일 6시간(10:00~17:00) 주5일 근무라 시간 여유가 있는 편이고 주휴·연차수당과 출장비가 따로 나옵니다.\n혈압·혈당 측정과 건강증진 프로그램을 맡는 지역 밀착형 업무입니다.",
+  "intro": "시흥시보건소가 관내 행복건강센터 8곳에 기간제 간호사를 1명씩, 모두 8명 뽑습니다.\n10:00~17:00 하루 6시간 주5일 근무이고 주휴·연차수당과 출장비가 따로 나옵니다.\n혈압·혈당 측정 같은 건강서비스와 건강증진 프로그램을 맡는 지역 밀착형 업무입니다.",
   "salary_detail": [
-   "일급 80,640원 (시급 13,440원 × 6시간)",
-   "주휴수당·연차수당 별도 지급",
-   "출장비 별도"
+   "일급 80,640원 (시급 13,440원)",
+   "주휴·연차수당 등 별도 지급, 출장비 별도",
+   "월 금액은 일급 × 주휴 포함 월 유급일수(약 26.1일)로 환산한 참고값"
   ],
   "duties": [
    "건강서비스(혈압, 혈당 등) 제공",
    "건강증진 프로그램 운영",
    "민원 상담업무(출장) 등",
-   "타 센터 근무 지원"
+   "타 센터 근무 지원",
+   "※ 근무시간 및 장소는 기관 운영상 필요에 따라 변동될 수 있음"
   ],
   "contract_period": "2027.01.01~2027.12.31",
-  "address": "시흥시 관내 행복건강센터 (능곡·미산·배곧·신현·신천·월곶·월곶2·은계 중 배정)",
-  "deadline_time": null,
-  "education": null
+  "address": "시흥시 관내 행복건강센터 8곳 중 배정: 능곡(능곡로 140)·미산(미산동 97-5)·배곧(배곧4로 94-41)·신현출장진료소(신현로 46)·신천(삼미시장2길 40)·월곶(군자로 32)·월곶2(월곶중앙로30번안길 7)·은계(수인로3247번길 33)",
+  "deadline_time": "18:00",
+  "education": "학력무관"
  },
  {
   "source": "nursevillage",
@@ -1033,7 +1041,8 @@
    "homepage_url": null,
    "origin_site": "saramin",
    "origin_text": "",
-   "summary_page": true
+   "summary_page": true,
+   "shortlist": true
   },
   "is_target": true,
   "category": "공공",
