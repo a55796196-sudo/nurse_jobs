@@ -127,7 +127,7 @@
    "채혈 업무 없음",
    "업무 시작: 2027년 1월"
   ],
-  "contract_period": "2027년 1월 업무 시작 (계약기간은 공고에 기재 없음)",
+  "contract_period": "2027년 1월 업무 시작",
   "address": "삼성서울병원 암병원 (서울 강남구)",
   "deadline_time": null,
   "education": null
@@ -516,7 +516,7 @@
   "duties": [
    "종양내과 대장암팀 연구간호사(CRC) 업무"
   ],
-  "contract_period": "공고에 기재 없음",
+  "contract_period": null,
   "address": "서울아산병원 (서울 송파구)",
   "deadline_time": null,
   "education": null
