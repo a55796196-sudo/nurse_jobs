@@ -1,7 +1,8 @@
 {
- "reviewed_at": "2026-12-06T20:58+09:00",
+ "reviewed_at": "2026-12-06T21:28+09:00",
  "remaining_issues": [
   "글1 대보정보통신: 원문 상세를 못 읽음 (site_text·origin_text 없음) — 다시 수집하거나 사용자에게 캡처 요청",
+  "글2 제이인츠바이오: 원문에 있는데 비어 있음 → 근무시간",
   "글2 제이인츠바이오: 사람인 원문 미수집 — 직무내용·우대·자격 상세가 빠졌을 가능성 큼 (사용자에게 캡처 요청)",
   "글4 수원센텀병원: 지원자격이 1개뿐 — 원문 전체 확인",
   "링크 확인 실패 글1 대보정보통신: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView",

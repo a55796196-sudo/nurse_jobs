@@ -271,6 +271,14 @@ def check(path: Path, strict: bool = True) -> list[str]:
             miss = _missing(j)
             if miss:
                 errors.append(f"#{i} 원문에 있는데 비어 있음({', '.join(miss)}): {j.title} — 원문 확인 후 채우고, 정말 없으면 해당 칸에 '공고문 확인 필요' 등 사실대로 적기 (널스빌리지·사람인 같은 출처 메모는 금지)")
+        if j.blog_pick and j.is_target:
+            # 글에 나가는 칸에 출처·작업 메모가 남지 않게 (사용자 12/6: '원문(널스빌리지 요약)에 없음' 등)
+            for f in ("salary", "salary_detail", "work_hours", "contract_period", "employment_type", "benefits", "qualifications",
+                      "preferred", "duties", "process", "headcount", "education", "address", "intro", "summary", "ig_tip"):
+                v = getattr(j, f, None)
+                for s in (v if isinstance(v, list) else [v]):
+                    if isinstance(s, str) and re.search(r"원문에|원문\(|널스빌리지|널스잡|고용24|인크루트\s*(표기|기업|기준)|사람인\s*표기|요약\s*기준|캡처\s*필요|미확인|확인\s*못", s):
+                        errors.append(f"#{i} 글 칸({f})에 출처·작업 메모: '{s[:40]}' — 독자용 표현으로 (예: 공고에 금액 기재 없음): {j.title}")
         if j.is_target is None:
             errors.append(f"#{i} 미분류: {j.title}")
         elif j.is_target and j.category not in CATEGORIES:
