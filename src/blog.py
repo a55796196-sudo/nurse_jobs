@@ -33,7 +33,8 @@ def ig_cta_html(center: bool = False, day: str | None = None) -> str:
                 f"이웃 추가해 두면 새 공고를 놓치지 않습니다.</p><p>&nbsp;</p>")
     if pub < IG_CTA_FROM:
         return neighbor
-    return neighbor + (f"<p{st}>📢 <b>새 공고는 매일 아침 인스타그램 스토리에 먼저 올라옵니다.</b><br>"
+    # '아침에 먼저'는 쓰지 않는다 — GitHub 예약 실행이 늦어 스토리가 낮·저녁에 올라가는 날이 많음 (사용자 12/7 지적)
+    return neighbor + (f"<p{st}>📢 <b>새 공고는 인스타그램 스토리에도 올라옵니다.</b><br>"
             f"마감 하루 전 알림도 스토리로 보내드립니다.<br>"
             f'👉 인스타그램 <a href="{IG_URL}">@{IG_ID}</a> 팔로우하고 놓치지 마세요</p><p>&nbsp;</p>')
 
