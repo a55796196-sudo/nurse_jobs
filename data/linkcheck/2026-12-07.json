@@ -1,0 +1,33 @@
+{
+ "글1 대보정보통신": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55716503&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView"
+ },
+ "글2 제이인츠바이오": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55582657",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글3 구로구보건소": {
+  "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3788832",
+  "ok": false,
+  "status": 403,
+  "hit": "0/10",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ },
+ "글4 수원센텀병원": {
+  "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3784707",
+  "ok": false,
+  "status": 403,
+  "hit": "0/5",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ },
+ "글5 서울세계로병원": {
+  "url": "https://job.nurscape.net/Jobs/Details/605379",
+  "ok": false,
+  "status": 403,
+  "hit": "1/4",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ }
+}
