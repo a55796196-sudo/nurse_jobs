@@ -48,16 +48,25 @@ PUBLISH_TIME = os.environ.get("NAVER_PUBLISH_TIME", "09:00")
 
 
 def _slot_hm(key: str, n_posts: int, gslot: str = "") -> tuple[str, str]:
-    """글 종류·순서별 예약 시각. 총정리=기준 시각(기본 09:00), 공고 글 n번=기준+n시간, 가이드=GUIDE_SLOT_HOUR/맨 마지막."""
+    """글 종류·순서별 예약 시각 (사용자 요청 12/6). 같은 시각에 두 글이 나가지 않게 한다.
+    총정리 = 기준 시각(기본 09:00) / 가이드 실무/직장생활 11시·자격증/시험 15시 자리는 먼저 비워 두고
+    공고 글 1번부터 기준+1시간부터 차례로(가이드 자리는 건너뜀) / 취업준비·직무알아보기 가이드는 마지막 공고 글 다음."""
     h0, m0 = (int(x) for x in _pub_hm())
+    reserved = GUIDE_SLOT_HOUR.get(gslot)
+    job_hours, h = [], h0 + 1
+    for _ in range(max(n_posts, 0)):
+        while h == reserved:
+            h += 1
+        job_hours.append(h)
+        h += 1
     if key.endswith("/summary"):
-        h = h0
+        hour = h0
     elif key.startswith("guides/"):
-        h = GUIDE_SLOT_HOUR.get(gslot, h0 + n_posts + 1)
+        hour = reserved if reserved is not None else h   # h = 마지막 공고 글 다음 빈 시각
     else:
-        h = h0 + int(key.rsplit("/", 1)[1])
-    h = min(h, 23)
-    return f"{h:02d}", f"{m0:02d}"
+        n = int(key.rsplit("/", 1)[1])
+        hour = job_hours[n - 1] if 0 < n <= len(job_hours) else h0 + n
+    return f"{min(hour, 23):02d}", f"{m0:02d}"
 
 
 def _pub_hm() -> tuple[str, str]:
@@ -542,6 +551,14 @@ def run(day: str, only: int | None, with_summary: bool, redo: bool = False) -> N
         work = ctx.pages[0] if ctx.pages else ctx.new_page()
         ok = fail = 0
         n_posts = 0   # 그날 공고 글 수 (가이드 '맨 마지막' 시각 계산용)
+        # 가이드 예약 자리(11시·15시)를 공고 글이 피해 가도록, 그날 가이드 종류를 먼저 확인
+        gslot = ""
+        try:
+            work.goto(f"{PAGES}/guides/{day}/", wait_until="domcontentloaded")
+            gl = work.locator("#gslot")
+            gslot = (gl.text_content() or "").strip() if gl.count() else ""
+        except Exception:  # noqa: BLE001
+            gslot = ""
         # 1) 그날 공고 글  2) 그날 날짜의 주말 가이드 글 (미리 써둔 다음 주 가이드는 그 날짜가 되면 저장)
         for path in (day, f"guides/{day}"):
             if path.startswith("guides/") and only is not None:
@@ -552,13 +569,7 @@ def run(day: str, only: int | None, with_summary: bool, redo: bool = False) -> N
                     log(f"{day} 작업실 페이지에 글이 없습니다 ({PAGES}/{path}/)")
                 continue
             jobs = []
-            gslot = ""
             if path.startswith("guides/"):
-                try:
-                    gl = work.locator("#gslot")
-                    gslot = (gl.text_content() or "").strip() if gl.count() else ""
-                except Exception:  # noqa: BLE001
-                    gslot = ""
                 jobs.append((path, "copyText('pt',this)", "copyHtml('pb',this)", "thumb.png"))
             else:
                 n_posts = work.locator("button[onclick^=\"copyText('pt\"]").count()

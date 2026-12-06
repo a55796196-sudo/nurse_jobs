@@ -41,6 +41,12 @@ def time_slot(g: dict) -> str:
     return "직무알아보기"
 
 
+def blog_category(g: dict) -> str:
+    """네이버 블로그 카테고리 (사용자 블로그 카테고리 개편 12/6: 실무/직장생활·자격증/시험·취업준비·직무알아보기).
+    노트북 프로그램은 '>' 뒤 이름으로 고른다."""
+    return f"탈임상 가이드 > {time_slot(g)}"
+
+
 BASE_TAGS = ["탈임상", "탈임상간호사", "간호사이직", "간호사취업"]
 
 
@@ -406,7 +412,7 @@ def build(path: Path, docs: Path) -> Path:
 <p class="muted"><a href="../../">← 작업실 첫 화면</a></p>
 <h1>💡 {_e(day)} 탈임상 가이드</h1>
 
-<div class="box"><div class="row"><b>블로그 글</b><span class="muted">카테고리: <span id="ct">{_e(GUIDE_CATEGORIES[g['category']])}</span> · 예약 종류: <span id="gslot">{_e(time_slot(g))}</span></span></div>
+<div class="box"><div class="row"><b>블로그 글</b><span class="muted">카테고리: <span id="ct">{_e(blog_category(g))}</span> · 예약 종류: <span id="gslot">{_e(time_slot(g))}</span></span></div>
 <div class="row" style="margin-top:8px"><pre id="pt" style="flex:1;margin:0">{_e(g['title'])}</pre>
 <button onclick="copyText('pt',this)">제목 복사</button></div>
 <details open><summary class="muted" style="margin:10px 0;cursor:pointer">본문 미리보기 (접기)</summary>
