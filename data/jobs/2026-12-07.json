@@ -119,11 +119,11 @@
   "source": "work24",
   "source_id": "55716503",
   "title": "대보정보통신 전사 보건관리자 경력직 채용",
-  "org": "대보정보통신(주)",
+  "org": "대보정보통신",
   "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55716503&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
   "deadline": "2026-12-13",
   "location": "서울 송파구",
-  "employment_type": null,
+  "employment_type": "경력직 (원문에 고용형태 없음)",
   "raw_text": "대보정보통신 전사 보건관리자 경력직 채용 대보정보통신(주) 중견 가족 대보정보통신 전사 보건관리자 경력직 채용 해제됨 요약보기 회사내규에 따름 경력3년 학력무관 서울 송파구 D-12 마감일 : 2026-12-13 등록일 : 2026-12-01 ",
   "start_date": "2026-12-01",
   "extra": {
@@ -139,40 +139,48 @@
   "category": "기업",
   "subcategory": "보건관리자",
   "job_role": "보건관리자",
-  "summary": "대보정보통신 전사 보건관리자 경력직(서울 송파). 12/13 마감, 상세는 원문 확인.",
+  "summary": "대보정보통신 전사 보건관리자 경력직(경력 3년). 서울 송파구, 급여 회사 내규. 12/13 마감.",
   "requirements": [
    "경력직"
   ],
   "tags": [
-   "보건관리자",
-   "대보정보통신",
-   "서울"
+   "대보정보통신채용",
+   "보건관리자채용",
+   "산업간호사",
+   "송파구채용"
   ],
   "blog_pick": true,
-  "qualifications": [],
+  "qualifications": [
+   "경력 3년",
+   "학력무관"
+  ],
   "preferred": [],
   "process": null,
   "headcount": null,
   "blog_comment": null,
-  "ig_tip": null,
+  "ig_tip": "보건관리자 경력 3년 이상으로 서울 기업 자리를 찾는 간호사에게. 12/13 마감.",
   "department": null,
   "salary": null,
   "work_hours": null,
   "benefits": [],
   "faq": [],
-  "intro": null,
-  "salary_detail": [],
-  "duties": [],
+  "intro": "대보그룹 계열 대보정보통신이 전사 보건관리자를 경력직으로 뽑습니다.\n서울 송파 본사 기준 공고이며 보건관리자 경력 3년 이상을 요구합니다.\n기업 보건관리자로 이직을 준비하는 경력자라면 마감 전에 원문 조건을 확인할 만합니다.",
+  "salary_detail": [
+   "회사 내규에 따름"
+  ],
+  "duties": [
+   "전사 보건관리자 업무"
+  ],
   "contract_period": null,
   "address": null,
   "deadline_time": null,
-  "education": null
+  "education": "학력무관"
  },
  {
   "source": "work24",
   "source_id": "55582657",
   "title": "[[제이인츠바이오] 임상팀 CRA , Sr. CRA 경력사원 모집",
-  "org": "(주)제이인츠바이오",
+  "org": "제이인츠바이오",
   "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55582657",
   "deadline": "2026-12-15",
   "location": "서울 성동구",
@@ -192,36 +200,44 @@
   "category": "연구",
   "subcategory": "임상연구",
   "job_role": "CRA",
-  "summary": "제이인츠바이오 임상팀 CRA·Sr. CRA 경력사원 모집. 서울 성동구, 경력 2년 이상, 4년제 대졸.",
+  "summary": "제이인츠바이오(성수) 임상팀 CRA·Sr. CRA 경력직 정규직. 경력 2년 이상, 4년제. 12/15 마감.",
   "requirements": [
    "CRA 경력 2년 이상",
    "4년제 대졸"
   ],
   "tags": [
-   "CRA",
-   "제이인츠바이오",
-   "서울",
-   "임상팀"
+   "제이인츠바이오채용",
+   "CRA채용",
+   "임상팀",
+   "성수동",
+   "제약바이오"
   ],
   "blog_pick": true,
-  "qualifications": [],
+  "qualifications": [
+   "경력 최소 2년 이상",
+   "대졸(4년)"
+  ],
   "preferred": [],
-  "process": null,
-  "headcount": null,
+  "process": "사람인 온라인 지원",
+  "headcount": "0명",
   "blog_comment": null,
-  "ig_tip": null,
+  "ig_tip": "CRA·CRC 경력 2년 이상으로 회사 임상팀을 노리는 사람에게. 12/15 마감.",
   "department": "임상팀",
   "salary": null,
-  "work_hours": null,
+  "work_hours": "원문에 근무시간 없음",
   "benefits": [],
   "faq": [],
-  "intro": null,
-  "salary_detail": [],
-  "duties": [],
+  "intro": "서울 성수동의 의약 연구개발 기업 제이인츠바이오 임상팀에서 CRA·Sr. CRA 경력직을 뽑습니다.\n정규직이며 경력 2년 이상, 4년제 대졸이 조건입니다.\nCRC·CRA 경력을 바탕으로 회사 쪽 임상팀으로 옮기려는 사람에게 맞는 자리입니다.",
+  "salary_detail": [
+   "회사 내규에 따름 (원문에 금액 없음)"
+  ],
+  "duties": [
+   "임상팀 CRA·Sr. CRA 업무"
+  ],
   "contract_period": null,
-  "address": null,
+  "address": "서울 성동구 아차산로17길 49 (건대입구역 800m)",
   "deadline_time": null,
-  "education": null
+  "education": "대졸(4년)"
  },
  {
   "source": "nursevillage",
@@ -250,36 +266,57 @@
   "category": "기업",
   "subcategory": "보험심사",
   "job_role": "심사간호사",
-  "summary": "수원센텀병원 심사과 정규직 1명. 월~금 09:00~18:00, 수습 후 월 1~2회 토요 근무. 간호사·보건의료정보관리사 우대, 12/26 마감.",
+  "summary": "수원센텀병원 심사과 정규직 1명. 심사·청구·대관공서 업무, 평일 09~18시, 토 월 1~2회. 간호사 면허 우대.",
   "requirements": [
    "전문대졸 이상",
    "간호사 면허 우대"
   ],
   "tags": [
-   "수원센텀병원",
+   "수원센텀병원채용",
+   "심사간호사",
    "보험심사",
-   "정규직",
-   "수원"
+   "수원채용",
+   "정규직"
   ],
   "blog_pick": true,
-  "qualifications": [],
-  "preferred": [],
-  "process": null,
-  "headcount": null,
+  "qualifications": [
+   "학력: 대학(2,3년)"
+  ],
+  "preferred": [
+   "간호사 또는 보건의료정보관리사(구 의무기록사) 면허증 소지자",
+   "병원급 심사부서 근무 이력자",
+   "엑셀 고급능력 보유자, 컴퓨터활용능력 우수자",
+   "유관업무 경험자(실습/인턴)",
+   "인근 거주자, 즉시 출근 가능자"
+  ],
+  "process": "서류 → 1차 면접 → 최종 합격",
+  "headcount": "1명",
   "blog_comment": null,
-  "ig_tip": null,
+  "ig_tip": "심사 경력을 정규직으로 시작하려는 경기 남부 간호사에게 적합. 토요일 월 1~2회.",
   "department": "심사과",
   "salary": null,
-  "work_hours": null,
-  "benefits": [],
+  "work_hours": "주 5일 월~금 09:00~18:00, 토요일 09:00~13:00 (수습 이후 월 1~2회)",
+  "benefits": [
+   "4대보험",
+   "중식 100% 지원(부서에 따라 조식·석식), 식대보조비",
+   "본인 및 가족 진료비 할인",
+   "시간외수당",
+   "주차비 지원",
+   "경조휴가, 정기휴가, 반차, 육아휴직"
+  ],
   "faq": [],
-  "intro": null,
-  "salary_detail": [],
-  "duties": [],
+  "intro": "수원센텀병원 심사과에서 정규직 직원 1명을 뽑습니다.\n간호사 면허 소지자를 우대하고 심사·청구부터 대관공서 업무까지 심사과 전반을 맡습니다.\n평일 09:00~18:00 근무이며 토요일은 수습 이후 월 1~2회입니다.",
+  "salary_detail": [
+   "원문에 급여 금액 없음 — 캡처 필요",
+   "시간외수당 지급"
+  ],
+  "duties": [
+   "심사과 업무 일체 (심사, 청구, 대관공서 등)"
+  ],
   "contract_period": null,
-  "address": null,
+  "address": "수원센텀병원 (경기 수원시)",
   "deadline_time": null,
-  "education": null
+  "education": "대학(2,3년)"
  },
  {
   "source": "work24",
@@ -299,7 +336,8 @@
    "origin_url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55565916",
    "origin_text": "",
    "search_kw": "임상연구",
-   "source_name": "고용24"
+   "source_name": "고용24",
+   "shortlist": true
   },
   "is_target": true,
   "category": "연구",
@@ -316,7 +354,7 @@
    "연구직",
    "하남채용"
   ],
-  "blog_pick": true,
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -363,35 +401,124 @@
   "category": "기업",
   "subcategory": "보험심사",
   "job_role": "심사간호사",
-  "summary": "서울세계로병원 심사과 간호사 정규직. 월~금 09:00~18:00·격주 토, 연봉 3,500만~4,500만 원(협의). 심사 경력 없어도 지원 가능.",
+  "summary": "서울세계로병원(송파 위례) 심사간호사 정규직 1명. 연봉 3,500~4,500만원, 심사 경력 없어도 지원 가능. 격주 토요 근무.",
   "requirements": [
    "간호사 면허",
    "전문대졸 이상"
   ],
   "tags": [
-   "서울세계로병원",
+   "서울세계로병원채용",
    "심사간호사",
    "보험심사",
-   "송파구"
+   "송파구채용",
+   "정규직간호사"
   ],
   "blog_pick": true,
-  "qualifications": [],
+  "qualifications": [
+   "간호사 면허 소지자",
+   "학력: 대학(2,3년)",
+   "심사과 근무 경력자 아니어도 지원 가능"
+  ],
+  "preferred": [
+   "척추관절병원 병동 근무 경력자",
+   "혈액종양내과 병동 근무 경력자"
+  ],
+  "process": "서류 → 면접 (너스케입 온라인 지원 또는 이메일)",
+  "headcount": "1명",
+  "blog_comment": null,
+  "ig_tip": "심사 경력 없이 보험심사로 옮기려는 병동 간호사에게 추천. 격주 토요일 근무.",
+  "department": "심사과",
+  "salary": "월 약 292~375만원",
+  "work_hours": "월~금 09:00~18:00, 격주 토요일 09:00~13:00 (토요 근무 주 평일 반차)",
+  "benefits": [
+   "4대보험",
+   "의료비 지원(본인 및 가족)",
+   "보수교육비 지원",
+   "출산휴가 3개월·육아휴직 12개월(최대 15개월 연속)",
+   "친절모범·장기근속 포상",
+   "명절·생일선물, 경조사비·경조휴가",
+   "대명리조트 이용 지원",
+   "직원식당, 사내동호회"
+  ],
+  "faq": [],
+  "intro": "위례 서울세계로병원에서 심사간호사 1명을 정규직으로 뽑습니다.\n심사과 경력이 없어도 지원할 수 있고 연봉 3,500만~4,500만원으로 범위가 공개되어 있습니다.\n척추관절·혈액종양 병동 경험이 있다면 우대받는 자리입니다.",
+  "salary_detail": [
+   "연봉 3,500만~4,500만원 (경력·능력에 따라 협의)",
+   "시용기간 3개월"
+  ],
+  "duties": [
+   "심사과 보험심사·청구 업무"
+  ],
+  "contract_period": "정규직 (시용기간 3개월)",
+  "address": "서울특별시 송파구 위례서로 248 (거여역 6번 출구 도보 10분)",
+  "deadline_time": null,
+  "education": "대학(2,3년)"
+ },
+ {
+  "source": "nursevillage",
+  "source_id": "106398",
+  "title": "2027년 구로구 보건소 기간제근로자(국가암관리, 임상병리사, 방사선사) 채용 공고",
+  "org": "구로구보건소",
+  "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3788832",
+  "deadline": "2026-12-16",
+  "location": "서울 구로구",
+  "employment_type": "기간제 (계약직)",
+  "raw_text": "2027년 구로구 보건소 기간제근로자(국가암관리, 임상병리사, 방사선사) 채용 공고 2027년 구로구 보건소 기간제근로자(국가암관리, 임상병리사, 방사선사) 채용 공고 구로구보건소 · 서울 구로구 구로구보건소 공고 보러가기 지원 자격 학력: 대학(2,3년) 면허: 간호사 면허 모집인원: 3명 근무 조건 급여: 월급 2,666,210원 직급: 일반직원 근무제: 주5일 전형·접수 접수 마감: 12/16(수)까지 접수방법: 본원 홈페이지 접수 제출서류: 본원 입사지원서, 이력서, 자기소개서, 면허·자격증 사본, 경력증명서 전형절차: 서류전형 → 1차 면접 → 최종 합격 병원 기본 정보 구로구보건소 보건소 · 서울 구로구 병상 수 6 베드 의사 수 5 명 개원일자 1982.06.12 홈페이지 www.guro.go.kr/health/index.do 지도를 탭하면 움직일 수 있어요 서울특별시 구로구 구로중앙로28길 66, (구로동, 구로5동 주민센터, 구로구보건소) 지원하기 채용기간 12/2(수) ~ 12/16(수) 직무/부서 외래/검진 근무 형태 상근직 경력 여부 경력 무관 고용 형태 계약직 급여 월급 267만원 출처 메디잡 함께 보면 좋은 공고 [신도림 아름제일산후조리원] 신생아실 N-KEEP 선생님 모십니다. 아름제일산후조리원 · 서울 구로구 [구름기둥 방문간호요양센터] 남구로역 방문간호사 1명 구인 구름기둥 방문간호요양센터 · 서울 구로구 [경력]민전산후조리원 신생아실 간호사, 간호조무사 구인 민전산후조리원 · 서울 구로구 사설구급차 민간구급차 운전직구급, 응급구조사(1급,2급) 채용 (주)선응급환자이송 · 서울 구로구 (구로구)사설구급차 응급구조사 1급.2급 및 간호사 선생님 모집합니다. ㈜선응급환자이송 · 서울 구로구 방문간호사 구인 가인복지방문간호 · 서울 구로구 아름제일 산후조리원 선생님 모십니다. 아름제일병원 · 서울 구로구 [은평, 중랑,구로, 영등포]어린왕자 방문재활간호센터 방문간호사 모집 어린왕자 방문재활간호센터 · 서울 구로구",
+  "start_date": "2026-12-02",
+  "extra": {
+   "site_text": "2027년 구로구 보건소 기간제근로자(국가암관리, 임상병리사, 방사선사) 채용 공고 구로구보건소 · 서울 구로구 구로구보건소 공고 보러가기 지원 자격 학력: 대학(2,3년) 면허: 간호사 면허 모집인원: 3명 근무 조건 급여: 월급 2,666,210원 직급: 일반직원 근무제: 주5일 전형·접수 접수 마감: 12/16(수)까지 접수방법: 본원 홈페이지 접수 제출서류: 본원 입사지원서, 이력서, 자기소개서, 면허·자격증 사본, 경력증명서 전형절차: 서류전형 → 1차 면접 → 최종 합격 병원 기본 정보 구로구보건소 보건소 · 서울 구로구 병상 수 6 베드 의사 수 5 명 개원일자 1982.06.12 홈페이지 www.guro.go.kr/health/index.do 지도를 탭하면 움직일 수 있어요 서울특별시 구로구 구로중앙로28길 66, (구로동, 구로5동 주민센터, 구로구보건소) 지원하기 채용기간 12/2(수) ~ 12/16(수) 직무/부서 외래/검진 근무 형태 상근직 경력 여부 경력 무관 고용 형태 계약직 급여 월급 267만원 출처 메디잡 함께 보면 좋은 공고 [신도림 아름제일산후조리원] 신생아실 N-KEEP 선생님 모십니다. 아름제일산후조리원 · 서울 구로구 [구름기둥 방문간호요양센터] 남구로역 방문간호사 1명 구인 구름기둥 방문간호요양센터 · 서울 구로구 [경력]민전산후조리원 신생아실 간호사, 간호조무사 구인 민전산후조리원 · 서울 구로구 사설구급차 민간구급차 운전직구급, 응급구조사(1급,2급) 채용 (주)선응급환자이송 · 서울 구로구 (구로구)사설구급차 응급구조사 1급.2급 및 간호사 선생님 모집합니다. ㈜선응급환자이송 · 서울 구로구 방문간호사 구인 가인복지방문간호 · 서울 구로구 아름제일 산후조리원 선생님 모십니다. 아름제일병원 · 서울 구로구 [은평, 중랑,구로, 영등포]어린왕자 방문재활간호센터 방문간호사 모집 어린왕자 방문재활간호센터 · 서울 구로구",
+   "detail_url": "https://www.nursevillage.com/job/job-posting/106398",
+   "origin_url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3788832",
+   "deadline_time": null,
+   "list_text": "403 Forbidden",
+   "source_name": "널스빌리지",
+   "source_url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3788832",
+   "homepage_url": null,
+   "origin_site": "medijob",
+   "origin_text": "403 Forbidden",
+   "summary_page": false
+  },
+  "is_target": true,
+  "category": "공공",
+  "subcategory": "보건소/지자체",
+  "job_role": "국가암관리 간호사",
+  "summary": "구로구보건소 2027년 기간제 국가암관리 간호사. 월 2,666,210원, 주5일 상근, 경력 무관. 12/16 마감.",
+  "requirements": [
+   "간호사 면허(국가암관리)",
+   "전문대졸 이상"
+  ],
+  "tags": [
+   "구로구보건소채용",
+   "국가암관리",
+   "보건소간호사",
+   "기간제간호사"
+  ],
+  "blog_pick": true,
+  "qualifications": [
+   "간호사 면허 (국가암관리 분야)",
+   "학력: 대학(2,3년)",
+   "경력 무관"
+  ],
   "preferred": [],
-  "process": null,
+  "process": "서류전형 → 1차 면접 → 최종 합격",
   "headcount": null,
   "blog_comment": null,
-  "ig_tip": null,
-  "department": "심사과",
-  "salary": null,
-  "work_hours": null,
+  "ig_tip": "교대 없는 보건소 업무를 원하는 신규·경력 간호사에게 적합. 12/16 마감.",
+  "department": "국가암관리",
+  "salary": "월 약 267만원",
+  "work_hours": "주 5일 상근",
   "benefits": [],
   "faq": [],
-  "intro": null,
-  "salary_detail": [],
-  "duties": [],
-  "contract_period": null,
-  "address": null,
+  "intro": "구로구보건소가 2027년 국가암관리 사업을 맡을 기간제 간호사를 뽑습니다.\n월 2,666,210원에 주5일 상근이고 경력이 없어도 지원할 수 있습니다.\n암 검진 안내·관리처럼 교대 없는 보건소 업무를 경험해 보려는 간호사에게 맞습니다.",
+  "salary_detail": [
+   "월급 2,666,210원"
+  ],
+  "duties": [
+   "국가암관리 사업 업무"
+  ],
+  "contract_period": "2027년 기간제 (원문에 기간 없음)",
+  "address": "서울특별시 구로구 구로중앙로28길 66 (구로구보건소)",
   "deadline_time": null,
-  "education": null
+  "education": "대학(2,3년)"
  }
 ]
