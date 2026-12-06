@@ -17,6 +17,7 @@
     python tools/naver_draft.py 2026-12-06 --redo --only 0         그날 총정리만 다시 (0 = 총정리)
     python tools/naver_draft.py --no-summary      전체 정리 글은 빼고 (기본: 함께 저장)
     python tools/naver_draft.py 2026-11-22 --redo 이미 임시저장한 날짜를 다시 저장 (글이 수정됐을 때)
+    python tools/naver_draft.py --time 08:30      예약 발행 시각 바꾸기 (기본 09:00, 10분 단위)
 
 설정 (환경변수 또는 아래 기본값):
     NAVER_BLOG_ID   네이버 블로그 아이디 (blog.naver.com/아이디)
@@ -38,6 +39,19 @@ from pathlib import Path
 AUTO_PUBLISH = os.environ.get("NAVER_AUTO_PUBLISH", "0") == "1"
 # 진행 중 공고 총정리 글은 기본으로 다음 날 09:00 예약 발행 (끄려면 NAVER_AUTO_PUBLISH_SUMMARY=0)
 AUTO_PUBLISH_SUMMARY = os.environ.get("NAVER_AUTO_PUBLISH_SUMMARY", "1") == "1"
+# 예약 발행 시각 (기본 09:00). 실행할 때 --time 08:30 으로 바꾸거나 환경변수 NAVER_PUBLISH_TIME.
+# 네이버 예약은 분을 10분 단위로만 고를 수 있어 10분 단위로 내림.
+PUBLISH_TIME = os.environ.get("NAVER_PUBLISH_TIME", "09:00")
+
+
+def _pub_hm() -> tuple[str, str]:
+    try:
+        h, m = (int(x) for x in PUBLISH_TIME.strip().split(":"))
+        if not (0 <= h <= 23 and 0 <= m <= 59):
+            raise ValueError
+    except ValueError:
+        h, m = 9, 0
+    return f"{h:02d}", f"{m // 10 * 10:02d}"
 
 BLOG_ID = os.environ.get("NAVER_BLOG_ID", "live_in_fact")
 PAGES = os.environ.get("PAGES_BASE_URL", "https://a55796196-sudo.github.io/nurse_jobs").rstrip("/")
@@ -294,7 +308,7 @@ def select_category(fr, category: str) -> str:
 
 
 def schedule_publish(page, fr, day: str, category: str, tags: str = "") -> bool:
-    """'발행' → 카테고리 선택 → 예약(발행일 09:00) → 발행. 화면 값이 맞는지 확인하고, 하나라도 어긋나면 발행하지 않음
+    """'발행' → 카테고리 선택 → 예약(발행일 PUBLISH_TIME, 기본 09:00) → 발행. 화면 값이 맞는지 확인하고, 하나라도 어긋나면 발행하지 않음
     (그 경우 호출한 쪽에서 임시저장으로 남김). 성공하면 True."""
     y, m, d = (int(x) for x in day.split("-"))
     try:
@@ -315,19 +329,20 @@ def schedule_publish(page, fr, day: str, category: str, tags: str = "") -> bool:
             pause(0.5, 0.8)
         fr.locator(f"[class*='ui-datepicker-calendar'] a:text-is('{d}'), [class*='calendar'] button:text-is('{d}')").first.click()
         pause(0.8, 1.2)
-        fr.locator("select[class*='hour_option']").first.select_option("09")
-        fr.locator("select[class*='minute_option']").first.select_option("00")
+        hh, mm = _pub_hm()
+        fr.locator("select[class*='hour_option']").first.select_option(hh)
+        fr.locator("select[class*='minute_option']").first.select_option(mm)
         pause(0.8, 1.2)
         date_txt = fr.locator("input[class*='input_date'], button[class*='input_date']").first.evaluate("e=>e.value||e.innerText")
         hour = fr.locator("select[class*='hour_option']").first.input_value()
         import re
-        if not re.search(rf"{y}\D+0?{m}\D+0?{d}(\D|$)", date_txt or "") or hour != "09":
+        if not re.search(rf"{y}\D+0?{m}\D+0?{d}(\D|$)", date_txt or "") or hour != hh:
             raise RuntimeError(f"예약 날짜·시각 확인 실패 ({date_txt} {hour}시)")
         fill_tags(page, fr, tags)
         # 3) 최종 발행(예약)
         fr.locator("button[class*='confirm_btn']:has-text('발행'), [class*='layer_btn_area'] button:has-text('발행')").first.click()
         pause(3, 5)
-        log(f"  {day} 09:00 예약 발행 완료 ({name})")
+        log(f"  {day} {hh}:{mm} 예약 발행 완료 ({name})")
         return True
     except Exception as e:  # noqa: BLE001
         log(f"  예약 발행 못 함 → 임시저장으로 남김 ({str(e)[:80]})")
@@ -581,6 +596,12 @@ def _main() -> None:
     if args and args[0] == "login":
         login()
     else:
+        if "--time" in args:   # 예: --time 08:30 (예약 발행 시각, 날짜로 잘못 읽지 않게 먼저 빼냄)
+            global PUBLISH_TIME
+            i = args.index("--time")
+            PUBLISH_TIME = args[i + 1] if i + 1 < len(args) else PUBLISH_TIME
+            args = args[:i] + args[i + 2:]
+            log(f"예약 발행 시각: {':'.join(_pub_hm())}")
         only_arg = args[args.index("--only") + 1] if "--only" in args else None
         only = {int(x) for x in only_arg.split(",") if x.strip().isdigit()} if only_arg else None   # --only 1,3,5
         pos = [a for a in args if not a.startswith("--") and a != only_arg]
