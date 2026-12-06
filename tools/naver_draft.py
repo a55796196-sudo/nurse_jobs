@@ -35,13 +35,29 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-# 기본은 임시저장만. 09:00 예약 발행까지 하려면 환경변수 NAVER_AUTO_PUBLISH=1
-AUTO_PUBLISH = os.environ.get("NAVER_AUTO_PUBLISH", "0") == "1"
+# 발행일 글은 전부 예약 발행 (사용자 요청 12/6). 임시저장만 하려면 환경변수 NAVER_AUTO_PUBLISH=0
+#   09:00 총정리 → 10:00, 11:00, … 공고 글 1번부터 차례로 → 가이드: 실무/직장생활 11:00, 자격증/시험 15:00,
+#   취업준비·직무알아보기는 그날 마지막 공고 글 다음 시각
+AUTO_PUBLISH = os.environ.get("NAVER_AUTO_PUBLISH", "1") == "1"
+GUIDE_SLOT_HOUR = {"실무/직장생활": 11, "자격증/시험": 15}   # 그 밖(취업준비·직무알아보기)은 그날 맨 마지막
 # 진행 중 공고 총정리 글은 기본으로 다음 날 09:00 예약 발행 (끄려면 NAVER_AUTO_PUBLISH_SUMMARY=0)
 AUTO_PUBLISH_SUMMARY = os.environ.get("NAVER_AUTO_PUBLISH_SUMMARY", "1") == "1"
 # 예약 발행 시각 (기본 09:00). 실행할 때 --time 08:30 으로 바꾸거나 환경변수 NAVER_PUBLISH_TIME.
 # 네이버 예약은 분을 10분 단위로만 고를 수 있어 10분 단위로 내림.
 PUBLISH_TIME = os.environ.get("NAVER_PUBLISH_TIME", "09:00")
+
+
+def _slot_hm(key: str, n_posts: int, gslot: str = "") -> tuple[str, str]:
+    """글 종류·순서별 예약 시각. 총정리=기준 시각(기본 09:00), 공고 글 n번=기준+n시간, 가이드=GUIDE_SLOT_HOUR/맨 마지막."""
+    h0, m0 = (int(x) for x in _pub_hm())
+    if key.endswith("/summary"):
+        h = h0
+    elif key.startswith("guides/"):
+        h = GUIDE_SLOT_HOUR.get(gslot, h0 + n_posts + 1)
+    else:
+        h = h0 + int(key.rsplit("/", 1)[1])
+    h = min(h, 23)
+    return f"{h:02d}", f"{m0:02d}"
 
 
 def _pub_hm() -> tuple[str, str]:
@@ -307,7 +323,7 @@ def select_category(fr, category: str) -> str:
     return name
 
 
-def schedule_publish(page, fr, day: str, category: str, tags: str = "") -> bool:
+def schedule_publish(page, fr, day: str, category: str, tags: str = "", hm: tuple[str, str] | None = None) -> bool:
     """'발행' → 카테고리 선택 → 예약(발행일 PUBLISH_TIME, 기본 09:00) → 발행. 화면 값이 맞는지 확인하고, 하나라도 어긋나면 발행하지 않음
     (그 경우 호출한 쪽에서 임시저장으로 남김). 성공하면 True."""
     y, m, d = (int(x) for x in day.split("-"))
@@ -329,7 +345,7 @@ def schedule_publish(page, fr, day: str, category: str, tags: str = "") -> bool:
             pause(0.5, 0.8)
         fr.locator(f"[class*='ui-datepicker-calendar'] a:text-is('{d}'), [class*='calendar'] button:text-is('{d}')").first.click()
         pause(0.8, 1.2)
-        hh, mm = _pub_hm()
+        hh, mm = hm or _pub_hm()
         fr.locator("select[class*='hour_option']").first.select_option(hh)
         fr.locator("select[class*='minute_option']").first.select_option(mm)
         pause(0.8, 1.2)
@@ -421,7 +437,7 @@ def download(url: str) -> Path:
     return tmp
 
 
-def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thumb: str) -> None:
+def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thumb: str, hm: tuple[str, str] | None = None) -> None:
     title = work.locator(f"#{title_btn.split(chr(39))[1]}").inner_text().strip()
     log(f"▶ {key}: {title}")
     page, fr = open_writer(ctx)
@@ -476,7 +492,7 @@ def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thum
             pass
         if (AUTO_PUBLISH or (is_summary and AUTO_PUBLISH_SUMMARY)) and cat and pub_day > datetime.now(KST).date().isoformat():
             page.bring_to_front()
-            if schedule_publish(page, fr, pub_day, cat, tags):
+            if schedule_publish(page, fr, pub_day, cat, tags, hm):
                 _mark(key, title)
                 return
         page.bring_to_front()
@@ -525,6 +541,7 @@ def run(day: str, only: int | None, with_summary: bool, redo: bool = False) -> N
             sys.exit("네이버 로그인이 필요합니다: python naver_draft.py login")
         work = ctx.pages[0] if ctx.pages else ctx.new_page()
         ok = fail = 0
+        n_posts = 0   # 그날 공고 글 수 (가이드 '맨 마지막' 시각 계산용)
         # 1) 그날 공고 글  2) 그날 날짜의 주말 가이드 글 (미리 써둔 다음 주 가이드는 그 날짜가 되면 저장)
         for path in (day, f"guides/{day}"):
             if path.startswith("guides/") and only is not None:
@@ -535,7 +552,13 @@ def run(day: str, only: int | None, with_summary: bool, redo: bool = False) -> N
                     log(f"{day} 작업실 페이지에 글이 없습니다 ({PAGES}/{path}/)")
                 continue
             jobs = []
+            gslot = ""
             if path.startswith("guides/"):
+                try:
+                    gl = work.locator("#gslot")
+                    gslot = (gl.text_content() or "").strip() if gl.count() else ""
+                except Exception:  # noqa: BLE001
+                    gslot = ""
                 jobs.append((path, "copyText('pt',this)", "copyHtml('pb',this)", "thumb.png"))
             else:
                 n_posts = work.locator("button[onclick^=\"copyText('pt\"]").count()
@@ -553,7 +576,9 @@ def run(day: str, only: int | None, with_summary: bool, redo: bool = False) -> N
                     log("  다음 글까지 대기…")
                     pause(20, 50)   # 글 사이 간격
                 try:
-                    draft_one(ctx, work, path, key, tb, bb, th)
+                    hm = _slot_hm(key, n_posts, gslot)
+                    log(f"  예약 시각: {hm[0]}:{hm[1]}")
+                    draft_one(ctx, work, path, key, tb, bb, th, hm)
                     ok += 1
                 except Exception as e:
                     log(f"  오류: {e}")

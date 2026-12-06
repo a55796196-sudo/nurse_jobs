@@ -28,6 +28,19 @@ GUIDE_CATEGORIES = {
     "실무/직장생활": "탈임상 가이드 > 실무/직장생활",   # 실무 스킬(AI·엑셀·문서) · 연말정산·첫 출근 등
     "공고 분석": "탈임상 가이드 > 공고 분석",   # 수요일 수집 공고 정리 글
 }
+def time_slot(g: dict) -> str:
+    """노트북 예약 발행 시각을 정하는 글 종류 (사용자 요청 12/6):
+    실무/직장생활 11시 · 자격증/시험 15시 · 취업준비·직무알아보기는 그날 마지막."""
+    series = g.get("series") or ""
+    if series in ("자격증 가이드", "2027 시험 일정"):
+        return "자격증/시험"
+    if series == "실무 스킬":
+        return "실무/직장생활"
+    if g.get("category") == "자소서/면접":
+        return "취업준비"
+    return "직무알아보기"
+
+
 BASE_TAGS = ["탈임상", "탈임상간호사", "간호사이직", "간호사취업"]
 
 
@@ -393,7 +406,7 @@ def build(path: Path, docs: Path) -> Path:
 <p class="muted"><a href="../../">← 작업실 첫 화면</a></p>
 <h1>💡 {_e(day)} 탈임상 가이드</h1>
 
-<div class="box"><div class="row"><b>블로그 글</b><span class="muted">카테고리: <span id="ct">{_e(GUIDE_CATEGORIES[g['category']])}</span></span></div>
+<div class="box"><div class="row"><b>블로그 글</b><span class="muted">카테고리: <span id="ct">{_e(GUIDE_CATEGORIES[g['category']])}</span> · 예약 종류: <span id="gslot">{_e(time_slot(g))}</span></span></div>
 <div class="row" style="margin-top:8px"><pre id="pt" style="flex:1;margin:0">{_e(g['title'])}</pre>
 <button onclick="copyText('pt',this)">제목 복사</button></div>
 <details open><summary class="muted" style="margin:10px 0;cursor:pointer">본문 미리보기 (접기)</summary>
