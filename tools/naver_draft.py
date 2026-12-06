@@ -271,6 +271,28 @@ def fill_tags(page, fr, tags: str) -> None:
             pass
 
 
+def select_category(fr, category: str) -> str:
+    """발행 창이 열린 상태에서 블로그 카테고리 선택. 'A > B' 이면 마지막 이름(B)으로 고름. 고른 이름을 돌려줌."""
+    base = category.split(">")[-1].strip()
+    names = list(dict.fromkeys([base, base.replace("·", "/"), base.replace("/", "·"), base.replace("·", "")]))
+    fr.locator("button[class*='selectbox_button'], [class*='option_category'] button").first.click()
+    pause(0.8, 1.2)
+    name = None
+    for nm in names:   # 블로그 카테고리 이름이 '산업간호사/기업'처럼 다른 구분자일 수 있음
+        item = fr.locator(f"[class*='option_list'] :text-is('{nm}'), label:text-is('{nm}'), span:text-is('{nm}')").first
+        if item.count():
+            item.click()
+            name = nm
+            break
+    if not name:
+        raise RuntimeError(f"카테고리 '{base}'를 목록에서 못 찾음")
+    pause(0.8, 1.2)
+    shown = fr.locator("button[class*='selectbox_button'], [class*='option_category'] button").first.inner_text()
+    if name not in shown:
+        raise RuntimeError(f"카테고리 선택 확인 실패 ({shown.strip()[:20]})")
+    return name
+
+
 def schedule_publish(page, fr, day: str, category: str, tags: str = "") -> bool:
     """'발행' → 카테고리 선택 → 예약(발행일 09:00) → 발행. 화면 값이 맞는지 확인하고, 하나라도 어긋나면 발행하지 않음
     (그 경우 호출한 쪽에서 임시저장으로 남김). 성공하면 True."""
@@ -278,24 +300,8 @@ def schedule_publish(page, fr, day: str, category: str, tags: str = "") -> bool:
     try:
         open_publish(fr)
         pause(1.5, 2.5)
-        # 1) 카테고리: 'A > B' 이면 마지막 이름으로 고름
-        base = category.split(">")[-1].strip()
-        names = list(dict.fromkeys([base, base.replace("·", "/"), base.replace("/", "·"), base.replace("·", "")]))
-        fr.locator("button[class*='selectbox_button'], [class*='option_category'] button").first.click()
-        pause(0.8, 1.2)
-        name = None
-        for nm in names:   # 블로그 카테고리 이름이 '산업간호사/기업'처럼 다른 구분자일 수 있음
-            item = fr.locator(f"[class*='option_list'] :text-is('{nm}'), label:text-is('{nm}'), span:text-is('{nm}')").first
-            if item.count():
-                item.click()
-                name = nm
-                break
-        if not name:
-            raise RuntimeError(f"카테고리 '{base}'를 목록에서 못 찾음")
-        pause(0.8, 1.2)
-        shown = fr.locator("button[class*='selectbox_button'], [class*='option_category'] button").first.inner_text()
-        if name not in shown:
-            raise RuntimeError(f"카테고리 선택 확인 실패 ({shown.strip()[:20]})")
+        # 1) 카테고리
+        name = select_category(fr, category)
         # 2) 예약 → 날짜·시각
         fr.locator("label:has-text('예약'), input[id*='radio_time2']").first.click()
         pause(0.8, 1.2)
@@ -341,15 +347,21 @@ def open_publish(fr) -> None:
     btn.first.click()
 
 
-def draft_tags(page, fr, tags: str) -> None:
-    """임시저장 글에도 태그를 미리 넣어 둠: 발행 창을 열어 태그 칸에 입력 → 발행하지 않고 창만 닫음.
-    (네이버가 임시저장에 태그를 같이 저장하는 경우에만 남음. 실패해도 저장은 계속)"""
-    if not tags:
+def draft_tags(page, fr, tags: str, category: str = "") -> None:
+    """임시저장 글에도 카테고리·태그를 미리 넣어 둠: 발행 창을 열어 카테고리 선택·태그 입력 → 발행하지 않고 창만 닫음.
+    (네이버가 임시저장에 같이 저장하는 경우에만 남음. 실패해도 저장은 계속)"""
+    if not tags and not category:
         return
     try:
         open_publish(fr)
         pause(1.5, 2.5)
-        fill_tags(page, fr, tags)
+        if category:
+            try:
+                log(f"  카테고리 선택: {select_category(fr, category)}")
+            except Exception as e:  # noqa: BLE001
+                log(f"  카테고리 선택 못 함 ({str(e)[:60]}) — 발행할 때 직접 고르세요 (작업실에 표시된 카테고리)")
+        if tags:
+            fill_tags(page, fr, tags)
         closed = False
         for sel in ("[class*='layer_publish'] button[class*='close']", "button[class*='btn_close']", "button[aria-label*='닫기']"):
             b = fr.locator(sel).first
@@ -453,7 +465,7 @@ def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thum
                 _mark(key, title)
                 return
         page.bring_to_front()
-        draft_tags(page, fr, tags)
+        draft_tags(page, fr, tags, cat)
         save_draft(fr)
         _mark(key, title)
         log(f"  임시저장 완료")
