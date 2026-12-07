@@ -1,0 +1,35 @@
+{
+ "글1 한국알박": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55755368",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글2 제주대학교": {
+  "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=401567",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글3 기초과학연구원": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=307872",
+  "ok": true,
+  "status": 200,
+  "hit": "6/6",
+  "why": ""
+ },
+ "글4 해피뷰병원": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K160012612070012&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+  "ok": true,
+  "status": 200,
+  "hit": "4/4",
+  "why": ""
+ },
+ "글5 서울아산병원": {
+  "url": "https://cafe.naver.com/cracrc/378875",
+  "ok": false,
+  "status": 200,
+  "hit": "1/6",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ }
+}
