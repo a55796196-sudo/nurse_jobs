@@ -35,13 +35,13 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-# 발행일 글은 전부 예약 발행 (사용자 요청 12/6). 임시저장만 하려면 환경변수 NAVER_AUTO_PUBLISH=0
+# 발행일 글은 예약 시간(카테고리·태그 포함)만 정해 두고 임시저장 (사용자 12/8). 실제 예약 발행까지 하려면 NAVER_AUTO_PUBLISH=1
 #   09:00 총정리 → 공고 글 10·12·14·16·18·20시(많은 날은 21·19·13·17시… 추가) → 가이드: 실무/직장생활 11:00, 자격증/시험 15:00,
 #   취업준비·직무알아보기는 그날 마지막 공고 글 다음 시각
-AUTO_PUBLISH = os.environ.get("NAVER_AUTO_PUBLISH", "1") == "1"
+AUTO_PUBLISH = os.environ.get("NAVER_AUTO_PUBLISH", "0") == "1"
 GUIDE_SLOT_HOUR = {"실무/직장생활": 11, "자격증/시험": 15}   # 그 밖(취업준비·직무알아보기)은 그날 맨 마지막
 # 진행 중 공고 총정리 글은 기본으로 다음 날 09:00 예약 발행 (끄려면 NAVER_AUTO_PUBLISH_SUMMARY=0)
-AUTO_PUBLISH_SUMMARY = os.environ.get("NAVER_AUTO_PUBLISH_SUMMARY", "1") == "1"
+AUTO_PUBLISH_SUMMARY = os.environ.get("NAVER_AUTO_PUBLISH_SUMMARY", "0") == "1"
 # 예약 발행 시각 (기본 09:00). 실행할 때 --time 08:30 으로 바꾸거나 환경변수 NAVER_PUBLISH_TIME.
 # 네이버 예약은 분을 10분 단위로만 고를 수 있어 10분 단위로 내림.
 PUBLISH_TIME = os.environ.get("NAVER_PUBLISH_TIME", "09:00")
@@ -338,42 +338,76 @@ def select_category(fr, category: str) -> str:
     return name
 
 
-def schedule_publish(page, fr, day: str, category: str, tags: str = "", hm: tuple[str, str] | None = None) -> bool:
-    """'발행' → 카테고리 선택 → 예약(발행일 PUBLISH_TIME, 기본 09:00) → 발행. 화면 값이 맞는지 확인하고, 하나라도 어긋나면 발행하지 않음
-    (그 경우 호출한 쪽에서 임시저장으로 남김). 성공하면 True."""
+def _pick_reserve(page, fr) -> None:
+    """발행 창의 '예약' 라디오 선택. 라디오가 숨겨져 있어 label 클릭이 안 먹던 문제(12/8) → 후보를 차례로, force·JS 클릭까지."""
+    import re
+    def ok() -> bool:
+        return fr.locator("input[class*='input_date'], button[class*='input_date'], select[class*='hour_option']").first.count() > 0 and \
+            fr.locator("select[class*='hour_option']").first.is_visible()
+    tries = [
+        lambda: fr.locator("label[for*='radio_time2']").first.click(force=True, timeout=4000),
+        lambda: fr.locator("input[id*='radio_time2']").first.check(force=True, timeout=4000),
+        lambda: fr.locator("label, span, button").filter(has_text=re.compile(r"^\s*예약\s*$")).last.click(force=True, timeout=4000),
+        lambda: fr.locator("input[type='radio'][value*='pre'], input[type='radio'][value*='reserve']").first.check(force=True, timeout=4000),
+        lambda: fr.evaluate("""() => { const r=[...document.querySelectorAll("input[type=radio]")];
+            const t=r.find(e=>/time2|reserve|pre/i.test(e.id+e.value+e.name)) || r.find(e=>{const l=document.querySelector(`label[for='${e.id}']`); return l && l.textContent.trim()==='예약';});
+            if(!t) return false; t.click(); t.dispatchEvent(new Event('change',{bubbles:true})); return true; }"""),
+    ]
+    for f in tries:
+        try:
+            f()
+            pause(0.8, 1.2)
+            if ok():
+                return
+        except Exception:  # noqa: BLE001
+            continue
+    SHOTS.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(KST).strftime("%H%M%S")
+    page.screenshot(path=str(SHOTS / f"reserve_{stamp}.png"))
+    try:
+        (SHOTS / f"reserve_{stamp}.html").write_text(fr.locator("body").inner_html(), encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        pass
+    raise RuntimeError(f"'예약' 선택 못 함 (화면: screenshots/reserve_{stamp}.png)")
+
+
+def set_reservation(page, fr, day: str, hm: tuple[str, str] | None = None) -> str:
+    """발행 창이 열린 상태에서 '예약' → 날짜·시각 지정. 화면 값을 확인하고 'YYYY-MM-DD HH:MM'을 돌려줌."""
+    import re
     y, m, d = (int(x) for x in day.split("-"))
+    _pick_reserve(page, fr)
+    fr.locator("input[class*='input_date'], button[class*='input_date']").first.click()
+    pause(0.8, 1.2)
+    for _ in range(3):   # 달력이 발행일의 달이 아니면 다음 달로
+        head = fr.locator("[class*='ui-datepicker-title'], [class*='calendar_title']").first.inner_text()
+        if str(m) in head.replace(str(y), ""):
+            break
+        fr.locator("[class*='ui-datepicker-next'], button[class*='next']").first.click()
+        pause(0.5, 0.8)
+    fr.locator(f"[class*='ui-datepicker-calendar'] a:text-is('{d}'), [class*='calendar'] button:text-is('{d}')").first.click()
+    pause(0.8, 1.2)
+    hh, mm = hm or _pub_hm()
+    fr.locator("select[class*='hour_option']").first.select_option(hh)
+    fr.locator("select[class*='minute_option']").first.select_option(mm)
+    pause(0.8, 1.2)
+    date_txt = fr.locator("input[class*='input_date'], button[class*='input_date']").first.evaluate("e=>e.value||e.innerText")
+    hour = fr.locator("select[class*='hour_option']").first.input_value()
+    if not re.search(rf"{y}\D+0?{m}\D+0?{d}(\D|$)", date_txt or "") or hour != hh:
+        raise RuntimeError(f"예약 날짜·시각 확인 실패 ({date_txt} {hour}시)")
+    return f"{day} {hh}:{mm}"
+
+
+def schedule_publish(page, fr, day: str, category: str, tags: str = "", hm: tuple[str, str] | None = None) -> bool:
+    """실제 예약 발행 (NAVER_AUTO_PUBLISH=1일 때만). 기본은 draft_tags(예약 시간만 정해 두고 임시저장)."""
     try:
         open_publish(fr)
         pause(1.5, 2.5)
-        # 1) 카테고리
         name = select_category(fr, category)
-        # 2) 예약 → 날짜·시각
-        fr.locator("label:has-text('예약'), input[id*='radio_time2']").first.click()
-        pause(0.8, 1.2)
-        fr.locator("input[class*='input_date'], button[class*='input_date']").first.click()
-        pause(0.8, 1.2)
-        for _ in range(3):   # 달력이 발행일의 달이 아니면 다음 달로
-            head = fr.locator("[class*='ui-datepicker-title'], [class*='calendar_title']").first.inner_text()
-            if str(m) in head.replace(str(y), ""):
-                break
-            fr.locator("[class*='ui-datepicker-next'], button[class*='next']").first.click()
-            pause(0.5, 0.8)
-        fr.locator(f"[class*='ui-datepicker-calendar'] a:text-is('{d}'), [class*='calendar'] button:text-is('{d}')").first.click()
-        pause(0.8, 1.2)
-        hh, mm = hm or _pub_hm()
-        fr.locator("select[class*='hour_option']").first.select_option(hh)
-        fr.locator("select[class*='minute_option']").first.select_option(mm)
-        pause(0.8, 1.2)
-        date_txt = fr.locator("input[class*='input_date'], button[class*='input_date']").first.evaluate("e=>e.value||e.innerText")
-        hour = fr.locator("select[class*='hour_option']").first.input_value()
-        import re
-        if not re.search(rf"{y}\D+0?{m}\D+0?{d}(\D|$)", date_txt or "") or hour != hh:
-            raise RuntimeError(f"예약 날짜·시각 확인 실패 ({date_txt} {hour}시)")
+        when = set_reservation(page, fr, day, hm)
         fill_tags(page, fr, tags)
-        # 3) 최종 발행(예약)
         fr.locator("button[class*='confirm_btn']:has-text('발행'), [class*='layer_btn_area'] button:has-text('발행')").first.click()
         pause(3, 5)
-        log(f"  {day} {hh}:{mm} 예약 발행 완료 ({name})")
+        log(f"  {when} 예약 발행 완료 ({name})")
         return True
     except Exception as e:  # noqa: BLE001
         log(f"  예약 발행 못 함 → 임시저장으로 남김 ({str(e)[:80]})")
@@ -393,10 +427,10 @@ def open_publish(fr) -> None:
     btn.first.click()
 
 
-def draft_tags(page, fr, tags: str, category: str = "") -> None:
+def draft_tags(page, fr, tags: str, category: str = "", day: str = "", hm: tuple[str, str] | None = None) -> None:
     """임시저장 글에도 카테고리·태그를 미리 넣어 둠: 발행 창을 열어 카테고리 선택·태그 입력 → 발행하지 않고 창만 닫음.
     (네이버가 임시저장에 같이 저장하는 경우에만 남음. 실패해도 저장은 계속)"""
-    if not tags and not category:
+    if not tags and not category and not day:
         return
     try:
         open_publish(fr)
@@ -408,6 +442,11 @@ def draft_tags(page, fr, tags: str, category: str = "") -> None:
                 log(f"  카테고리 선택 못 함 ({str(e)[:60]}) — 발행할 때 직접 고르세요 (작업실에 표시된 카테고리)")
         if tags:
             fill_tags(page, fr, tags)
+        if day:   # 예약 시간만 정해 두고 발행 버튼은 누르지 않음 (사용자 12/8: '예약 시간 정해두고 임시저장')
+            try:
+                log(f"  예약 시간 지정: {set_reservation(page, fr, day, hm)} (발행은 안 누름)")
+            except Exception as e:  # noqa: BLE001
+                log(f"  예약 시간 지정 못 함 ({str(e)[:80]}) — 발행할 때 직접 정하세요")
         closed = False
         for sel in ("[class*='layer_publish'] button[class*='close']", "button[class*='btn_close']", "button[aria-label*='닫기']"):
             b = fr.locator(sel).first
@@ -513,14 +552,14 @@ def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thum
         if not cat:
             log("  카테고리를 못 읽어 예약하지 않고 임시저장만 합니다")
         elif not future:
-            log(f"  예약 시각 {hm[0]}:{hm[1]}이 이미 지나 임시저장만 합니다 (직접 발행 필요)")
+            log(f"  예약 시각 {hm[0]}:{hm[1]}이 이미 지나 시간 지정 없이 임시저장합니다")
         if (AUTO_PUBLISH or (is_summary and AUTO_PUBLISH_SUMMARY)) and cat and future:
             page.bring_to_front()
             if schedule_publish(page, fr, pub_day, cat, tags, hm):
                 _mark(key, title)
                 return
         page.bring_to_front()
-        draft_tags(page, fr, tags, cat)
+        draft_tags(page, fr, tags, cat, pub_day if future else "", hm)
         save_draft(fr)
         _mark(key, title)
         log(f"  임시저장 완료")
