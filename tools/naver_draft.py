@@ -36,7 +36,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # 발행일 글은 전부 예약 발행 (사용자 요청 12/6). 임시저장만 하려면 환경변수 NAVER_AUTO_PUBLISH=0
-#   09:00 총정리 → 10:00, 11:00, … 공고 글 1번부터 차례로 → 가이드: 실무/직장생활 11:00, 자격증/시험 15:00,
+#   09:00 총정리 → 공고 글 10·12·14·16·18·20시(많은 날은 21·19·13·17시… 추가) → 가이드: 실무/직장생활 11:00, 자격증/시험 15:00,
 #   취업준비·직무알아보기는 그날 마지막 공고 글 다음 시각
 AUTO_PUBLISH = os.environ.get("NAVER_AUTO_PUBLISH", "1") == "1"
 GUIDE_SLOT_HOUR = {"실무/직장생활": 11, "자격증/시험": 15}   # 그 밖(취업준비·직무알아보기)은 그날 맨 마지막
@@ -47,25 +47,31 @@ AUTO_PUBLISH_SUMMARY = os.environ.get("NAVER_AUTO_PUBLISH_SUMMARY", "1") == "1"
 PUBLISH_TIME = os.environ.get("NAVER_PUBLISH_TIME", "09:00")
 
 
+# 공고 글 시각 (총정리 기준 시각 h0에서 몇 시간 뒤인지, 사용자 요청 12/8):
+#   기본은 2시간 간격 10·12·14·16·18·20시, 글이 많은 날은 많이 볼 시간대(저녁·점심)에 끼워 넣음 21→19→13→17→22→11→15시
+JOB_BASE = [1, 3, 5, 7, 9, 11]
+JOB_EXTRA = [12, 10, 4, 8, 13, 2, 6]
+
+
 def _slot_hm(key: str, n_posts: int, gslot: str = "") -> tuple[str, str]:
-    """글 종류·순서별 예약 시각 (사용자 요청 12/6). 같은 시각에 두 글이 나가지 않게 한다.
-    총정리 = 기준 시각(기본 09:00) / 가이드 실무/직장생활 11시·자격증/시험 15시 자리는 먼저 비워 두고
-    공고 글 1번부터 기준+1시간부터 차례로(가이드 자리는 건너뜀) / 취업준비·직무알아보기 가이드는 마지막 공고 글 다음."""
+    """글 종류·순서별 예약 시각. 같은 시각에 두 글이 나가지 않게 한다.
+    총정리 = 기준 시각(기본 09:00) / 공고 글 = 2시간 간격(많은 날은 저녁·점심에 추가), 빠른 시각부터 1번 순서대로 /
+    가이드 실무/직장생활 11시·자격증/시험 15시 자리는 공고 글이 피함 / 취업준비·직무알아보기 가이드는 마지막 공고 글 다음 빈 시각."""
     h0, m0 = (int(x) for x in _pub_hm())
     reserved = GUIDE_SLOT_HOUR.get(gslot)
-    job_hours, h = [], h0 + 1
-    for _ in range(max(n_posts, 0)):
-        while h == reserved:
-            h += 1
-        job_hours.append(h)
-        h += 1
+    cands = [h0 + d for d in JOB_BASE + JOB_EXTRA if h0 + d <= 23 and h0 + d != reserved]
+    hours = sorted(cands[:max(n_posts, 0)])
+    while len(hours) < n_posts:          # 그래도 모자라면 23시까지 남은 빈 시각
+        h = next((x for x in range(h0 + 1, 24) if x not in hours and x != reserved), 23)
+        hours = sorted(hours + [h])
+    last = max(hours) if hours else h0
     if key.endswith("/summary"):
         hour = h0
     elif key.startswith("guides/"):
-        hour = reserved if reserved is not None else h   # h = 마지막 공고 글 다음 빈 시각
+        hour = reserved if reserved is not None else next((x for x in range(last + 1, 24) if x not in hours), 23)
     else:
         n = int(key.rsplit("/", 1)[1])
-        hour = job_hours[n - 1] if 0 < n <= len(job_hours) else h0 + n
+        hour = hours[n - 1] if 0 < n <= len(hours) else min(h0 + n, 23)
     return f"{min(hour, 23):02d}", f"{m0:02d}"
 
 
