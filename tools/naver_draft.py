@@ -499,7 +499,16 @@ def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thum
             tags = (tl.text_content() or "").strip() if tl.count() else ""
         except Exception:  # noqa: BLE001
             pass
-        if (AUTO_PUBLISH or (is_summary and AUTO_PUBLISH_SUMMARY)) and cat and pub_day > datetime.now(KST).date().isoformat():
+        now = datetime.now(KST)
+        # 발행일이 오늘이어도 예약 시각이 아직 15분 넘게 남았으면 예약 (12/7: 자정 넘어 돌리면 시간 없이 임시저장만 되던 문제)
+        future = pub_day > now.date().isoformat() or (
+            pub_day == now.date().isoformat() and (int(hm[0]), int(hm[1])) > ((now + timedelta(minutes=15)).hour, (now + timedelta(minutes=15)).minute)
+            and (now + timedelta(minutes=15)).date() == now.date())
+        if not cat:
+            log("  카테고리를 못 읽어 예약하지 않고 임시저장만 합니다")
+        elif not future:
+            log(f"  예약 시각 {hm[0]}:{hm[1]}이 이미 지나 임시저장만 합니다 (직접 발행 필요)")
+        if (AUTO_PUBLISH or (is_summary and AUTO_PUBLISH_SUMMARY)) and cat and future:
             page.bring_to_front()
             if schedule_publish(page, fr, pub_day, cat, tags, hm):
                 _mark(key, title)
