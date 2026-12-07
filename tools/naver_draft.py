@@ -35,13 +35,13 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-# 발행일 글은 예약 시간(카테고리·태그 포함)만 정해 두고 임시저장 (사용자 12/8). 실제 예약 발행까지 하려면 NAVER_AUTO_PUBLISH=1
+# 발행일 글은 전부 예약 발행 (사용자 12/8: 임시저장엔 예약 시간이 안 남음). 임시저장만 하려면 NAVER_AUTO_PUBLISH=0
 #   09:00 총정리 → 공고 글 10·12·14·16·18·20시(많은 날은 21·19·13·17시… 추가) → 가이드: 실무/직장생활 11:00, 자격증/시험 15:00,
 #   취업준비·직무알아보기는 그날 마지막 공고 글 다음 시각
-AUTO_PUBLISH = os.environ.get("NAVER_AUTO_PUBLISH", "0") == "1"
+AUTO_PUBLISH = os.environ.get("NAVER_AUTO_PUBLISH", "1") == "1"
 GUIDE_SLOT_HOUR = {"실무/직장생활": 11, "자격증/시험": 15}   # 그 밖(취업준비·직무알아보기)은 그날 맨 마지막
 # 진행 중 공고 총정리 글은 기본으로 다음 날 09:00 예약 발행 (끄려면 NAVER_AUTO_PUBLISH_SUMMARY=0)
-AUTO_PUBLISH_SUMMARY = os.environ.get("NAVER_AUTO_PUBLISH_SUMMARY", "0") == "1"
+AUTO_PUBLISH_SUMMARY = os.environ.get("NAVER_AUTO_PUBLISH_SUMMARY", "1") == "1"
 # 예약 발행 시각 (기본 09:00). 실행할 때 --time 08:30 으로 바꾸거나 환경변수 NAVER_PUBLISH_TIME.
 # 네이버 예약은 분을 10분 단위로만 고를 수 있어 10분 단위로 내림.
 PUBLISH_TIME = os.environ.get("NAVER_PUBLISH_TIME", "09:00")
