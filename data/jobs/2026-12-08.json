@@ -798,10 +798,10 @@
   "source_id": "K160012612070012",
   "title": "해피뷰병원 심사 과 간호사",
   "org": "해피뷰병원",
-  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K160012612070012&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
-  "deadline": "2027-02-06",
+  "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55702026",
+  "deadline": "2026-12-30",
   "location": "광주 북구",
-  "employment_type": "경력무관",
+  "employment_type": "정규직",
   "raw_text": "해피뷰병원 심사 과 간호사 해피뷰병원 해피뷰병원 심사 과 간호사 고용24 입사지원 가능 해제됨 요약보기 월급 270 만원 이상 경력무관 대졸(4년) 주6일 주 39시간 근로 전남광주통합특별시 북구 경열로 채용시까지 마감일 : 2027-02-06 등록일 : 2026-12-07 ",
   "start_date": "2026-12-07",
   "extra": {
@@ -817,7 +817,7 @@
   "category": "기업",
   "subcategory": "보험심사",
   "job_role": "심사간호사",
-  "summary": "광주 해피뷰병원 심사과 간호사. 월 270만원 이상, 주6일 39시간, 경력무관. 2/6까지.",
+  "summary": "광주 해피뷰병원 심사과 간호사 정규직 1명. 경력 무관(신입 제외), 4년제 졸업. 평일 09~17시·토 09~13시, 급여 면접 후 결정. 12/30 마감.",
   "requirements": [
    "간호사 면허",
    "대졸(4년)"
@@ -830,31 +830,30 @@
   ],
   "blog_pick": true,
   "qualifications": [
-   "간호사 면허",
-   "대졸(4년)",
-   "경력무관"
+   "경력 무관 (신입 제외)",
+   "대학교 졸업(4년) 이상"
   ],
   "preferred": [],
-  "process": null,
-  "headcount": null,
+  "process": "서류전형 → 1차면접 → 최종합격 (사람인 입사지원, 자사양식 이력서)",
+  "headcount": "1명",
   "blog_comment": null,
-  "ig_tip": "심사 경력 없이 보험심사로 옮기려는 호남권 간호사에게. 월 270만원 이상.",
+  "ig_tip": "임상 경력으로 보험심사에 도전하려는 호남권 간호사에게. 토요일 오전 근무 포함.",
   "department": "심사과",
-  "salary": "월 270만원 이상",
-  "work_hours": "주 6일, 주 39시간",
+  "salary": null,
+  "work_hours": "주 6일: 월~금 09:00~17:00, 토 09:00~13:00",
   "benefits": [],
   "faq": [],
-  "intro": "광주 해피뷰병원 심사과에서 간호사를 뽑습니다.\n경력 무관에 월 270만원 이상으로 급여 하한이 공개되어 있습니다.\n주6일·주 39시간 근무 구조이며, 심사 경력을 처음 쌓으려는 간호사에게 문턱이 낮은 자리입니다.",
+  "intro": "광주 해피뷰병원 심사과에서 간호사 1명을 정규직으로 뽑습니다.\n경력 연차는 따지지 않지만 신입은 제외되어 임상 경험이 있는 간호사가 대상입니다.\n평일 09:00~17:00에 토요일은 오전 근무라 교대 없이 심사 업무로 옮기려는 간호사에게 맞습니다.",
   "salary_detail": [
-   "월급 270만원 이상"
+   "면접 후 결정"
   ],
   "duties": [
-   "심사과 간호사 업무"
+   "심사과 업무 (심사과 부서 소속)"
   ],
   "contract_period": null,
-  "address": "광주 북구 경열로",
-  "deadline_time": null,
-  "education": "대졸(4년)"
+  "address": "광주 북구 경열로 216",
+  "deadline_time": "24:00",
+  "education": "대학교 졸업(4년) 이상"
  },
  {
   "source": "incruit",
