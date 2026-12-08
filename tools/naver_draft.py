@@ -403,8 +403,8 @@ def schedule_publish(page, fr, day: str, category: str, tags: str = "", hm: tupl
         open_publish(fr)
         pause(1.5, 2.5)
         name = select_category(fr, category)
+        fill_tags(page, fr, tags)   # 임시저장 때 잘 되던 순서대로: 카테고리 → 태그 → 예약
         when = set_reservation(page, fr, day, hm)
-        fill_tags(page, fr, tags)
         fr.locator("button[class*='confirm_btn']:has-text('발행'), [class*='layer_btn_area'] button:has-text('발행')").first.click()
         pause(3, 5)
         log(f"  {when} 예약 발행 완료 ({name})")
