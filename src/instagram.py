@@ -181,6 +181,8 @@ def pending() -> list[dict]:
         day = (today - timedelta(days=d)).isoformat()
         g = _guide_posts(day) if (DOCS / "guides" / day).is_dir() else []
         dp = _day_posts(day) if (DOCS / day).is_dir() else []
+        if d:   # 지난 날짜 총정리는 늦게 올리지 않음 (12/8 밤에 12/7 총정리가 올라간 문제, 사용자 12/9)
+            dp = [p for p in dp if not p["id"].endswith("/roundup")]
         out += g + dp   # 피드는 가이드 → 총정리 순 (12/5: 총정리 뒤 한도에 걸려 가이드가 밀리던 문제)
         if JOB_FEED and d == 0 and not g and not any(p["id"].endswith("/roundup") for p in dp) and (DOCS / day).is_dir():
             out += _job_feed(day)   # 총정리·가이드 없는 날만 공고 1개
