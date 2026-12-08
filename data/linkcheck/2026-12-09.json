@@ -32,11 +32,19 @@
   "hit": "2/2",
   "why": ""
  },
- "글6 고려대학교 안암병원": {
+ "글6 세종안전기술": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55785227",
+  "ok": false,
+  "why": "열기 실패: Page.goto: net::ERR_CONNECTION_RESET at http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55785227\nCall log:\n  -"
+ },
+ "글7 고려대학교 안암병원": {
   "url": "https://cafe.naver.com/cracrc/379088",
   "ok": false,
-  "status": 200,
-  "hit": "1/8",
-  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+  "why": "열기 실패: Page.goto: Navigation to \"https://cafe.naver.com/cracrc/379088\" is interrupted by another navigation to \"chrome-error://"
+ },
+ "글8 고려대학교 안암병원": {
+  "url": "https://cafe.naver.com/cracrc/379081",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Navigation to \"https://cafe.naver.com/cracrc/379081\" is interrupted by another navigation to \"https://cafe.na"
  }
 }
