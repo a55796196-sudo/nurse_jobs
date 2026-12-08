@@ -158,7 +158,15 @@ def close_popups(fr) -> None:
 def open_writer(ctx):
     page = ctx.new_page()
     page.goto(f"https://blog.naver.com/{BLOG_ID}?Redirect=Write", wait_until="domcontentloaded")
+    for _ in range(4):   # 자정 무렵 첫 접속에 로그인 화면으로 잠깐 튕기던 문제(12/9: 앞 3개만 실패, 이후 정상) → 잠깐 뒤 다시
+        if "nid.naver.com" not in page.url:
+            break
+        time.sleep(8)
+        page.goto(f"https://www.naver.com", wait_until="domcontentloaded")
+        pause(2, 3)
+        page.goto(f"https://blog.naver.com/{BLOG_ID}?Redirect=Write", wait_until="domcontentloaded")
     if "nid.naver.com" in page.url:
+        page.close()
         raise RuntimeError("네이버 로그인이 필요합니다: python naver_draft.py login")
     fr = editor_frame(page)
     pause(2, 3)
@@ -701,7 +709,7 @@ def run(day: str, only: int | None, with_summary: bool, redo: bool = False) -> N
                 except Exception as e:
                     log(f"  오류: {e}")
                     fail += 1
-        log(f"끝: 임시저장 {ok}개, 실패 {fail}개")
+        log(f"끝: 예약·임시저장 {ok}개, 실패 {fail}개")
         ctx.close()
 
 
