@@ -660,9 +660,17 @@ def run(day: str, only: int | None, with_summary: bool, redo: bool = False) -> N
     with sync_playwright() as p:
         ctx = launch(p)
         ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=PAGES.split("/nurse_jobs")[0])
+        if not logged_in(ctx):   # 세션 쿠키(NID_SES)만 만료된 경우: 네이버를 한 번 열면 '로그인 상태 유지'로 다시 생김 (12/9)
+            try:
+                pg = ctx.pages[0] if ctx.pages else ctx.new_page()
+                for url in ("https://www.naver.com", f"https://blog.naver.com/{BLOG_ID}"):
+                    pg.goto(url, wait_until="domcontentloaded")
+                    pause(3, 4)
+            except Exception:  # noqa: BLE001
+                pass
         if not logged_in(ctx):
             ctx.close()
-            sys.exit("네이버 로그인이 필요합니다: python naver_draft.py login")
+            sys.exit("네이버 로그인이 필요합니다: naver_draft.bat login")
         work = ctx.pages[0] if ctx.pages else ctx.new_page()
         ok = fail = 0
         n_posts = 0   # 그날 공고 글 수 (가이드 '맨 마지막' 시각 계산용)
