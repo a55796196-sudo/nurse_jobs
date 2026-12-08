@@ -1,0 +1,42 @@
+{
+ "글1 한양류마디병원": {
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55762906",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_"
+ },
+ "글2 서울아산병원": {
+  "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612070005178",
+  "ok": true,
+  "status": 200,
+  "hit": "4/4",
+  "why": ""
+ },
+ "글3 의왕시보건소": {
+  "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=401710",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글4 삼광의료재단": {
+  "url": "https://m.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3792514",
+  "ok": false,
+  "status": 403,
+  "hit": "0/7",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ },
+ "글5 동부건설": {
+  "url": "https://www.worker.co.kr/job/view.asp?no=1418892",
+  "ok": true,
+  "status": 200,
+  "hit": "2/2",
+  "why": ""
+ },
+ "글6 고려대학교 안암병원": {
+  "url": "https://cafe.naver.com/cracrc/379088",
+  "ok": false,
+  "status": 200,
+  "hit": "1/8",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ }
+}
