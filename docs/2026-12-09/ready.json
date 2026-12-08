@@ -1,12 +1,17 @@
 {
- "reviewed_at": "2026-12-08T21:30+09:00",
+ "reviewed_at": "2026-12-08T21:57+09:00",
  "remaining_issues": [
   "글1 한양류마디병원: 마감 시각 23:59이 원문에서 안 보임 — 확인",
   "글1 한양류마디병원: 사람인 원문 미수집 — 직무내용·우대·자격 상세가 빠졌을 가능성 큼 (사용자에게 캡처 요청)",
   "글2 서울아산병원: 마감 시각 23:00이 원문에서 안 보임 — 확인",
-  "글6 고려대학교 안암병원: 마감일 없음",
+  "글6 세종안전기술: 원문에 있는데 비어 있음 → 근무시간",
+  "글6 세종안전기술: 마감일 없음",
+  "글6 세종안전기술: 사람인 원문 미수집 — 직무내용·우대·자격 상세가 빠졌을 가능성 큼 (사용자에게 캡처 요청)",
+  "글7 고려대학교 안암병원: 마감일 없음",
   "링크 확인 실패 글1 한양류마디병원: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_",
   "링크 확인 실패 글4 삼광의료재단: 페이지에 공고 내용이 안 보임 (링크 확인)",
-  "링크 확인 실패 글6 고려대학교 안암병원: 페이지에 공고 내용이 안 보임 (링크 확인)"
+  "링크 확인 실패 글6 세종안전기술: 열기 실패: Page.goto: net::ERR_CONNECTION_RESET at http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55785227\nCall log:\n  -",
+  "링크 확인 실패 글7 고려대학교 안암병원: 열기 실패: Page.goto: Navigation to \"https://cafe.naver.com/cracrc/379088\" is interrupted by another navigation to \"chrome-error://",
+  "링크 확인 실패 글8 고려대학교 안암병원: 열기 실패: Page.goto: Navigation to \"https://cafe.naver.com/cracrc/379081\" is interrupted by another navigation to \"https://cafe.na"
  ]
 }
