@@ -371,29 +371,76 @@ def _pick_reserve(page, fr) -> None:
     raise RuntimeError(f"'예약' 선택 못 함 (화면: screenshots/reserve_{stamp}.png)")
 
 
+def _shot(page, fr, tag: str) -> str:
+    """진단용 화면·HTML 저장. 파일 이름을 돌려줌."""
+    SHOTS.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(KST).strftime("%m%d_%H%M%S")
+    try:
+        page.screenshot(path=str(SHOTS / f"{tag}_{stamp}.png"))
+        (SHOTS / f"{tag}_{stamp}.html").write_text(fr.locator("body").inner_html(), encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        pass
+    return f"{tag}_{stamp}.png"
+
+
+def _visible(loc):
+    """보이는 첫 요소 (숨은 요소를 눌러 30초씩 멈추던 문제, 12/8)."""
+    for k in range(loc.count()):
+        try:
+            if loc.nth(k).is_visible():
+                return loc.nth(k)
+        except Exception:  # noqa: BLE001
+            pass
+    return None
+
+
 def set_reservation(page, fr, day: str, hm: tuple[str, str] | None = None) -> str:
-    """발행 창이 열린 상태에서 '예약' → 날짜·시각 지정. 화면 값을 확인하고 'YYYY-MM-DD HH:MM'을 돌려줌."""
+    """발행 창이 열린 상태에서 '예약' → 날짜·시각 지정. 화면 값을 확인하고 'YYYY-MM-DD HH:MM'을 돌려줌.
+    실패하면 어느 단계인지 짧게 알리고 screenshots/reserve_*.png/html 저장."""
     import re
     y, m, d = (int(x) for x in day.split("-"))
-    _pick_reserve(page, fr)
-    fr.locator("input[class*='input_date'], button[class*='input_date']").first.click()
-    pause(0.8, 1.2)
-    for _ in range(3):   # 달력이 발행일의 달이 아니면 다음 달로
-        head = fr.locator("[class*='ui-datepicker-title'], [class*='calendar_title']").first.inner_text()
-        if str(m) in head.replace(str(y), ""):
-            break
-        fr.locator("[class*='ui-datepicker-next'], button[class*='next']").first.click()
-        pause(0.5, 0.8)
-    fr.locator(f"[class*='ui-datepicker-calendar'] a:text-is('{d}'), [class*='calendar'] button:text-is('{d}')").first.click()
-    pause(0.8, 1.2)
     hh, mm = hm or _pub_hm()
-    fr.locator("select[class*='hour_option']").first.select_option(hh)
-    fr.locator("select[class*='minute_option']").first.select_option(mm)
-    pause(0.8, 1.2)
-    date_txt = fr.locator("input[class*='input_date'], button[class*='input_date']").first.evaluate("e=>e.value||e.innerText")
-    hour = fr.locator("select[class*='hour_option']").first.input_value()
-    if not re.search(rf"{y}\D+0?{m}\D+0?{d}(\D|$)", date_txt or "") or hour != hh:
-        raise RuntimeError(f"예약 날짜·시각 확인 실패 ({date_txt} {hour}시)")
+    step = "예약 선택"
+    try:
+        _pick_reserve(page, fr)
+        step = "날짜 칸"
+        date_box = _visible(fr.locator("input[class*='input_date'], button[class*='input_date'], [class*='date'] input[readonly]"))
+        if not date_box:
+            raise RuntimeError("없음")
+        cur = date_box.evaluate("e=>e.value||e.innerText") or ""
+        if not re.search(rf"{y}\D+0?{m}\D+0?{d}(\D|$)", cur):   # 이미 발행일이면 달력 건드리지 않음
+            date_box.click(timeout=8000)
+            pause(0.8, 1.2)
+            step = "달력 월 이동"
+            for _ in range(3):
+                head = _visible(fr.locator("[class*='ui-datepicker-title'], [class*='calendar_title'], [class*='datepicker'] [class*='title']"))
+                nums = [int(x) for x in re.findall(r"\d+", head.inner_text() if head else "")]
+                if (y in nums and m in nums) or (len(nums) >= 2 and nums[-1] == m):
+                    break
+                nxt = _visible(fr.locator("[class*='ui-datepicker-next'], [class*='datepicker'] [class*='next'], button[class*='next']"))
+                if not nxt:
+                    break
+                nxt.click(timeout=8000)
+                pause(0.5, 0.8)
+            step = f"달력 {d}일"
+            cell = _visible(fr.locator(f"[class*='ui-datepicker-calendar'] td:not([class*='other-month']) a:text-is('{d}'), "
+                                       f"[class*='datepicker'] td:not([class*='other']) :text-is('{d}'), [class*='calendar'] button:text-is('{d}')"))
+            if not cell:
+                raise RuntimeError("없음")
+            cell.click(timeout=8000)
+            pause(0.8, 1.2)
+        step = "시각 선택"
+        fr.locator("select[class*='hour_option']").first.select_option(hh, timeout=8000)
+        fr.locator("select[class*='minute_option']").first.select_option(mm, timeout=8000)
+        pause(0.8, 1.2)
+        step = "확인"
+        date_txt = date_box.evaluate("e=>e.value||e.innerText")
+        hour = fr.locator("select[class*='hour_option']").first.input_value()
+        if not re.search(rf"{y}\D+0?{m}\D+0?{d}(\D|$)", date_txt or "") or hour != hh:
+            raise RuntimeError(f"화면 값 {date_txt} {hour}시")
+    except Exception as e:  # noqa: BLE001
+        msg = str(e).split("\n")[0][:50]
+        raise RuntimeError(f"{step} 실패: {msg} (화면: {_shot(page, fr, 'reserve')})") from None
     return f"{day} {hh}:{mm}"
 
 
@@ -405,12 +452,15 @@ def schedule_publish(page, fr, day: str, category: str, tags: str = "", hm: tupl
         name = select_category(fr, category)
         fill_tags(page, fr, tags)   # 임시저장 때 잘 되던 순서대로: 카테고리 → 태그 → 예약
         when = set_reservation(page, fr, day, hm)
-        fr.locator("button[class*='confirm_btn']:has-text('발행'), [class*='layer_btn_area'] button:has-text('발행')").first.click()
+        ok_btn = _visible(fr.locator("button[class*='confirm_btn'], [class*='layer_btn_area'] button").filter(has_text="발행"))
+        if not ok_btn:
+            raise RuntimeError(f"최종 발행 버튼 없음 (화면: {_shot(page, fr, 'reserve')})")
+        ok_btn.click(timeout=8000)
         pause(3, 5)
         log(f"  {when} 예약 발행 완료 ({name})")
         return True
     except Exception as e:  # noqa: BLE001
-        log(f"  예약 발행 못 함 → 임시저장으로 남김 ({str(e)[:80]})")
+        log(f"  예약 발행 못 함 → 임시저장으로 남김 ({str(e).splitlines()[0][:120]})")
         page.keyboard.press("Escape")
         pause(1, 1.5)
         return False
@@ -446,14 +496,17 @@ def draft_tags(page, fr, tags: str, category: str = "", day: str = "", hm: tuple
             try:
                 log(f"  예약 시간 지정: {set_reservation(page, fr, day, hm)} (발행은 안 누름)")
             except Exception as e:  # noqa: BLE001
-                log(f"  예약 시간 지정 못 함 ({str(e)[:80]}) — 발행할 때 직접 정하세요")
+                log(f"  예약 시간 지정 못 함 ({str(e).splitlines()[0][:120]}) — 발행할 때 직접 정하세요")
         closed = False
         for sel in ("[class*='layer_publish'] button[class*='close']", "button[class*='btn_close']", "button[aria-label*='닫기']"):
-            b = fr.locator(sel).first
-            if b.count():
-                b.click()
-                closed = True
-                break
+            b = _visible(fr.locator(sel))
+            if b:
+                try:
+                    b.click(timeout=5000)
+                    closed = True
+                    break
+                except Exception:  # noqa: BLE001
+                    continue
         if not closed:
             page.keyboard.press("Escape")
         pause(1, 1.5)
