@@ -5,7 +5,7 @@
   "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_"
  },
  "글2 서울아산병원": {
-  "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612070005178",
+  "url": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5588&scheduleno=20260471",
   "ok": true,
   "status": 200,
   "hit": "4/4",
