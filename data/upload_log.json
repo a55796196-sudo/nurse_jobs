@@ -1,5 +1,45 @@
 [
  {
+  "key": "ig:2026-12-08/remind-01",
+  "at": "2026-12-08T11:00+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-08 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4047295029424488027"
+ },
+ {
+  "key": "ig:2026-12-08/story-05",
+  "at": "2026-12-08T10:56+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "서울아산병원 CRC",
+  "link": "https://www.instagram.com/stories/live_in_fact/4047293348095748900"
+ },
+ {
+  "key": "ig:2026-12-08/story-04",
+  "at": "2026-12-08T10:53+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "해피뷰병원 심사간호사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4047291746148459467"
+ },
+ {
+  "key": "blog:224507926754",
+  "at": "2026-12-08T10:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건관리자)",
+  "title": "[평택] 한국알박 보건관리자(간호사) 계약직 채용 (~12/13)",
+  "link": "https://blog.naver.com/live_in_fact/224507926754"
+ },
+ {
+  "key": "blog:224507926500",
+  "at": "2026-12-08T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[12/8] 탈임상 간호사 채용공고 총정리 (진행 중 142건)",
+  "link": "https://blog.naver.com/live_in_fact/224507926500"
+ },
+ {
   "key": "ig:2026-12-08/story-03",
   "at": "2026-12-08T07:46+09:00",
   "channel": "인스타",
