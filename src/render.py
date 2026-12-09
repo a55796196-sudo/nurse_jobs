@@ -687,6 +687,68 @@ def ig_story(job: Job, today: date, header: str = "오늘의 탈임상 공고") 
     return img
 
 
+def deadline_stories(jobs: list[Job], due: date, blog_keys: set | None = None, per_page: int = 8) -> list[Image.Image]:
+    """인스타 스토리: 총정리에 있는 공고 중 `due`(내일) 마감 전부를 한 장(많으면 여러 장) 목록으로 (사용자 12/10).
+    블로그 글이 있는 공고는 '블로그 글' 표시. 자동 업로드는 링크 스티커를 못 붙이므로 블로그 총정리로 안내."""
+    blog_keys = blog_keys or set()
+    items = _dedupe([j for j in jobs if j.deadline == due.isoformat()])
+    if not items:
+        return []
+    items.sort(key=lambda j: (j.key not in blog_keys, j.category or "", j.org))
+    pages = [items[i:i + per_page] for i in range(0, len(items), per_page)]
+    bg, mark, pt = SUMMARY_PAL
+    out = []
+    for pno, chunk in enumerate(pages, start=1):
+        img = Image.new("RGB", (W, 1920), bg)
+        d = ImageDraw.Draw(img)
+        for i in range(0, W + 80, 120):
+            for j in range(0, 1920 + 80, 120):
+                if (i // 120 + j // 120) % 2 == 0:
+                    d.ellipse((i - 7, j - 7, i + 7, j + 7), fill=mark)
+        d.text((W / 2, 175), f"내일({due.month}/{due.day}) 마감", font=font(84, "Title"), fill=pt, anchor="mm")
+        d.text((W / 2, 275), f"탈임상 공고 {len(items)}건 · 놓치지 마세요", font=font(46, "Bold"), fill="#1E1E1E", anchor="mm")
+        if len(pages) > 1:
+            d.text((W - 70, 70), f"{pno}/{len(pages)}", font=font(36, "Bold"), fill=pt, anchor="ra")
+        x0, x1, y0, ROW = 60, W - 60, 360, 150
+        y1 = y0 + 50 + ROW * len(chunk)
+        d.rounded_rectangle((x0, y0 + 10, x1, y1 + 10), 48, fill=mark)
+        d.rounded_rectangle((x0, y0, x1, y1), 48, fill="white")
+        y = y0 + 25
+        for k, j in enumerate(chunk):
+            c = _pal(j)
+            chip = c[3]
+            fc = font(32, "ExtraBold")
+            cw = d.textlength(chip, font=fc) + 40
+            d.rounded_rectangle((x0 + 45, y + 22, x0 + 45 + cw, y + 74), 26, fill=c[0])
+            d.text((x0 + 45 + cw / 2, y + 48), chip, font=fc, fill=c[2], anchor="mm")
+            org = re.sub(r"^\((재|사|주)\)|\(주\)|㈜", "", j.org).strip()
+            fr = font(44, "Bold")
+            badge = j.key in blog_keys
+            maxw = x1 - (x0 + 65 + cw) - (210 if badge else 50)
+            while d.textlength(org, font=fr) > maxw and len(org) > 4:
+                org = org[:-2]
+            d.text((x0 + 65 + cw, y + 22), org, font=fr, fill="#1E1E1E")
+            sub = " · ".join(x for x in (j.department or "", j.job_role or "", (j.location or "").split(",")[0]) if x)
+            fs = font(34, "Medium")
+            while d.textlength(sub, font=fs) > x1 - x0 - 110 and len(sub) > 4:
+                sub = sub[:-2]
+            d.text((x0 + 45, y + 92), sub, font=fs, fill="#7A7A7A")
+            if badge:
+                d.rounded_rectangle((x1 - 195, y + 24, x1 - 45, y + 72), 24, fill=pt)
+                d.text((x1 - 120, y + 48), "블로그 글", font=font(28, "ExtraBold"), fill="white", anchor="mm")
+            if k < len(chunk) - 1:
+                d.line((x0 + 45, y + ROW - 4, x1 - 45, y + ROW - 4), fill="#F0EEF8", width=2)
+            y += ROW
+        by = max(y1 + 70, 1560)
+        by = min(by, 1640)
+        d.rounded_rectangle((120, by, W - 120, by + 170), 85, fill="white")
+        d.text((W / 2, by + 58), "자세한 조건 · 지원 링크는", font=font(40, "SemiBold"), fill="#666", anchor="mm")
+        d.text((W / 2, by + 118), "프로필 링크(블로그 총정리)에서", font=font(50, "ExtraBold"), fill=pt, anchor="mm")
+        d.text((W / 2, 1860), BRAND, font=font(34, "SemiBold"), fill=pt, anchor="mm")
+        out.append(img)
+    return out
+
+
 def _dedupe(jobs: list[Job]) -> list[Job]:
     """같은 기관·직무·근무지·마감일이 여러 날 수집된 경우 하나만."""
     seen, out = set(), []

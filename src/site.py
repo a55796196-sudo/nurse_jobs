@@ -205,14 +205,15 @@ def build_day(jobs: list[Job], today: date, docs: Path, card_paths: list[list[Pa
         im.save(day_dir / f"roundup-{k}.jpg", quality=92)
     for n, j in enumerate(picks(jobs), start=1):
         ig_story(j, post_day or today).save(day_dir / f"story-{n:02d}.jpg", quality=92)
-    # 마감 하루 전 알림 스토리: 블로그에 글을 쓴 공고 중 내일 마감인 것 (최대 3장, 인스타에만 있는 알림)
+    # 내일 마감 알림 스토리: 총정리에 있는 공고 중 내일 마감 전부를 목록 카드로 (사용자 12/10, 이전엔 블로그 글 공고만 1장씩)
     from .main import load_posted
+    from .render import deadline_stories
     posted = load_posted()
-    tomorrow = ((post_day or today) + timedelta(days=1)).isoformat()
-    today_keys = {j.key for j in picks(jobs)}
-    remind = [j for j in open_jobs if j.deadline == tomorrow and (j.key in posted or j.blog_pick) and j.key not in today_keys][:3]
-    for n, j in enumerate(remind, start=1):
-        ig_story(j, post_day or today, header="내일 마감! 놓치지 마세요").save(day_dir / f"remind-{n:02d}.jpg", quality=92)
+    blog_keys = {k for k in posted} | {j.key for j in picks(jobs)}
+    for old in day_dir.glob("remind-*.jpg"):
+        old.unlink()
+    for n, im in enumerate(deadline_stories(open_jobs, (post_day or today) + timedelta(days=1), blog_keys), start=1):
+        im.save(day_dir / f"remind-{n:02d}.jpg", quality=92)
     (day_dir / "roundup_caption.txt").write_text(roundup_caption(open_jobs, post_day or today), encoding="utf-8")
     rc_imgs = "".join(f'<a href="roundup-{k}.jpg" download><img src="roundup-{k}.jpg" style="width:150px;border-radius:8px;border:1px solid var(--line);margin:0 6px 6px 0"></a>' for k in range(1, len(rcards) + 1))
     st_imgs = "".join(f'<a href="story-{n:02d}.jpg" download><img src="story-{n:02d}.jpg" style="width:110px;border-radius:8px;border:1px solid var(--line);margin:0 6px 6px 0"></a>' for n in range(1, len(picks(jobs)) + 1))
