@@ -90,10 +90,11 @@ def _roundup_post(day: str) -> list[dict]:
 
 
 def _day_posts(day: str) -> list[dict]:
-    """매일: 피드 = 진행 중 공고 총정리 카드(roundup-*.jpg) 1개, 스토리 = 공고별 story-NN.jpg + 내일 마감 알림 remind-NN.jpg."""
+    """매일: 피드 = 진행 중 공고 총정리 카드(roundup-*.jpg) 1개, 스토리 = 내일 마감 알림 remind-NN.jpg(먼저) + 공고별 story-NN.jpg."""
     d = DOCS / day
     out = []
-    for p in sorted(d.glob("story-*.jpg")) + sorted(d.glob("remind-*.jpg")):   # 새 공고 → 내일 마감 알림
+    # 내일 마감 알림 → 새 공고 순 (사용자 12/10: 공고 많은 날 알림이 한도에 밀려 안 올라가던 문제)
+    for p in sorted(d.glob("remind-*.jpg")) + sorted(d.glob("story-*.jpg")):
         out.append({"id": f"{day}/{p.stem}", "images": [p], "caption": "", "story": True})
     rc = sorted(d.glob("roundup-*.jpg"), key=lambda p: int(p.stem.split("-")[1]))
     # 총정리 피드: 지금은 매일(ROUNDUP_DAILY). 끄면 주 1회(월요일). 스토리는 매일
