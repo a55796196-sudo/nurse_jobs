@@ -1,9 +1,12 @@
 {
- "reviewed_at": "2026-12-10T04:31+09:00",
+ "reviewed_at": "2026-12-10T04:43+09:00",
  "remaining_issues": [
-  "글4 알몬티대한중석: 마감 시각 23:59이 원문에서 안 보임 — 확인",
-  "글4 알몬티대한중석: 원문 상세를 못 읽음 (site_text·origin_text 없음) — 다시 수집하거나 사용자에게 캡처 요청",
-  "글4 알몬티대한중석: 사람인 원문 미수집 — 직무내용·우대·자격 상세가 빠졌을 가능성 큼 (사용자에게 캡처 요청)",
-  "링크 확인 실패 글4 알몬티대한중석: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+  "글1 신세계L&B: 마감 시각 23:45이 원문에서 안 보임 — 확인",
+  "글3 SK쉴더스: 마감 시각 23:59이 원문에서 안 보임 — 확인",
+  "글6 알몬티대한중석: 마감 시각 23:59이 원문에서 안 보임 — 확인",
+  "글6 알몬티대한중석: 원문 상세를 못 읽음 (site_text·origin_text 없음) — 다시 수집하거나 사용자에게 캡처 요청",
+  "글6 알몬티대한중석: 사람인 원문 미수집 — 직무내용·우대·자격 상세가 빠졌을 가능성 큼 (사용자에게 캡처 요청)",
+  "링크 확인 실패 글1 신세계L&B: 페이지에 공고 내용이 안 보임 (링크 확인)",
+  "링크 확인 실패 글6 알몬티대한중석: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
  ]
 }
