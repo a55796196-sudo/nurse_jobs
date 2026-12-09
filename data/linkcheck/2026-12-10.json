@@ -1,33 +1,26 @@
 {
- "글1 신세계L&B": {
-  "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/586001",
-  "ok": false,
-  "status": 403,
-  "hit": "0/4",
-  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
- },
- "글2 삼성디스플레이": {
+ "글1 삼성디스플레이": {
   "url": "https://kbsmcrecruit.ninehire.site/job_posting/jHMMr6yx",
   "ok": true,
   "status": 200,
   "hit": "2/5",
   "why": ""
  },
- "글3 대한적십자사": {
-  "url": "https://job.alio.go.kr/recruitview.do?idx=307951",
+ "글2 대한적십자사": {
+  "url": "https://www.redcross.or.kr/redrecruit/reMenuAction.do",
   "ok": true,
   "status": 200,
   "hit": "8/8",
   "why": ""
  },
- "글4 SK에코플랜트": {
-  "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612090001971",
-  "ok": false,
-  "status": 520,
-  "hit": "0/7",
-  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ "글3 SK에코플랜트": {
+  "url": "https://www.skcareers.com/Recruit/Detail/R260015",
+  "ok": true,
+  "status": 200,
+  "hit": "6/7",
+  "why": ""
  },
- "글5 알몬티대한중석": {
+ "글4 알몬티대한중석": {
   "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55796868",
   "ok": false,
   "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
