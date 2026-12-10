@@ -1,0 +1,42 @@
+{
+ "글1 (주)현대리바트": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55799766",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글2 부산 사상구보건소": {
+  "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=401881",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글3 티에스에이손해사정": {
+  "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2611180001069",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글4 드림씨아이에스": {
+  "url": "https://dreamcis.ninehire.site/job_posting/KLSyFBXI",
+  "ok": true,
+  "status": 200,
+  "hit": "10/10",
+  "why": ""
+ },
+ "글5 신촌세브란스병원": {
+  "url": "https://cafe.naver.com/cracrc/379273",
+  "ok": true,
+  "status": 200,
+  "hit": "3/9",
+  "why": ""
+ },
+ "글6 에드워드 코리아(주)": {
+  "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612090003244",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ }
+}
