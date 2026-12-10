@@ -757,11 +757,12 @@
       "list_text": "경기 / 경력 2~8년 / 대졸↑ / 정규직 / 채용시 (2시간전 등록)",
       "source_name": "인크루트",
       "ai_article": true,
-      "shortlist": true
+      "shortlist": false,
+      "excluded_note": "SHE(안전·보건·환경) 담당, 공학계열 학사·산업안전 자격증 필수 — 간호사 대상 아님 (사용자 12/10)"
     },
-    "is_target": true,
-    "category": "기업",
-    "subcategory": "보건관리자",
+    "is_target": false,
+    "category": null,
+    "subcategory": null,
     "job_role": "보건관리자",
     "summary": "에드워드코리아(화성) SHE Specialist 보건관리자 정규직. 산업보건 경력 2~8년, 간호사 등 자격 우대.",
     "requirements": [
@@ -775,7 +776,7 @@
       "화성채용",
       "산업간호사"
     ],
-    "blog_pick": true,
+    "blog_pick": false,
     "qualifications": [
       "대졸 이상",
       "기업체 내 산업보건 업무 경력 2~8년"

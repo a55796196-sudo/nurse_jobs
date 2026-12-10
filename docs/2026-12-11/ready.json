@@ -1,12 +1,10 @@
 {
- "reviewed_at": "2026-12-10T21:16+09:00",
+ "reviewed_at": "2026-12-10T23:40+09:00",
  "remaining_issues": [
   "글1 (주)현대리바트: 마감 시각 23:59이 원문에서 안 보임 — 확인",
   "글4 드림씨아이에스: 마감일 없음",
   "글5 신촌세브란스병원: 마감일 없음",
   "글5 신촌세브란스병원: 지원자격이 1개뿐 — 원문 전체 확인",
-  "글6 에드워드 코리아(주): 마감일 없음",
-  "글6 에드워드 코리아(주): 인크루트 AI 요약 기사 기반 — 원문 대조 필요",
   "링크 확인 실패 글1 (주)현대리바트: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
  ]
 }
