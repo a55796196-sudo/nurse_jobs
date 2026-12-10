@@ -274,7 +274,8 @@
       "origin_url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55806421",
       "origin_text": "",
       "search_kw": "임상연구",
-      "source_name": "고용24"
+      "source_name": "고용24",
+      "shortlist": true
     },
     "is_target": true,
     "category": "연구",
