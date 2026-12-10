@@ -200,12 +200,35 @@ def _place_debug(page, fr, tag: str) -> None:
         pass
 
 
+CTA_TEXT = "매일 탈임상 채용공고를 정리해"   # src/blog.py ig_cta_html 의 '📌 매일 탈임상…' 안내 문단
+
+
+def _place_cursor(page, fr, first: bool) -> None:
+    """지도 넣을 자리로 커서 이동: '🔗 지원하기'와 '📌 매일 탈임상…' 사이 (사용자 요청 12/10).
+    안내 문단을 못 찾으면 예전처럼 글 맨 아래."""
+    try:
+        para = fr.locator(".se-text-paragraph", has_text=CTA_TEXT).first
+        if para.count() and para.is_visible():
+            para.scroll_into_view_if_needed()
+            para.click(position={"x": 3, "y": 4})   # 문단 첫 줄 맨 앞쪽
+            page.keyboard.press("Home")
+            if first:   # 안내 문단 위에 빈 줄을 하나 만들고 그 줄로 올라감 (다시 시도할 때는 이미 있는 빈 줄 사용)
+                page.keyboard.press("Enter")
+            page.keyboard.press("ArrowUp")
+            pause(0.3, 0.6)
+            return
+    except Exception as e:  # noqa: BLE001
+        log(f"  안내 문단 위치 못 찾음 → 글 맨 아래에 넣음 ({str(e)[:40]})")
+    page.keyboard.press(f"{MOD}+End")
+    if first:
+        page.keyboard.press("Enter")
+
+
 def insert_place(page, fr, queries: list[str]) -> bool:
-    """글 맨 아래에 네이버 지도 '장소'를 넣음 (블로그 지도에 글이 표시됨). 못 찾으면 건너뜀."""
-    for q in queries:
+    """'지원하기'와 '📌 매일 탈임상…' 안내 사이에 네이버 지도 '장소'를 넣음 (블로그 지도에 글이 표시됨). 못 찾으면 건너뜀."""
+    for i, q in enumerate(queries):
         try:
-            page.keyboard.press(f"{MOD}+End")
-            page.keyboard.press("Enter")
+            _place_cursor(page, fr, first=(i == 0))
             fr.locator("button.se-map-toolbar-button, button[data-name='map']").first.click()
             pause(1.5, 2.5)
             box = fr.locator("input[placeholder*='장소'], input[placeholder*='검색'], .se-place-search-input input, .react-autosuggest__input").first
@@ -576,7 +599,7 @@ def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thum
         pause()
         page.keyboard.press(f"{MOD}+V")
         pause(3, 5)
-        # 4) 글 맨 아래 지도 '장소' (작업실의 숨은 검색어 pl{n}; 실패해도 저장은 계속)
+        # 4) '지원하기' 아래·'📌 매일 탈임상' 안내 위에 지도 '장소' (작업실의 숨은 검색어 pl{n}; 실패해도 저장은 계속)
         bid = body_btn.split(chr(39))[1]
         qs = []
         if bid.startswith("pb"):   # 공고 글만 (총정리 sb·가이드에는 장소 검색어가 없음 — 본문 전체를 검색하던 문제)
