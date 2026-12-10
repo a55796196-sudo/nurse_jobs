@@ -275,7 +275,8 @@
       "origin_text": "",
       "search_kw": "임상연구",
       "source_name": "사람인",
-      "shortlist": false
+      "shortlist": true,
+      "shortlist_note": "블로그 필드 채워 둠 (사람인 PDF 반영) — 12/12 발행분에 우선 사용 (사용자 12/10)"
     },
     "is_target": true,
     "category": "연구",
@@ -293,7 +294,7 @@
       "하남채용",
       "간호학우대"
     ],
-    "blog_pick": true,
+    "blog_pick": false,
     "qualifications": [
       "경력 3년 이상",
       "대학교 졸업(4년) 이상"
