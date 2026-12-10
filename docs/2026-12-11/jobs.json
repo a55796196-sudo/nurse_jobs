@@ -352,10 +352,10 @@
   "source_id": "55806421",
   "title": "[메디코아] 의료기기 임상 연구 팀 채용(경력)",
   "org": "(주)메디코아",
-  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55806421",
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55806421",
   "deadline": "2027-01-22",
   "location": "경기 하남시",
-  "employment_type": null,
+  "employment_type": "정규직 (수습 3개월)",
   "raw_text": "[메디코아] 의료기기 임상 연구 팀 채용(경력) (주)메디코아 [메디코아] 의료기기 임상 연구 팀 채용(경력) 해제됨 요약보기 회사내규에 따름 경력3년 대졸(4년) 경기 하남시 D-43 마감일 : 2027-01-22 등록일 : 2026-12-10 ",
   "start_date": "2026-12-10",
   "extra": {
@@ -365,41 +365,66 @@
    "origin_url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55806421",
    "origin_text": "",
    "search_kw": "임상연구",
-   "source_name": "고용24"
+   "source_name": "사람인",
+   "shortlist": false
   },
   "is_target": true,
   "category": "연구",
   "subcategory": "임상연구",
   "job_role": "임상연구원",
-  "summary": "메디코아 의료기기 임상연구팀 경력 채용(하남). 경력 3년, 대졸(4년).",
+  "summary": "의료기기 제조사 메디코아 임상연구팀 경력 정규직. 대학병원 연계 임상연구와 의료장비 임상교육 담당, 간호학 전공 우대. 08:00~17:00 근무.",
   "requirements": [
-   "경력 3년",
-   "대졸(4년)"
+   "경력 3년 이상",
+   "대졸(4년제) 이상"
   ],
   "tags": [
-   "메디코아",
-   "의료기기",
-   "임상연구"
+   "메디코아채용",
+   "의료기기임상",
+   "임상연구원",
+   "하남채용",
+   "간호학우대"
   ],
-  "blog_pick": false,
-  "qualifications": [],
-  "preferred": [],
-  "process": null,
+  "blog_pick": true,
+  "qualifications": [
+   "경력 3년 이상",
+   "대학교 졸업(4년) 이상"
+  ],
+  "preferred": [
+   "전공: 간호학",
+   "영어 가능자",
+   "해당 직무 근무경험"
+  ],
+  "process": "서류전형 → 1차 면접 → 임원 면접 → 최종합격 (사람인 입사지원, 사람인 온라인 이력서)",
   "headcount": null,
   "blog_comment": null,
-  "ig_tip": null,
-  "department": null,
+  "ig_tip": "임상 경력 3년 이상, 의료기기 쪽으로 옮기고 싶은 간호사에게 적합. 간호학 전공 우대, 과장·부장 직급.",
+  "department": "임상연구팀",
   "salary": null,
-  "work_hours": null,
-  "benefits": [],
+  "work_hours": "08:00~17:00",
+  "benefits": [
+   "4대 보험",
+   "연차·경조휴가·반차·근로자의날 휴무·산전 후 휴가·육아휴직",
+   "차량유류비·주차장·주차비 지원",
+   "헬스비·업무활동비·문화생활비 지급",
+   "신규 입사자 교육(OJT)·직무능력향상·리더십 교육·도서구입비·자격증취득 교육비 지원",
+   "수평적 조직문화, 회식강요 안 함, 칼퇴근 보장",
+   "휴게실·회의실·공기청정기·노트북·콘도/리조트 이용권"
+  ],
   "faq": [],
-  "intro": null,
-  "salary_detail": [],
-  "duties": [],
+  "intro": "의료기기 제조사 메디코아가 임상연구팀 경력직을 정규직으로 뽑습니다.\n대학병원과 연계한 임상연구가 주업무이고, 우대 전공에 간호학이 적혀 있어 임상 경력을 살리기 좋은 자리입니다.",
+  "salary_detail": [
+   "면접 후 결정",
+   "퇴직연금·인센티브제·장기근속자 포상·우수사원포상·성과급·휴일(특근)수당"
+  ],
+  "duties": [
+   "대학 병원 연계 임상 연구 (주업무)",
+   "의료 장비 임상 교육",
+   "임상연구팀 소속, 과장·부장 직급"
+  ],
   "contract_period": null,
-  "address": null,
-  "deadline_time": null,
-  "education": null
+  "address": "경기 하남시 미사대로 520 현대지식산업센터 한강미사2차(25BL) 828~830호 (5호선 하남풍산역 800m)",
+  "deadline_time": "23:59",
+  "education": "대졸(4년제) 이상"
  },
  {
   "source": "navercafe",
