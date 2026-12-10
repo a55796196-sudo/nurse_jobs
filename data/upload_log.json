@@ -1,5 +1,45 @@
 [
  {
+  "key": "ig:2026-12-10/feed-04",
+  "at": "2026-12-10T09:08+09:00",
+  "channel": "인스타",
+  "kind": "피드·공고 카드뉴스",
+  "title": "대한적십자사 간호사",
+  "link": "https://www.instagram.com/p/Dgv1LiBl7UN/"
+ },
+ {
+  "key": "ig:2026-12-10/story-02",
+  "at": "2026-12-10T09:03+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "삼성디스플레이 산업간호사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4048685900259375320"
+ },
+ {
+  "key": "ig:2026-12-10/story-01",
+  "at": "2026-12-10T09:01+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "신세계L&B 보건관리자",
+  "link": "https://www.instagram.com/stories/live_in_fact/4048684700227042709"
+ },
+ {
+  "key": "blog:224510644112",
+  "at": "2026-12-10T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[12/10] 탈임상 간호사 채용공고 총정리 (진행 중 145건)",
+  "link": "https://blog.naver.com/live_in_fact/224510644112"
+ },
+ {
+  "key": "ig:2026-12-10/remind-01",
+  "at": "2026-12-10T08:59+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-10 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4048683734245901370"
+ },
+ {
   "key": "blog:224509256077",
   "at": "2026-12-09T21:00+09:00",
   "channel": "블로그",
