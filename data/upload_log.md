@@ -4,6 +4,10 @@
 
 | 올라간 시각 (KST) | 채널 | 종류 | 내용 | 링크 |
 |---|---|---|---|---|
+| 2026-12-10 12:00 | 인스타 | 스토리·공고 | SK에코플랜트 보건관리자 | [열기](https://www.instagram.com/stories/live_in_fact/4048775136870949532) |
+| 2026-12-10 11:58 | 인스타 | 스토리·공고 | 대한적십자사 간호사 | [열기](https://www.instagram.com/stories/live_in_fact/4048773785733425389) |
+| 2026-12-10 11:56 | 인스타 | 스토리·공고 | SK쉴더스 보건관리자 | [열기](https://www.instagram.com/stories/live_in_fact/4048772866376768571) |
+| 2026-12-10 10:00 | 블로그 | 공고 (보건관리자) | [서울] 신세계L&B 보건관리자(간호사) 채용 (~12/13) | [열기](https://blog.naver.com/live_in_fact/224510641842) |
 | 2026-12-10 09:08 | 인스타 | 피드·공고 카드뉴스 | 대한적십자사 간호사 | [열기](https://www.instagram.com/p/Dgv1LiBl7UN/) |
 | 2026-12-10 09:03 | 인스타 | 스토리·공고 | 삼성디스플레이 산업간호사 | [열기](https://www.instagram.com/stories/live_in_fact/4048685900259375320) |
 | 2026-12-10 09:01 | 인스타 | 스토리·공고 | 신세계L&B 보건관리자 | [열기](https://www.instagram.com/stories/live_in_fact/4048684700227042709) |
