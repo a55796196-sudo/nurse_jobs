@@ -1,0 +1,45 @@
+{
+ "글1 나산초등학교": {
+  "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancList.do?mi=10502",
+  "ok": true,
+  "status": 200,
+  "hit": "4/6",
+  "why": ""
+ },
+ "글2 군포시": {
+  "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=402137",
+  "ok": true,
+  "status": 200,
+  "hit": "12/12",
+  "why": ""
+ },
+ "글3 대승종합관리": {
+  "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612110000400",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ },
+ "글4 신화푸드": {
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50514133",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글5 전북특별자치도교육청": {
+  "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=402077",
+  "ok": false,
+  "why": "열기 실패: Page.goto: net::ERR_EMPTY_RESPONSE at https://www.korea.kr/archive/recruitInfoView.do?dataId=402077\nCall log:\n  - naviga"
+ },
+ "글6 (주)메디코아": {
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55806421",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Navigation to \"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55806421\" is interrupted by another "
+ },
+ "글7 고려대학교 안산병원": {
+  "url": "https://cafe.naver.com/cracrc/379436",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Navigation to \"https://cafe.naver.com/cracrc/379436\" is interrupted by another navigation to \"https://www.sar"
+ }
+}
