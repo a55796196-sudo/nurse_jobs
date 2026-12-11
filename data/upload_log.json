@@ -1,5 +1,53 @@
 [
  {
+  "key": "ig:2026-12-11/feed-01",
+  "at": "2026-12-11T11:41+09:00",
+  "channel": "인스타",
+  "kind": "피드·공고 카드뉴스",
+  "title": "(주)현대리바트 보건관리자",
+  "link": "https://www.instagram.com/p/Dgyra7mjblw/"
+ },
+ {
+  "key": "ig:2026-12-11/story-03",
+  "at": "2026-12-11T11:34+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "티에스에이손해사정 보험심사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4049486654600144766"
+ },
+ {
+  "key": "ig:2026-12-11/story-02",
+  "at": "2026-12-11T11:32+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "부산 사상구보건소 마을간호사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4049485680765528794"
+ },
+ {
+  "key": "ig:2026-12-11/story-01",
+  "at": "2026-12-11T11:30+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "(주)현대리바트 보건관리자",
+  "link": "https://www.instagram.com/stories/live_in_fact/4049484421828288345"
+ },
+ {
+  "key": "blog:224511759617",
+  "at": "2026-12-11T10:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건관리자)",
+  "title": "[용인] 현대리바트 용인공장 보건관리자(간호사) 정규직 채용 (~12/16)",
+  "link": "https://blog.naver.com/live_in_fact/224511759617"
+ },
+ {
+  "key": "blog:224511767640",
+  "at": "2026-12-11T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[12/11] 탈임상 간호사 채용공고 총정리 (진행 중 144건)",
+  "link": "https://blog.naver.com/live_in_fact/224511767640"
+ },
+ {
   "key": "ig:2026-12-10/story-07",
   "at": "2026-12-10T20:16+09:00",
   "channel": "인스타",
