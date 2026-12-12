@@ -120,8 +120,11 @@ def _same_posting(a: Job, b: Job) -> bool:
     same_title = re.sub(r"\W|\[?끌올\]?|D-\d+", "", a.title or "") == re.sub(r"\W|\[?끌올\]?|D-\d+", "", b.title or "")
     if same_title and oa and (oa in ob or ob in oa):
         return True   # 같은 공고를 다시 올린 것(마감일만 바뀜)
-    if a.source == b.source and a.source != "nursevillage":
-        return False  # 같은 출처의 다른 공고 번호 = 다른 공고 (예: 대전·세종 따로 뽑는 공고)
+    from urllib.parse import urlparse
+    host = lambda j: urlparse(j.url or "").netloc.replace("www.", "")
+    same_src = a.source == b.source and a.source != "nursevillage"
+    if same_src and (a.source != "work24" or host(a) == host(b) or not all((j.url or "").startswith("http") for j in (a, b))):
+        return False  # 같은 출처·같은 게시처의 다른 공고 번호 = 다른 공고 (예: 대전·세종 따로 뽑는 공고)
     if (a.deadline or "") != (b.deadline or ""):
         return False
     org_ok = bool(oa and ob and (oa in ob or ob in oa))
@@ -129,6 +132,8 @@ def _same_posting(a: Job, b: Job) -> bool:
     title_ok = bool(ta and tb) and len(ta & tb) / max(1, min(len(ta), len(tb))) >= 0.6
     ra = next((w for w in ROLE_WORDS if w in f"{a.job_role}{a.title}"), "")
     rb = next((w for w in ROLE_WORDS if w in f"{b.job_role}{b.title}"), "")
+    if same_src:   # 고용24 안에서 게시처만 다른 경우(클린아이·커리어 등): 기관·제목이 둘 다 맞을 때만 같은 공고 (사용자 12/12)
+        return org_ok and title_ok
     return (org_ok and ra == rb) or (title_ok and (org_ok or ra == rb))
 
 
