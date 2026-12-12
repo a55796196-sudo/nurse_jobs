@@ -360,6 +360,16 @@ def select_category(fr, category: str) -> str:
             item.click()
             name = nm
             break
+    if not name:   # 띄어쓰기만 다른 경우('직무알아보기' vs '직무 알아보기', 12/13)
+        key = base.replace(" ", "").replace("·", "").replace("/", "")
+        items = fr.locator("[class*='option_list'] label, [class*='option_list'] span")
+        for i in range(items.count()):
+            it = items.nth(i)
+            t = (it.inner_text() or "").strip()
+            if t and t.replace(" ", "").replace("·", "").replace("/", "") == key:
+                it.click()
+                name = t
+                break
     if not name:
         raise RuntimeError(f"카테고리 '{base}'를 목록에서 못 찾음")
     pause(0.8, 1.2)
