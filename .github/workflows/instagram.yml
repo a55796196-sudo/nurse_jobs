@@ -61,7 +61,7 @@ jobs:
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: python -m src.igstats
+        run: python -m src.igstats ${{ inputs.dry_run && '--probe' || '' }}
       - name: 올린 기록 저장
         if: always()
         run: |

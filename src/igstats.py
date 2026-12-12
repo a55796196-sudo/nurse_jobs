@@ -34,5 +34,25 @@ def snapshot() -> None:
     print(f"{day} 팔로워 {data['followers_count']} · 게시물 {data.get('media_count')}")
 
 
+
+
+def probe() -> None:
+    """권한 확인만 (내용은 저장하지 않음): 계정 인사이트·게시물 인사이트·댓글 읽기가 되는지 출력."""
+    g, ig, tok = _graph(), os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
+    def show(name, r):
+        d = r.json()
+        print(f"[{name}] {'OK' if 'error' not in d else '안 됨: ' + str(d['error'].get('message'))[:150]}")
+        return d
+    show("계정 인사이트(도달)", requests.get(f"{g}/{ig}/insights", params={"metric": "reach", "period": "day", "access_token": tok}, timeout=30))
+    media = show("게시물 목록", requests.get(f"{g}/{ig}/media", params={"fields": "id,comments_count,like_count", "limit": 5, "access_token": tok}, timeout=30))
+    items = media.get("data") or []
+    if items:
+        mid = items[0]["id"]
+        show("게시물 인사이트(도달·저장)", requests.get(f"{g}/{mid}/insights", params={"metric": "reach,saved", "access_token": tok}, timeout=30))
+        show("댓글 읽기", requests.get(f"{g}/{mid}/comments", params={"fields": "id,timestamp", "access_token": tok}, timeout=30))
+        print("최근 5개 게시물 댓글 수:", [m.get("comments_count") for m in items], "좋아요:", [m.get("like_count") for m in items])
+
+
 if __name__ == "__main__":
-    snapshot()
+    import sys
+    probe() if "--probe" in sys.argv else snapshot()
