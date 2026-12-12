@@ -489,11 +489,12 @@
       "source_url": "https://m.blog.naver.com/rn_hire/224498900276",
       "homepage_url": "https://www.redcross.or.kr/redrecruit",
       "origin_site": "blog_rn_hire",
-      "summary_page": true
+      "summary_page": true,
+      "dup_of": "alio:307580 (12/01 게시)"
     },
-    "is_target": true,
-    "category": "기업",
-    "subcategory": "보험심사",
+    "is_target": false,
+    "category": null,
+    "subcategory": null,
     "job_role": "간호사",
     "summary": "서울적십자병원 보험심사실 정규직 간호사 1명. 보험심사관리사 1급 필수, 12/16 10:00 마감.",
     "requirements": [
@@ -507,7 +508,7 @@
       "정규직",
       "공공기관채용"
     ],
-    "blog_pick": true,
+    "blog_pick": false,
     "qualifications": [
       "간호사 면허 소지자",
       "보험심사관리사 1급 자격증 소지자",
