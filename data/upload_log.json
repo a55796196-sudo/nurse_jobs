@@ -1,5 +1,53 @@
 [
  {
+  "key": "ig:guides/2026-12-12",
+  "at": "2026-12-12T11:34+09:00",
+  "channel": "인스타",
+  "kind": "피드·가이드 카드뉴스",
+  "title": "💡 CRC 다음은 CRA뿐일까요? CRC 경력으로 갈 수 있는 곳을 한눈에 정리했습니다",
+  "link": "https://www.instagram.com/p/Dg1PbDXDt_F/"
+ },
+ {
+  "key": "ig:2026-12-12/story-02",
+  "at": "2026-12-12T11:25+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "군포시 간호사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4050206956308840505"
+ },
+ {
+  "key": "ig:2026-12-12/story-01",
+  "at": "2026-12-12T11:23+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "나산초등학교 보건교사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4050205823468745476"
+ },
+ {
+  "key": "ig:2026-12-12/remind-01",
+  "at": "2026-12-12T11:20+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-12 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4050204596920978259"
+ },
+ {
+  "key": "blog:224513021023",
+  "at": "2026-12-12T10:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건교사)",
+  "title": "[용인] 나산초등학교 보건교사 기간제 채용 (~12/15)",
+  "link": "https://blog.naver.com/live_in_fact/224513021023"
+ },
+ {
+  "key": "blog:224513028550",
+  "at": "2026-12-12T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[12/12] 탈임상 간호사 채용공고 총정리 (진행 중 153건)",
+  "link": "https://blog.naver.com/live_in_fact/224513028550"
+ },
+ {
   "key": "blog:224511765255",
   "at": "2026-12-11T18:00+09:00",
   "channel": "블로그",
