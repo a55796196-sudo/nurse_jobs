@@ -1,0 +1,37 @@
+{
+ "글1 서초구보건소": {
+  "url": "https://www.seocho.go.kr/site/sh/ex/bbs/View.do?cbIdx=91&bcIdx=413035",
+  "ok": true,
+  "status": 200,
+  "hit": "7/8",
+  "why": ""
+ },
+ "글2 서울적십자병원": {
+  "url": "https://www.redcross.or.kr/redrecruit",
+  "ok": true,
+  "status": 200,
+  "hit": "9/9",
+  "why": ""
+ },
+ "글3 국립중앙의료원": {
+  "url": "https://nmc.recruiter.co.kr/app/jobnotice/list",
+  "ok": true,
+  "status": 200,
+  "hit": "2/5",
+  "why": ""
+ },
+ "글4 국립중앙의료원": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=307797",
+  "ok": true,
+  "status": 200,
+  "hit": "6/6",
+  "why": ""
+ },
+ "글5 코오롱글로벌": {
+  "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612120000137",
+  "ok": true,
+  "status": 200,
+  "hit": "9/9",
+  "why": ""
+ }
+}
