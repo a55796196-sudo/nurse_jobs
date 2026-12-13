@@ -362,6 +362,57 @@ def _blog_search(word: str) -> str:
     return f"https://blog.naver.com/PostSearchList.naver?blogId={BLOG_ID}&orderType=sim&searchText={quote(word)}"
 
 
+_BLOG_POSTS: list | None = None
+
+
+def _norm(t: str) -> str:
+    return re.sub(r"[\W_]|채용|공고", "", t or "")
+
+
+def _plus_days(day: str, n: int) -> str:
+    from datetime import date, timedelta
+    try:
+        return (date.fromisoformat(day) + timedelta(days=n)).isoformat()
+    except ValueError:
+        return day
+
+
+def _post_url(group: list[Job], posted: dict) -> str:
+    """이미 발행된 블로그 글 주소 (업로드 기록 data/upload_log.json 의 RSS 항목과 제목으로 맞춤, 사용자 12/14).
+    못 찾으면(아직 발행 전 등) 빈 문자열 → 블로그 내 검색 링크로 대신."""
+    global _BLOG_POSTS
+    if _BLOG_POSTS is None:
+        try:
+            _BLOG_POSTS = [x for x in json.loads((DATA_DIR / "upload_log.json").read_text(encoding="utf-8"))
+                           if x.get("channel") == "블로그" and x.get("link")]
+        except (OSError, ValueError):
+            _BLOG_POSTS = []
+    for j in group:
+        if j.key not in posted:
+            continue
+        want, org = _norm(post_title(j)), _norm(_org(j))
+        day = str(posted[j.key])[:10]
+        best, score = "", 0.0
+        for x in _BLOG_POSTS:
+            t = _norm(x.get("title", ""))
+            at = x.get("at", "")[:10]
+            # 발행 예정일(posted) 당일~이틀 뒤에 올라간 글만 (같은 기관 다른 공고 글에 잘못 붙지 않게)
+            if not t or (org and org not in t) or not (day <= at <= _plus_days(day, 2)):
+                continue
+            if t == want:
+                return x["link"]
+            dl = lambda s: (re.findall(r"\((~[\d/]+|상시)\)", s) or [""])[-1]
+            if dl(post_title(j)) and dl(x["title"]) and dl(post_title(j)) != dl(x["title"]):
+                continue  # 마감 표기가 다르면 다른 공고 글
+            a, b = set(re.findall(r"[가-힣A-Za-z0-9]{2,}", post_title(j))), set(re.findall(r"[가-힣A-Za-z0-9]{2,}", x["title"]))
+            sc = len(a & b) / max(1, len(a | b)) + (0.2 if at == day else 0)
+            if sc > score:
+                best, score = x["link"], sc
+        if score >= 0.5:
+            return best
+    return ""
+
+
 def _emp_kind(j: Job) -> str:
     """총정리 표의 고용 칸: 정규(정규직·무기계약직) / 비정규(계약·기간제·임기제·대체·인턴·시간강사 등) / 모름이면 빈칸."""
     t = " ".join(x for x in (j.employment_type, j.title) if x)
@@ -416,7 +467,7 @@ def summary_html(jobs: list[Job], today: date) -> str:
             kcell = (f'<b><span style="color:#1971c2">{kind.replace("/", "/<br>")}</span></b>' if kind.startswith("정규")
                      else f'<span style="color:#868e96">{kind}</span>' if kind else "-")
             has_post = any(x.key in posted or x.blog_pick for x in same)
-            ncell = f'<a href="{_e(_blog_search(_org(j)))}">📝</a>' if has_post else "-"
+            ncell = f'<a href="{_e(_post_url(same, posted) or _blog_search(_org(j)))}">📝</a>' if has_post else "-"
             loc = (j.location or "-").replace(",", " · ")
             out.append(f'<tr><td {mid}>{dcell}</td><td>{new}<a href="{_e(_link(j))}">{_e(_org(j))}</a></td>'
                        f'<td>{_e(role)}</td><td>{_e(loc)}</td><td {mid}>{kcell}</td><td {mid}>{ncell}</td></tr>')
