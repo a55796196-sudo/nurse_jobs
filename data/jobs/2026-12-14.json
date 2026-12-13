@@ -162,7 +162,7 @@
     "org": "에이치에스화성",
     "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55686849&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
     "deadline": "2026-12-27",
-    "location": "경기 고양시",
+    "location": "경기 고양시 덕양구",
     "employment_type": "계약직",
     "raw_text": "[고양창릉 LH 5공구] 건설현장 보건관리자 계약직 채용 에이치에스화성(주) 중견 코스피 [고양창릉 LH 5공구] 건설현장 보건관리자 계약직 채용 해제됨 요약보기 회사내규에 따름 경력2년 대졸(2~3년) 경기 고양시 덕양구 등 D-29 마감일 : 2026-12-27 등록일 : 2026-11-27 ",
     "start_date": "2026-11-27",
@@ -194,7 +194,7 @@
     "blog_pick": true,
     "qualifications": [
       "경력 2년 이상",
-      "전문대졸 이상"
+      "대졸(2~3년) 이상"
     ],
     "preferred": [],
     "process": null,
@@ -207,14 +207,16 @@
     "benefits": [],
     "faq": [],
     "intro": "에이치에스화성이 고양창릉 LH 5공구 건설현장 보건관리자를 계약직으로 뽑습니다.\n경력 2년 이상이면 지원할 수 있는 수도권 현장 자리입니다.",
-    "salary_detail": [],
+    "salary_detail": [
+      "회사내규에 따름"
+    ],
     "duties": [
       "건설현장 보건관리"
     ],
     "contract_period": null,
     "address": "고양창릉 LH 5공구 건설현장",
     "deadline_time": null,
-    "education": "전문대졸 이상"
+    "education": "대졸(2~3년) 이상"
   },
   {
     "source": "work24",
