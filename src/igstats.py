@@ -46,6 +46,11 @@ def probe() -> None:
     print("접속 주소:", g.split("/")[2], "/ 토큰 종류:", tok[:3])
     perm = requests.get(f"{g}/me/permissions", params={"access_token": tok}, timeout=30).json()
     print("토큰 권한:", [p["permission"] for p in perm.get("data", []) if p.get("status") == "granted"] or str(perm)[:200])
+    if tok.startswith("EAA"):
+        from datetime import datetime as _dt
+        dbg = requests.get(f"{g}/debug_token", params={"input_token": tok, "access_token": tok}, timeout=30).json().get("data", {})
+        exp = dbg.get("expires_at") or dbg.get("data_access_expires_at")
+        print("토큰 만료:", _dt.fromtimestamp(dbg["expires_at"]).strftime("%Y-%m-%d %H:%M UTC") if dbg.get("expires_at") else f"없음/확인불가 ({str(dbg)[:120]})")
     show("계정 인사이트(도달)", requests.get(f"{g}/{ig}/insights", params={"metric": "reach", "period": "day", "access_token": tok}, timeout=30))
     media = show("게시물 목록", requests.get(f"{g}/{ig}/media", params={"fields": "id,comments_count,like_count", "limit": 5, "access_token": tok}, timeout=30))
     items = media.get("data") or []
