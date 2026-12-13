@@ -296,8 +296,9 @@
       "deadline_time": null,
       "image_urls": [],
       "detail_url": "https://m.cafe.naver.com/ca-fe/web/cafes/15621235/articles/378013",
-      "shortlist": true,
-      "shortlist_note": "사용자 요청 12/13: 조건 괜찮은 미게시 CRC — 12/15~ 발행분에 하루 1~2개씩"
+      "shortlist": false,
+      "shortlist_note": "사용자 요청 12/13: 조건 괜찮은 미게시 CRC — 12/15~ 발행분에 하루 1~2개씩",
+      "dup_note": "같은 팀 공고 이미 게시(다른 출처)"
     },
     "is_target": true,
     "category": "연구",
@@ -466,8 +467,9 @@
       "deadline_time": null,
       "image_urls": [],
       "detail_url": "https://m.cafe.naver.com/ca-fe/web/cafes/15621235/articles/377769",
-      "shortlist": true,
-      "shortlist_note": "사용자 요청 12/13: 조건 괜찮은 미게시 CRC — 12/15~ 발행분에 하루 1~2개씩"
+      "shortlist": false,
+      "shortlist_note": "사용자 요청 12/13: 조건 괜찮은 미게시 CRC — 12/15~ 발행분에 하루 1~2개씩",
+      "dup_note": "같은 팀 공고 이미 게시(다른 출처)"
     },
     "is_target": true,
     "category": "연구",
