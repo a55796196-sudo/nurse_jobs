@@ -55,19 +55,19 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python -m src.uploadlog sync
-      - name: 계정 수치 기록 (팔로워·게시물 수, 하루 1번 → data/ops/ig_stats.json)
+      - name: 계정·게시물 수치 기록 (팔로워 하루 1번 + 피드·스토리 도달·저장 → data/ops/ig_*.json, 읽기만)
         if: always()
         continue-on-error: true
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: python -m src.igstats ${{ inputs.dry_run && '--probe' || '' }}
+        run: python -m src.igstats
       - name: 올린 기록 저장
         if: always()
         run: |
           git config user.name "nurse-jobs-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ig_*.json data/upload_log.* data/ops/ig_stats.json 2>/dev/null || true
+          git add data/ig_*.json data/upload_log.* data/ops/ig_stats.json data/ops/ig_media.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "인스타 업로드 기록 $(TZ=Asia/Seoul date '+%F %H:%M')"
           for i in 1 2 3 4; do

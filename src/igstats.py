@@ -70,6 +70,113 @@ def probe() -> None:
         print("최근 5개 게시물 댓글 수:", [m.get("comments_count") for m in items], "좋아요:", [m.get("like_count") for m in items])
 
 
+MEDIA = OUT.parent / "ig_media.json"
+FEED_METRICS = ["reach", "saved", "shares", "likes", "comments", "total_interactions", "views"]
+STORY_METRICS = ["reach", "replies", "shares", "total_interactions", "views"]
+
+
+def _insights(mid: str, metrics: list[str]) -> dict:
+    g, tok = _graph(), os.environ["IG_ACCESS_TOKEN"]
+    out = {}
+    r = requests.get(f"{g}/{mid}/insights", params={"metric": ",".join(metrics), "access_token": tok}, timeout=30).json()
+    if "error" in r:   # 지원 안 하는 지표가 섞이면 전체가 실패 → 하나씩
+        for m in metrics:
+            one = requests.get(f"{g}/{mid}/insights", params={"metric": m, "access_token": tok}, timeout=30).json()
+            for x in one.get("data", []):
+                out[x["name"]] = (x.get("values") or [{}])[0].get("value", x.get("total_value", {}).get("value"))
+        return out
+    for x in r.get("data", []):
+        out[x["name"]] = (x.get("values") or [{}])[0].get("value", x.get("total_value", {}).get("value"))
+    return out
+
+
+def collect() -> None:
+    """게시물·스토리 반응 수치를 data/ops/ig_media.json 에 갱신 (읽기 전용 호출만, 사용자 12/13).
+    스토리 통계는 올라가 있는 24시간 동안만 읽을 수 있어서 인스타 업로드가 돌 때마다 같이 읽어 둔다.
+    댓글 내용·댓글 단 사람은 저장하지 않는다 (공개 저장소) — 댓글 수만."""
+    from datetime import datetime, timedelta, timezone
+    g, ig, tok = _graph(), os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
+    try:
+        db = json.loads(MEDIA.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        db = {}
+    root = OUT.parent.parent
+    try:
+        posted = {v["media_id"]: k for k, v in json.loads((root / "ig_posted.json").read_text(encoding="utf-8")).items() if v.get("media_id")}
+    except (OSError, ValueError):
+        posted = {}
+    try:
+        titles = {x["key"][3:]: x["title"] for x in json.loads((root / "upload_log.json").read_text(encoding="utf-8")) if x["key"].startswith("ig:")}
+    except (OSError, ValueError):
+        titles = {}
+    now = datetime.now(timezone.utc)
+    stamp = datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="minutes")
+    n = 0
+    feed = requests.get(f"{g}/{ig}/media", params={"fields": "id,caption,media_product_type,timestamp,like_count,comments_count",
+                                                     "limit": 30, "access_token": tok}, timeout=30).json().get("data", [])
+    stories = requests.get(f"{g}/{ig}/stories", params={"fields": "id,timestamp", "access_token": tok}, timeout=30).json().get("data", [])
+    for m, kind in [(x, "feed") for x in feed] + [(x, "story") for x in stories]:
+        ts = datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00"))
+        if kind == "feed" and now - ts > timedelta(days=21):
+            continue   # 3주 지난 피드는 더 안 갱신 (마지막 값 유지)
+        pid = posted.get(m["id"], "")
+        row = db.get(m["id"], {})
+        row.update({"kind": kind, "post": pid, "title": titles.get(pid) or (m.get("caption") or "").split("\n")[0][:40],
+                    "at": m["timestamp"][:16], "updated": stamp})
+        if kind == "feed":
+            row["comments_count"] = m.get("comments_count", 0)
+        row.update({k: v for k, v in _insights(m["id"], FEED_METRICS if kind == "feed" else STORY_METRICS).items() if v is not None})
+        db[m["id"]] = row
+        n += 1
+    MEDIA.write_text(json.dumps(db, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    # 계정: 어제 하루 도달 (팔로워 기록 줄에 붙임)
+    try:
+        rows = json.loads(OUT.read_text(encoding="utf-8"))
+        r = requests.get(f"{g}/{ig}/insights", params={"metric": "reach", "period": "day", "access_token": tok}, timeout=30).json()
+        vals = (r.get("data") or [{}])[0].get("values") or []
+        if rows and vals:
+            rows[-1]["reach_day"] = vals[-1].get("value")
+            OUT.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    except (OSError, ValueError, IndexError):
+        pass
+    print(f"게시물·스토리 {n}개 수치 갱신")
+
+
+def weekly(day: str | None = None) -> str:
+    """저녁 세션 보고용 주간 요약 (최근 7일). python -m src.igstats --weekly"""
+    from datetime import date, timedelta
+    end = date.fromisoformat(day) if day else today_kst()
+    start = (end - timedelta(days=7)).isoformat()
+    try:
+        db = json.loads(MEDIA.read_text(encoding="utf-8"))
+        rows = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return "인스타 수치 기록이 아직 없습니다."
+    recent = [v for v in db.values() if v.get("at", "")[:10] >= start]
+    feed = sorted([v for v in recent if v["kind"] == "feed"], key=lambda v: -(v.get("reach") or 0))
+    st = [v for v in recent if v["kind"] == "story"]
+    fl = [r for r in rows if r["date"] >= start]
+    lines = []
+    if fl:
+        lines.append(f"팔로워 {fl[0]['followers']} → {rows[-1]['followers']} ({rows[-1]['followers'] - fl[0]['followers']:+d}, 7일)")
+    if feed:
+        lines.append("피드 도달 상위: " + " / ".join(f"{v['title'][:18]} 도달 {v.get('reach', '?')}·저장 {v.get('saved', 0)}" for v in feed[:3]))
+    if st:
+        avg = sum(v.get("reach") or 0 for v in st) / len(st)
+        top = max(st, key=lambda v: v.get("reach") or 0)
+        lines.append(f"스토리 {len(st)}개 평균 도달 {avg:.0f} (최고: {top['title'][:18]} {top.get('reach')})")
+    new_c = sum(v.get("comments_count", 0) for v in feed)
+    if new_c:
+        lines.append(f"최근 피드 댓글 {new_c}개 — 인스타 앱에서 확인 (내용 알려 주시면 답글 초안 작성)")
+    return "\n".join(lines) or "최근 7일 수치가 없습니다."
+
+
 if __name__ == "__main__":
     import sys
-    probe() if "--probe" in sys.argv else snapshot()
+    if "--probe" in sys.argv:
+        probe()
+    elif "--weekly" in sys.argv:
+        print(weekly())
+    else:
+        snapshot()
+        collect()
