@@ -9,7 +9,6 @@
   "글4 서울대학교병원: 마감일 없음",
   "글5 SGC E&C: 마감일 없음",
   "글5 SGC E&C: 인크루트 AI 요약 기사 기반 — 원문 대조 필요",
-  "글6 용인 강남병원: 원문에 있는데 비어 있음 → 고용형태",
   "글6 용인 강남병원: 마감일 없음",
   "링크 확인 실패 글1 휴엘리서치: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?",
   "링크 확인 실패 글2 에이치에스화성: 열기 실패: Frame.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"body\")\n",
