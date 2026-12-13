@@ -86,13 +86,18 @@ def is_headhunt(j: Job) -> bool:
     return bool(HEADHUNT.search(" ".join(str(ex.get(k) or "") for k in ("origin_text", "site_text", "list_text"))))
 
 
+def closed_keys() -> set[str]:
+    """매일 확인(src/verify.py)에서 마감·삭제로 확인된 공고 키 (data/closed.json)."""
+    try:
+        return set(json.loads((DATA / "closed.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        return set()
+
+
 def open_targets(day: str, today_targets: list[Job]) -> list[Job]:
     """오늘 기준 마감 전인 탈임상 공고 전체 (지난 날짜 파일 + 오늘)."""
     out, keys = [], set()
-    try:   # 매일 확인에서 마감·삭제로 확인된 공고 (src/verify.py)
-        closed = set(json.loads((DATA / "closed.json").read_text(encoding="utf-8")))
-    except (OSError, ValueError):
-        closed = set()
+    closed = closed_keys()
     for j in today_targets + [j for f in sorted((DATA / "jobs").glob("*.json"), reverse=True) for j in read_jobs(f)]:
         if not j.is_target or j.key in keys or j.key in closed or (j.deadline and j.deadline < day) or is_headhunt(j):
             continue
@@ -154,10 +159,11 @@ def dedupe_jobs(jobs: list[Job]) -> list[Job]:
 def backlog(day: str) -> list[Job]:
     """아직 블로그에 안 올린, 마감 전(내일 이후) 탈임상 공고. 수도권 → 마감 빠른 순."""
     posted, seen_keys, out = load_posted(), set(), []
+    closed = closed_keys()   # 마감일이 없거나 남아 있어도 실제로 닫힌 공고(상시채용 등)는 후보·대기열에서 뺌
     files = sorted((DATA / "jobs").glob("*.json"), reverse=True)
     for f in files:
         for j in read_jobs(f):
-            if not j.is_target or j.key in posted or j.key in seen_keys or is_headhunt(j):
+            if not j.is_target or j.key in posted or j.key in seen_keys or j.key in closed or is_headhunt(j):
                 continue
             if j.deadline and j.deadline <= day:
                 continue

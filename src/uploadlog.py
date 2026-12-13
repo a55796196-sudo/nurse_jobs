@@ -157,6 +157,37 @@ def sync_blog() -> int:
     return n
 
 
+POST_LIST = Path(__file__).resolve().parent.parent / "data" / "blog_posts.json"
+
+
+def sync_post_list() -> int:
+    """블로그 전체 글 목록(제목·주소·발행일) → data/blog_posts.json. RSS는 최신 글만 줘서,
+    총정리 📝 링크가 예전 글까지 바로 연결되도록 전체 목록을 따로 둔다 (사용자 12/13)."""
+    import re
+    import requests
+    from urllib.parse import unquote_plus
+    rows, seen = [], set()
+    for page in range(1, 40):
+        r = requests.get("https://blog.naver.com/PostTitleListAsync.naver", timeout=30,
+                         params={"blogId": BLOG_ID, "currentPage": page, "categoryNo": 0,
+                                 "parentCategoryNo": 0, "countPerPage": 30},
+                         headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        items = json.loads(r.text.replace("\\'", "'")).get("postList") or []
+        new = [x for x in items if x.get("logNo") not in seen]
+        if not new:
+            break
+        for x in new:
+            seen.add(x["logNo"])
+            m = re.match(r"(\d{4})\. ?(\d{1,2})\. ?(\d{1,2})", x.get("addDate", ""))
+            day = f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else datetime.now(KST).date().isoformat()
+            rows.append({"title": unquote_plus(x.get("title", "")), "at": day,
+                         "link": f"https://blog.naver.com/{BLOG_ID}/{x['logNo']}"})
+    if rows:
+        POST_LIST.write_text(json.dumps(rows, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    return len(rows)
+
+
 def main(argv: list[str]) -> None:
     if not argv or argv[0] != "sync":
         sys.exit(__doc__)
@@ -165,6 +196,10 @@ def main(argv: list[str]) -> None:
         print(f"블로그 새 글 {sync_blog()}건")
     except Exception as e:   # noqa: BLE001
         print(f"블로그 RSS 확인 실패: {e}")
+    try:
+        print(f"블로그 전체 글 목록 {sync_post_list()}건")
+    except Exception as e:   # noqa: BLE001
+        print(f"블로그 글 목록 확인 실패: {e}")
     if not LOG_MD.exists():
         _save(_load())
 

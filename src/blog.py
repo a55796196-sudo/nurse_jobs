@@ -363,6 +363,7 @@ def _blog_search(word: str) -> str:
 
 
 _BLOG_POSTS: list | None = None
+_PICK_DAY: dict | None = None
 
 
 def _norm(t: str) -> str:
@@ -387,11 +388,28 @@ def _post_url(group: list[Job], posted: dict) -> str:
                            if x.get("channel") == "블로그" and x.get("link")]
         except (OSError, ValueError):
             _BLOG_POSTS = []
+        try:   # 전체 글 목록 (RSS 에 없는 예전 글까지, uploadlog.sync_post_list)
+            have = {x["link"] for x in _BLOG_POSTS}
+            _BLOG_POSTS += [x for x in json.loads((DATA_DIR / "blog_posts.json").read_text(encoding="utf-8"))
+                            if x.get("link") and x["link"] not in have]
+        except (OSError, ValueError):
+            pass
+    global _PICK_DAY
+    if _PICK_DAY is None:   # posted.json 에 빠진 글감은 data/jobs 에서 고른 날짜로
+        _PICK_DAY = {}
+        for f in sorted((DATA_DIR / "jobs").glob("*.json")):
+            try:
+                for x in json.loads(f.read_text(encoding="utf-8")):
+                    if x.get("blog_pick"):
+                        _PICK_DAY.setdefault(f"{x.get('source')}:{x.get('source_id')}", f.stem)
+            except (OSError, ValueError):
+                pass
     for j in group:
-        if j.key not in posted:
+        day = str(posted.get(j.key) or _PICK_DAY.get(j.key) or "")[:10]
+        if not day:
             continue
-        want, org = _norm(post_title(j)), _norm(_org(j))
-        day = str(posted[j.key])[:10]
+        want = _norm(post_title(j))
+        org = _norm(re.sub(r"^\S*?(특별자치도|특별자치시|특별시|광역시)\s*", "", _org(j)))
         best, score = "", 0.0
         for x in _BLOG_POSTS:
             t = _norm(x.get("title", ""))
@@ -405,7 +423,7 @@ def _post_url(group: list[Job], posted: dict) -> str:
             if dl(post_title(j)) and dl(x["title"]) and dl(post_title(j)) != dl(x["title"]):
                 continue  # 마감 표기가 다르면 다른 공고 글
             a, b = set(re.findall(r"[가-힣A-Za-z0-9]{2,}", post_title(j))), set(re.findall(r"[가-힣A-Za-z0-9]{2,}", x["title"]))
-            sc = len(a & b) / max(1, len(a | b)) + (0.2 if at == day else 0)
+            sc = len(a & b) / max(1, len(a | b)) + (0.5 if at == day else 0.1)   # 발행 예정일 당일 글 우선
             if sc > score:
                 best, score = x["link"], sc
         if score >= 0.5:
