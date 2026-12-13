@@ -51,6 +51,10 @@ def probe() -> None:
         dbg = requests.get(f"{g}/debug_token", params={"input_token": tok, "access_token": tok}, timeout=30).json().get("data", {})
         exp = dbg.get("expires_at") or dbg.get("data_access_expires_at")
         print("토큰 만료:", _dt.fromtimestamp(dbg["expires_at"]).strftime("%Y-%m-%d %H:%M UTC") if dbg.get("expires_at") else f"없음/확인불가 ({str(dbg)[:120]})")
+    acc = requests.get(f"{g}/me/accounts", params={"fields": "name,instagram_business_account{id,username}", "access_token": tok}, timeout=30).json()
+    print("연결된 페이지·인스타:", [(a.get("name"), (a.get("instagram_business_account") or {}).get("username"),
+           "ID 일치" if (a.get("instagram_business_account") or {}).get("id") == ig else "ID 다름") for a in acc.get("data", [])] or str(acc)[:200])
+    print("IG_USER_ID 길이·앞자리:", len(ig), ig[:4])
     show("계정 인사이트(도달)", requests.get(f"{g}/{ig}/insights", params={"metric": "reach", "period": "day", "access_token": tok}, timeout=30))
     media = show("게시물 목록", requests.get(f"{g}/{ig}/media", params={"fields": "id,comments_count,like_count", "limit": 5, "access_token": tok}, timeout=30))
     items = media.get("data") or []
