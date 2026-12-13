@@ -44,6 +44,11 @@ def probe() -> None:
         print(f"[{name}] {'OK' if 'error' not in d else '안 됨: ' + str(d['error'].get('message'))[:150]}")
         return d
     print("접속 주소:", g.split("/")[2], "/ 토큰 종류:", tok[:3])
+    for h in ("graph.facebook.com", "graph.instagram.com"):
+        r = requests.get(f"https://{h}/v23.0/{ig}/media", params={"fields": "id", "limit": 1, "access_token": tok}, timeout=30).json()
+        print(f"[{h}] 게시물 읽기:", "OK" if "data" in r else str(r.get("error", {}).get("message"))[:100])
+        r = requests.get(f"https://{h}/v23.0/me", params={"fields": "id,username,name", "access_token": tok}, timeout=30).json()
+        print(f"[{h}] me:", {k: (v if k != "id" else ("IG_USER_ID와 같음" if v == ig else "다름 " + v[:4] + "…")) for k, v in r.items()} if "error" not in r else str(r["error"].get("message"))[:100])
     perm = requests.get(f"{g}/me/permissions", params={"access_token": tok}, timeout=30).json()
     print("토큰 권한:", [p["permission"] for p in perm.get("data", []) if p.get("status") == "granted"] or str(perm)[:200])
     if tok.startswith("EAA"):
