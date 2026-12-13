@@ -463,7 +463,7 @@ def summary_html(jobs: list[Job], today: date) -> str:
             continue
         out.append(f"<h2>{name} ({len(group)}건)</h2>")
         # 모바일에서 잘리지 않게 3칸 (사용자 12/14): 마감 | 공고(기관 링크 + 직무·근무지·고용 한 줄) | 글
-        W = {"마감": 17, "공고": 69, "글": 14}
+        W = {"마감": 15, "공고": 75, "글": 10}
         th = lambda k: f'<td width="{W[k]}%" style="width:{W[k]}%;text-align:center;white-space:nowrap"><b>{k}</b></td>'
         out.append('<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%;table-layout:fixed;word-break:keep-all">')
         out.append('<tr style="background:#f5f5f5">' + th("마감") + th("공고") + th("글") + "</tr>")
