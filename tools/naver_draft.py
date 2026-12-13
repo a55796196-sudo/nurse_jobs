@@ -28,6 +28,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import re
 import sys
 import tempfile
 import time
@@ -302,7 +303,9 @@ def insert_place(page, fr, queries: list[str]) -> bool:
 def fill_tags(page, fr, tags: str) -> None:
     """발행 창의 태그 칸에 태그 입력 (본문에는 해시태그를 넣지 않음, 사용자 12/6). 실패해도 발행은 계속.
     실패하면 발행 창 화면·HTML을 screenshots/tag_*.png/html 로 저장 (칸 위치 확인용)."""
-    words = [t.lstrip("#") for t in (tags or "").split() if t.strip("#")][:30]
+    # 네이버 태그는 한글·영문·숫자·_만 (& / · 괄호 등이 섞이면 입력이 안 됨, 사용자 12/13)
+    words = [w for w in (re.sub(r"[^0-9A-Za-z가-힣_]", "", t) for t in (tags or "").split()) if w]
+    words = list(dict.fromkeys(words))[:30]
     if not words:
         return
     sels = ["input[placeholder*='태그']", "input[class*='tag_input']", "input[id*='tag']",

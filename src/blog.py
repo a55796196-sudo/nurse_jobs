@@ -194,11 +194,16 @@ def _manwon(thousand: int) -> str:
 SUMMARY_TAGS = "#탈임상 #탈임상간호사 #간호사채용 #간호사이직 #간호사채용공고 #공공기관채용 #보건교사채용 #채용공고총정리"
 
 
+def clean_tag(t: str) -> str:
+    """네이버 태그는 한글·영문·숫자·_만 들어감 (&·/·괄호 등이 있으면 입력이 안 됨, 사용자 12/13)."""
+    return re.sub(r"[^0-9A-Za-z가-힣_]", "", t or "")
+
+
 def blog_tags(job: Job) -> list[str]:
     """네이버 태그 칸에 넣을 태그 (5~10개)."""
-    tags = [f"{_org(job).replace(' ', '')}채용", "간호사채용", "탈임상", "탈임상간호사"]
+    tags = [clean_tag(f"{_org(job)}채용"), "간호사채용", "탈임상", "탈임상간호사"]
     for t in job.tags:
-        t = t.replace(" ", "").lstrip("#")
+        t = clean_tag(t)
         if t and t not in tags:
             tags.append(t)
     extra = {"공공기관": "공공기관채용", "보건소/지자체": "보건소채용", "보건교사": "보건교사채용"}.get(subcat(job), "")

@@ -103,7 +103,7 @@ def check(g: dict) -> list[str]:
 def tags(g: dict) -> list[str]:
     out = []
     for t in list(g.get("tags") or []) + BASE_TAGS:
-        t = t.replace(" ", "").lstrip("#")
+        t = re.sub(r"[^0-9A-Za-z가-힣_]", "", t)   # 네이버 태그에 특수문자 불가
         if t and t not in out:
             out.append(t)
     return out[:10]
