@@ -43,6 +43,9 @@ def probe() -> None:
         d = r.json()
         print(f"[{name}] {'OK' if 'error' not in d else '안 됨: ' + str(d['error'].get('message'))[:150]}")
         return d
+    print("접속 주소:", g.split("/")[2], "/ 토큰 종류:", tok[:3])
+    perm = requests.get(f"{g}/me/permissions", params={"access_token": tok}, timeout=30).json()
+    print("토큰 권한:", [p["permission"] for p in perm.get("data", []) if p.get("status") == "granted"] or str(perm)[:200])
     show("계정 인사이트(도달)", requests.get(f"{g}/{ig}/insights", params={"metric": "reach", "period": "day", "access_token": tok}, timeout=30))
     media = show("게시물 목록", requests.get(f"{g}/{ig}/media", params={"fields": "id,comments_count,like_count", "limit": 5, "access_token": tok}, timeout=30))
     items = media.get("data") or []
