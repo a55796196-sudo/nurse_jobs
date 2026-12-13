@@ -462,12 +462,11 @@ def summary_html(jobs: list[Job], today: date) -> str:
         if not group:
             continue
         out.append(f"<h2>{name} ({len(group)}건)</h2>")
-        # 칸 너비: 기관·직무를 넓게, 마감·고용·정리글은 좁게 (합 100%)
-        W = {"마감": 11, "기관": 26, "직무": 28, "근무지": 17, "고용": 10, "글": 8}
-        th = lambda k, label: f'<td width="{W[k]}%" style="width:{W[k]}%;text-align:center;white-space:nowrap"><b>{label}</b></td>'
-        out.append('<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%;table-layout:fixed">')
-        out.append('<tr style="background:#f5f5f5">' + th("마감", "마감") + th("기관", "기관") + th("직무", "직무")
-                   + th("근무지", "근무지") + th("고용", "고용") + th("글", "글") + "</tr>")
+        # 모바일에서 잘리지 않게 3칸 (사용자 12/14): 마감 | 공고(기관 링크 + 직무·근무지·고용 한 줄) | 글
+        W = {"마감": 17, "공고": 69, "글": 14}
+        th = lambda k: f'<td width="{W[k]}%" style="width:{W[k]}%;text-align:center;white-space:nowrap"><b>{k}</b></td>'
+        out.append('<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%;table-layout:fixed;word-break:keep-all">')
+        out.append('<tr style="background:#f5f5f5">' + th("마감") + th("공고") + th("글") + "</tr>")
         merged: dict[tuple, list[Job]] = {}
         for j in group:  # 같은 기관·직무·지역·마감은 한 줄로
             role = " ".join(x for x in (j.department, j.job_role) if x) or j.title
@@ -482,13 +481,14 @@ def summary_html(jobs: list[Job], today: date) -> str:
                 role += f" ({len(same)}건)"
             new = "🆕 " if any(is_new(x) for x in same) else ""
             kind = _emp_kind(j)
-            kcell = (f'<b><span style="color:#1971c2">{kind.replace("/", "/<br>")}</span></b>' if kind.startswith("정규")
-                     else f'<span style="color:#868e96">{kind}</span>' if kind else "-")
+            kcell = (f'<b><span style="color:#1971c2">{kind}</span></b>' if kind.startswith("정규")
+                     else f'<span style="color:#868e96">{kind}</span>' if kind else "")
             has_post = any(x.key in posted or x.blog_pick for x in same)
             ncell = f'<a href="{_e(_post_url(same, posted) or _blog_search(_org(j)))}">📝</a>' if has_post else "-"
-            loc = (j.location or "-").replace(",", " · ")
-            out.append(f'<tr><td {mid}>{dcell}</td><td>{new}<a href="{_e(_link(j))}">{_e(_org(j))}</a></td>'
-                       f'<td>{_e(role)}</td><td>{_e(loc)}</td><td {mid}>{kcell}</td><td {mid}>{ncell}</td></tr>')
+            loc = (j.location or "").replace(",", "·")
+            sub = " · ".join(x for x in (_e(role), _e(loc), kcell) if x)
+            out.append(f'<tr><td {mid}>{dcell}</td><td>{new}<b><a href="{_e(_link(j))}">{_e(_org(j))}</a></b><br>'
+                       f'<span style="color:#495057">{sub}</span></td><td {mid}>{ncell}</td></tr>')
         out.append("</table><p>&nbsp;</p>")
     out.append("<p>📝 정리글에는 급여·자격요건·전형 절차·근무시간을 공고별로 자세히 정리해 두었습니다.</p>")
     out.append("<p>※ 마감일은 공고 기준이며, 조기 마감될 수 있으니 원문을 꼭 확인하세요.</p><p>&nbsp;</p>")
