@@ -1,0 +1,47 @@
+{
+ "글1 서울정애학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116087",
+  "ok": true,
+  "status": 200,
+  "hit": "9/9",
+  "why": ""
+ },
+ "글2 동성고등학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116410",
+  "ok": true,
+  "status": 200,
+  "hit": "9/9",
+  "why": ""
+ },
+ "글3 한국장기조직기증원": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=308017",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ },
+ "글4 한국가스공사": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=308067",
+  "ok": true,
+  "status": 200,
+  "hit": "6/6",
+  "why": ""
+ },
+ "글5 엠바이오": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55832842",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글6 케이제이씨스템": {
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50533880",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.jobkorea.co.kr/Recruit/GI_Read/50533880\", "
+ },
+ "글7 신촌세브란스병원": {
+  "url": "https://cafe.naver.com/ca-fe/cafes/15621235/articles/377768?menuid=19",
+  "ok": true,
+  "status": 200,
+  "hit": "7/8",
+  "why": ""
+ }
+}
