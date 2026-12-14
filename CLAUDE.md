@@ -125,7 +125,9 @@
    1. 6번까지 한 결과를 커밋·push 한 뒤 GitHub MCP `actions_run_trigger`로 `review.yml` 실행 (inputs `{"day": "YYYY-MM-DD"}`), 끝나면 `git pull` (링크 확인 결과 `data/linkcheck/YYYY-MM-DD.json`).
    2. `python -m src.main review YYYY-MM-DD` → 자동 점검 문제(빈칸·링크·기관명·마감·중복 등)를 모두 고친다.
    3. `docs/YYYY-MM-DD/review-sheet.jpg`(썸네일+인스타 표지 한 장)를 Read로 열어 글자 잘림·이상한 줄바꿈·빈칸·잘못된 고용형태/지역이 없는지 본다.
-   4. 고른 공고마다 원문과 글을 한 번 더 대조한다 (4번의 자가 점검). 고친 게 있으면 `build`를 다시 실행(이미 data/jobs로 옮겨졌으면 archive=False로).
+   4. 고른 공고마다 원문과 글을 한 번 더 대조한다 (4번의 자가 점검).
+      **이어서 독자 겸 검토자로 글 전체를 처음부터 읽는다** (사용자 12/14): 사실 확인과 별개로 'AI가 쓴 것 같다·문장 구조가 이상하다·오타·조사 틀림(을/를)·무슨 말인지 모르겠다·같은 말 반복(intro와 TIP 중복 등)·밑줄(_)·괄호 남발 같은 원문 표기 그대로'를 찾아 고친다.
+      한 문장에 정보 3개 이상 몰아넣지 말고 나눈다. 빈약한 칸(예: 직무내용 'CRA 업무', 급여 '회사내규에 따름'이 표와 중복)은 빼는 편이 낫다. 렌더된 글 텍스트를 실제로 출력해 읽는다. 고친 게 있으면 `build`를 다시 실행(이미 data/jobs로 옮겨졌으면 archive=False로).
    5. 다 끝나면 `python -m src.main ready YYYY-MM-DD` (검토 완료 표시) → 8번 커밋에 포함.
 8. 커밋 & 푸시:
    `git add -A data docs && git commit -m "분류·콘텐츠 생성·검토 YYYY-MM-DD" && git push origin main`

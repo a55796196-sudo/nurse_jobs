@@ -194,6 +194,12 @@ def _manwon(thousand: int) -> str:
 SUMMARY_TAGS = "#탈임상 #탈임상간호사 #간호사채용 #간호사이직 #간호사채용공고 #공공기관채용 #보건교사채용 #채용공고총정리"
 
 
+def _eul(word: str) -> str:
+    """받침에 맞는 목적격 조사 (공고"을" → 공고"를")."""
+    ch = next((c for c in reversed(word or "") if "가" <= c <= "힣"), "")
+    return "을" if ch and (ord(ch) - 0xAC00) % 28 else "를"
+
+
 def clean_tag(t: str) -> str:
     """네이버 태그는 한글·영문·숫자·_만 들어감 (&·/·괄호 등이 있으면 입력이 안 됨, 사용자 12/13)."""
     return re.sub(r"[^0-9A-Za-z가-힣_]", "", t or "")
@@ -241,7 +247,7 @@ def post_html(job: Job, today: date) -> str:
         ("구분", _x(job, "recrutSeNm")),
         ("근무지", job.address or job.location or NEED),
         ("학력", edu),
-        ("급여", job.salary or ("공고에 금액 없음 (아래 경영공시 참고)" if ref else "공고에 금액 없음 (기관 내규)")),
+        ("급여", job.salary or ("공고에 금액 없음 (아래 경영공시 참고)" if ref and not job.salary_detail else "공고에 금액 없음 (기관 내규)")),
         ("근무 시간", job.work_hours or NEED),
         ("접수 기간", period),
     ]
@@ -303,7 +309,7 @@ def post_html(job: Job, today: date) -> str:
     if job.extra.get("search_hint"):
         out.append(f'<li><a href="{_e(job.url)}">경기도교육청 구인정보조회</a> → <b>"{_e(_org(job))}"</b> 검색 후 지원하세요</li>')
     elif _is_site_home(job.url):
-        out.append(f'<li><a href="{_e(job.url)}">{_e(_org(job))} 채용 홈페이지</a> → 공고 목록에서 <b>"{_e(job.title)}"</b>을 찾아 지원하세요</li>')
+        out.append(f'<li><a href="{_e(job.url)}">{_e(_org(job))} 채용 홈페이지</a> → 공고 목록에서 <b>"{_e(job.title)}"</b>{_eul(job.title)} 찾아 지원하세요</li>')
     else:
         out.append(f'<li><a href="{_e(job.url)}">{_link_label(job)}</a></li>')
     if job.extra.get("apply"):
