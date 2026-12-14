@@ -97,6 +97,9 @@ def check(g: dict) -> list[str]:
     bad = sorted(set(re.findall(r"[가-힣]+(?:세요|해요|예요|이에요|돼요)(?=[^가-힣])", txt)))
     if bad:
         errs.append(f"해요체·'-세요' 말투 금지 (합니다체로): {', '.join(bad[:6])}")
+    memo = sorted(set(re.findall(r"\(~[^)]*\)|[^\s\"]*게시물 링크[^\s\"]*|TODO|TBD", txt)))
+    if memo:   # 작성 메모가 본문에 남으면 그대로 발행됨 (사용자 12/14) → related 링크로
+        errs.append(f"작성 메모가 본문에 남음 (sections[].related 로 실제 글 링크를 넣기): {', '.join(memo[:4])}")
     return errs
 
 
@@ -140,12 +143,18 @@ def post_html(g: dict, day: str = "") -> str:
             out += [f"<p {C}>" + "<br>".join("✔️ " + _e(b) for b in s["bullets"]) + "</p>", _gap()]
         if s.get("tip"):
             out += [f"<p {C}>(💡 {_e(s['tip'])})</p>", _gap()]
+        if s.get("related"):   # 관련 블로그 글 링크 [{name, url}] (사용자 12/14: '(~게시물 링크)' 메모 대신)
+            out += [f"<p {C}>" + "<br>".join(f'👉 <a href="{_e(r["url"])}">{_e(r["name"])}</a>' for r in s["related"]) + "</p>", _gap()]
         out.append("<hr>")
     out += [img(len(g["sections"]) + 1), _gap(), _br(g["comment"]), _gap()]  # 마지막 장(TIP) 카드도 본문에
+    if g.get("related"):
+        out += [f"<p {C}>" + "<br>".join(f'👉 <a href="{_e(r["url"])}">{_e(r["name"])}</a>' for r in g["related"]) + "</p>", _gap()]
     if g.get("links"):
         out.append(f"<p {C}><b>공식 정보 확인</b><br>" + "<br>".join(
             f'<a href="{_e(l["url"])}">{_e(l["name"])}</a>' + (f" · {_e(l['desc'])}" if l.get("desc") else "") for l in g["links"]) + "</p>")
-        out.append(f"<p {C}>※ 시험 일정·응시 자격·비용은 바뀔 수 있으니 준비 전 공식 사이트에서 확인하시기 바랍니다.</p>")
+        out.append(f"<p {C}>※ 시험 일정·응시 자격·비용은 바뀔 수 있으니 준비 전 공식 사이트에서 확인하시기 바랍니다.</p>"
+                   if g.get("category") == "자격증/시험" else
+                   f"<p {C}>※ 채용 조건·제도는 바뀔 수 있으니 지원 전 공식 사이트와 공고 원문을 확인하시기 바랍니다.</p>")
     out.append("<hr>")
     out += [_br(ASK), _gap()]
     from .blog import ig_cta_html

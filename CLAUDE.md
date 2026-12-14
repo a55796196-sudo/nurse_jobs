@@ -199,6 +199,10 @@
    - **정확성**: 시험 일정·응시료·합격률·연봉 숫자·법 조항 번호처럼 바뀌거나 틀리기 쉬운 정보는 공식 출처로 확인되지 않으면 쓰지 말고 "공식 사이트에서 확인"으로 안내한다. 확인 안 되는 기관명·제도는 빼거나 일반적으로 표현한다.
    - 말투는 공고 글과 같은 간결한 합니다체 (해요체 금지). `data/jobs/`의 최근 공고(자격요건·우대사항)를 근거로 쓰면 좋다.
 3. `python -m src.main guide-check YYYY-MM-DD` → OK 나올 때까지 수정 → `python -m src.main guide-build YYYY-MM-DD`
+   **build 뒤 독자 겸 검토자로 글 전체를 다시 읽는다** (사용자 12/14, 공고 글 7-4와 같은 기준): 렌더된 본문·카드 문장·closing을 출력해 처음부터 읽고
+   'AI가 쓴 것 같다·문장 구조가 이상하다·오타·조사·무슨 말인지 모르겠다·본문과 마무리(comment)에서 같은 말 반복·작업 냄새 나는 표현(수집한 공고, 일요일 글 등)'을 고친다.
+   다른 글을 언급할 때는 `sections[].related`(또는 글 끝 `related`)에 `{"name","url"}`로 **실제 블로그 글 주소**를 넣는다 (`data/blog_posts.json`에서 찾기). '(~○○ 게시물 링크)' 같은 메모를 본문에 남기지 않는다 (guide-check가 잡음).
+   이미 써 둔 미래 날짜 가이드도 그날 세션에서 한 번 더 이 기준으로 읽는다.
 4. `topics.md`에서 쓴 주제를 `- [x] 주제 (YYYY-MM-DD)`로 바꾼다.
 5. 커밋에 `data/guides` 포함: `git add -A data docs && git commit -m "탈임상 가이드 YYYY-MM-DD" && git push origin main`
 6. 보고에 한 줄 추가: 가이드 주제 + https://a55796196-sudo.github.io/nurse_jobs/guides/YYYY-MM-DD/
