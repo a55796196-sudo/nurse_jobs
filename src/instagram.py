@@ -60,7 +60,10 @@ FEED_PER_DAY = 1   # 12/5: 매일 총정리 뒤 한도 응답이 반복돼 하�
 STORY_PER_DAY = 8
 # 이 말이 응답에 있으면 '행동 차단'으로 보고 완전히 멈춤 (호출 한도 초과 code 4 는 6시간 쉬기)
 BLOCK_SIGNS = ('"error_subcode":2207051', '"code":368', "temporarily blocked", "Action Blocked", "spam")
-STORY_PER_RUN = 3   # 한 번 실행에 스토리 3장까지 (하루 4번 실행에 나눠 올림 — 새 계정 보호)
+STORY_PER_RUN = 3   # 한 번 실행에 스토리 3장까지 (새 계정 보호)
+# 12/15: GitHub 예약 실행이 몇 시간씩 밀려 매시간 실행으로 바꾸고, 올릴 시각은 여기서 정함 (사용자 요청)
+STORY_SLOTS = (9, 12, 15, 18, 21)   # 스토리는 이 시각(KST)마다 한 묶음씩 (같은 구간에 이미 올렸으면 다음 구간까지 기다림)
+FEED_FROM_HOUR = 9                  # 피드는 9시 이후
 MAX_AGE_DAYS = 2   # 이보다 오래된 날짜의 게시물은 예약 업로드에서 건너뜀 (D-day가 안 맞음)
 
 
@@ -172,6 +175,29 @@ def _mark(post_id: str, media_id: str, caption: str = "") -> None:
     log_instagram(post_id, media_id, caption, at=data[post_id]["at"])
 
 
+def _first_line(caption: str) -> str:
+    return next((ln.strip() for ln in caption.splitlines() if ln.strip()), "")
+
+
+def _posted_guide_titles() -> set[str]:
+    try:
+        rows = json.loads((ROOT / "data" / "upload_log.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return {r.get("title", "") for r in rows if r.get("channel") == "인스타" and "가이드" in r.get("kind", "")} - {""}
+
+
+def _story_slot_used(now: datetime) -> bool:
+    """지금 스토리 구간(STORY_SLOTS)에 이미 스토리를 올렸는지. 마지막 구간(21시 이후)은 남은 걸 매 실행 올림."""
+    slots = [s for s in STORY_SLOTS if s <= now.hour]
+    if not slots:
+        return True   # 첫 구간 전
+    if slots[-1] == STORY_SLOTS[-1]:
+        return False
+    start = now.replace(hour=slots[-1], minute=0, second=0, microsecond=0).isoformat(timespec="minutes")
+    return any(("story-" in k or "remind-" in k) and str(v.get("at", "")) >= start for k, v in _posted().items())
+
+
 def pending() -> list[dict]:
     """아직 안 올린 게시물 (최근 MAX_AGE_DAYS일, 가이드는 올릴 날짜가 된 것만, 마감 지난 공고 제외).
     오늘 것부터 → 어제 남은 것 순서."""
@@ -184,10 +210,15 @@ def pending() -> list[dict]:
         dp = _day_posts(day) if (DOCS / day).is_dir() else []
         if d:   # 지난 날짜 총정리는 늦게 올리지 않음 (12/8 밤에 12/7 총정리가 올라간 문제, 사용자 12/9)
             dp = [p for p in dp if not p["id"].endswith("/roundup")]
-        out += g + dp   # 피드는 가이드 → 총정리 순 (12/5: 총정리 뒤 한도에 걸려 가이드가 밀리던 문제)
+        ru = [p for p in dp if p["id"].endswith("/roundup")]
+        # 피드: 월요일 총정리 → 가이드 → 나머지 (12/15: 월요일 가이드가 먼저 올라가 총정리가 빠진 문제, 가이드는 다음 날로 밀림)
+        out += ru + g + [p for p in dp if p not in ru]
         if JOB_FEED and d == 0 and not g and not any(p["id"].endswith("/roundup") for p in dp) and (DOCS / day).is_dir():
             out += _job_feed(day)   # 총정리·가이드 없는 날만 공고 1개
     out = [p for p in out if p["id"] not in done and not p.get("expired")]
+    # 날짜만 옮긴 같은 가이드를 다시 올리지 않음 (12/12·12/15 CRC 가이드 중복 게시, 사용자 12/15)
+    seen = _posted_guide_titles()
+    out = [p for p in out if not (p["id"].startswith("guides/") and _first_line(p.get("caption", "")) in seen)]
     # 밀린 가이드·총정리가 있으면 그날 공고 피드보다 먼저
     return sorted(out, key=lambda p: 1 if "/feed-" in p["id"] else 0)
 
@@ -360,11 +391,13 @@ def main(argv: list[str]) -> None:
         done_today = [k for k, v in _posted().items() if str(v.get("at", "")).startswith(today_s)]
         feed_left = FEED_PER_DAY - sum(1 for k in done_today if "story-" not in k and "remind-" not in k)
         story_left = STORY_PER_DAY - sum(1 for k in done_today if "story-" in k or "remind-" in k)
-        if _resting(FEED_COOLDOWN):
+        if _resting(FEED_COOLDOWN) or datetime.now(KST).hour < FEED_FROM_HOUR:
             feeds = []
+        if not dry and _story_slot_used(datetime.now(KST)):
+            stories = []   # 이번 구간 몫은 이미 올림 → 다음 구간에
         batch = stories[:max(0, min(STORY_PER_RUN, story_left))] + feeds[:min(1, max(0, feed_left))]   # 스토리 먼저
         if not batch:
-            print(f"오늘 상한 도달 (피드 {FEED_PER_DAY}개·스토리 {STORY_PER_DAY}개) — 나머지는 다음 실행으로")
+            print(f"지금 올릴 차례인 게시물 없음 (피드 하루 {FEED_PER_DAY}개·스토리 구간 {STORY_SLOTS}시) — 다음 실행으로")
             return
         for i, p in enumerate(batch):
             if i and not dry:
