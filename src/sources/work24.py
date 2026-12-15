@@ -39,10 +39,14 @@ KEYWORDS = {
     "RA 담당": r"인허가|(?<![A-Z])RA(?![A-Z])|Regulatory",
     "Regulatory Affairs": r"인허가|(?<![A-Z])RA(?![A-Z])|Regulatory",
     "의료기기 임상연구": r"임상|CRA|Clinical|인허가|(?<![A-Z])RA(?![A-Z])",
+    "약물감시": r"약물\s*감시|(?<![A-Z])PV(?![A-Z])|Pharmacovigilance|안전성",
+    "PV 담당": r"약물\s*감시|(?<![A-Z])PV(?![A-Z])|Pharmacovigilance|안전성",
+    "의료기기 QA": r"(?<![A-Z])QA(?![A-Z])|품질\s*(보증|관리)|GMP|Quality",
 }
 # 연구직 검색어는 공고가 적어 더 오래 거슬러 봄(이미 본 공고는 seen.json 으로 걸러짐)
 RESEARCH_KW = {"연구간호사", "CRC", "임상연구코디네이터", "임상시험 간호사", "임상시험센터", "CRA", "CRO", "임상연구", "임상시험", "의료기기 임상",
-               "의료기기 인허가", "RA 담당", "Regulatory Affairs", "의료기기 임상연구"}
+               "의료기기 인허가", "RA 담당", "Regulatory Affairs", "의료기기 임상연구",
+               "약물감시", "PV 담당", "의료기기 QA"}
 RESEARCH_DAYS = 10
 # 간호사와 무관한 연구·임상 직무 (병리사·방사선사·심리사·화장품·통계·영업 등)
 RESEARCH_EXCLUDE = re.compile(r"병리|방사선|심리|화장품|피부\s*임상|통계|Writer|BD|영업|Data|데이터|동물|실험\s*보조|약물전달|생산|Biostat|과학자|전략", re.I)
