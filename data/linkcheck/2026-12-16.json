@@ -1,0 +1,56 @@
+{
+ "글1 현대위아": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=189135&infoTypeCd=OEW&infoTypeGroup=tb_workinfoopen",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ },
+ "글2 베스티안서울병원": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55845598",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글3 함양군": {
+  "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=402379",
+  "ok": true,
+  "status": 200,
+  "hit": "12/12",
+  "why": ""
+ },
+ "글4 국립중앙의료원": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=308073",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글5 국립암센터": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=308084",
+  "ok": true,
+  "status": 200,
+  "hit": "6/6",
+  "why": ""
+ },
+ "글6 태룡에스디": {
+  "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612150001617",
+  "ok": true,
+  "status": 200,
+  "hit": "4/4",
+  "why": ""
+ },
+ "글7 삼성서울병원": {
+  "url": "https://cafe.naver.com/cracrc/378934",
+  "ok": false,
+  "status": 200,
+  "hit": "1/10",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ },
+ "글8 중앙대학교병원": {
+  "url": "https://cafe.naver.com/cracrc/378723",
+  "ok": true,
+  "status": 200,
+  "hit": "6/6",
+  "why": ""
+ }
+}
