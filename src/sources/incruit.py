@@ -28,6 +28,9 @@ KEYWORDS = {
     "보건관리자": (r"보건\s*관리", False),
     "산업간호사": (r"산업\s*간호|보건\s*관리", False),
     "보험심사": (r"보험\s*심사|심사\s*간호|청구", False),
+    # 제약·의료기기 RA(인허가) — 임상 경력자가 옮겨 가는 직무 후보
+    "의료기기 인허가": (r"인허가|(?<![A-Z])RA(?![A-Z])|Regulatory", True),
+    "Regulatory Affairs": (r"인허가|(?<![A-Z])RA(?![A-Z])|Regulatory", True),
 }
 EXCLUDE = re.compile(r"병리|방사선|심리|화장품|피부\s*임상|통계|Writer|BD|영업|Data|데이터|동물|실험\s*보조|약물전달|생산|Biostat|과학자|"
                      r"병동|외래|수술실|응급실|중환자|요양병원|3교대|2교대|야간|D/E|간호조무|Ambassador|Retail|Advisor", re.I)

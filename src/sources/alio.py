@@ -37,6 +37,9 @@ def _get(params: dict, path: str = "list") -> requests.Response:
 
 
 NURSE_PATTERN = re.compile(r"간호|보건관리|보건직|보건교사|임상연구|CRC|CRA", re.I)
+# 의료기기·의약품 안전 관련 기관과 인허가·임상 직무 (임상 경력자가 옮겨 가는 공공 직무 후보)
+MED_ORG = re.compile(r"의료기기안전정보원|의약품안전관리원|식품의약품안전평가원|임상시험지원재단|보건의료연구원|보건산업진흥원|의료기기산업|첨단의료")
+MED_PATTERN = re.compile(r"인허가|의료기기|임상시험|약물감시|(?<![A-Z])RA(?![A-Z])", re.I)
 
 
 def _fmt_date(s: str | None) -> str | None:
@@ -76,7 +79,8 @@ def fetch(max_pages: int = 5) -> list[Job]:
                 str(it.get(k) or "")
                 for k in ("recrutPbancTtl", "ncsCdNmLst", "aplyQlfcCn", "prefCondCn", "recrutSeNm")
             )
-            if not NURSE_PATTERN.search(text):
+            if not (NURSE_PATTERN.search(text) or MED_PATTERN.search(text)
+                    or MED_ORG.search(str(it.get("instNm") or ""))):
                 continue
             jobs.append(
                 Job(
