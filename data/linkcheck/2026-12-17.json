@@ -1,0 +1,44 @@
+{
+ "글1 송호고등학교": {
+  "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancList.do?mi=10502",
+  "ok": true,
+  "status": 200,
+  "hit": "3/6",
+  "why": ""
+ },
+ "글2 화랑초등학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116530",
+  "ok": true,
+  "status": 200,
+  "hit": "6/6",
+  "why": ""
+ },
+ "글3 GC녹십자의료재단": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55856126&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+  "ok": true,
+  "status": 200,
+  "hit": "7/8",
+  "why": ""
+ },
+ "글4 아주대학교병원": {
+  "url": "https://cafe.naver.com/cracrc/379884",
+  "ok": true,
+  "status": 200,
+  "hit": "3/8",
+  "why": ""
+ },
+ "글5 동일토건": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K172112612160024&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+  "ok": true,
+  "status": 200,
+  "hit": "4/4",
+  "why": ""
+ },
+ "글6 김포근로자건강센터": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=KJ20972612160007&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+  "ok": true,
+  "status": 200,
+  "hit": "4/4",
+  "why": ""
+ }
+}
