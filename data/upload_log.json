@@ -1,5 +1,93 @@
 [
  {
+  "key": "ig:guides/2026-12-16",
+  "at": "2026-12-16T18:10+09:00",
+  "channel": "인스타",
+  "kind": "피드·가이드 카드뉴스",
+  "title": "💡 보건소·보건관리자 업무의 기본, 엑셀 명단 관리부터 시작하시기 바랍니다",
+  "link": "https://www.instagram.com/p/DhAP_uRjfTu/"
+ },
+ {
+  "key": "ig:2026-12-16/story-02",
+  "at": "2026-12-16T18:02+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "현대위아 보건관리자",
+  "link": "https://www.instagram.com/stories/live_in_fact/4053306027885412417"
+ },
+ {
+  "key": "blog:224518102717",
+  "at": "2026-12-16T18:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (임상연구)",
+  "title": "[서울] 삼성서울병원 순환기내과 연구간호사 계약직 채용 (상시)",
+  "link": "https://blog.naver.com/live_in_fact/224518102717"
+ },
+ {
+  "key": "ig:2026-12-16/story-01",
+  "at": "2026-12-16T17:59+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "베스티안서울병원 연구간호사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4053304559132620321"
+ },
+ {
+  "key": "ig:2026-12-16/remind-01",
+  "at": "2026-12-16T17:57+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-16 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4053303195111771144"
+ },
+ {
+  "key": "blog:224518101392",
+  "at": "2026-12-16T16:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건관리자)",
+  "title": "[고양] 태룡에스디 보건관리자(간호사) 채용 (상시)",
+  "link": "https://blog.naver.com/live_in_fact/224518101392"
+ },
+ {
+  "key": "blog:224518100052",
+  "at": "2026-12-16T14:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건소/지자체)",
+  "title": "[함양] 함양군 자살예방사업 간호사 임기제 채용 (~12/28)",
+  "link": "https://blog.naver.com/live_in_fact/224518100052"
+ },
+ {
+  "key": "blog:224518098751",
+  "at": "2026-12-16T12:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건관리자)",
+  "title": "[창원] 현대위아 창원공장 보건관리자(간호사) 계약직 채용 (~12/23)",
+  "link": "https://blog.naver.com/live_in_fact/224518098751"
+ },
+ {
+  "key": "blog:224518105816",
+  "at": "2026-12-16T11:00+09:00",
+  "channel": "블로그",
+  "kind": "가이드 (실무/직장생활)",
+  "title": "엑셀 기본기: 대상자 명단 관리하는 법 (필터·정렬·중복 제거·VLOOKUP/XLOOKUP 따라 하기)",
+  "link": "https://blog.naver.com/live_in_fact/224518105816"
+ },
+ {
+  "key": "blog:224518097410",
+  "at": "2026-12-16T10:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (임상연구)",
+  "title": "[서울] 베스티안서울병원 임상시험센터 연구간호사 계약직 채용 (~12/22)",
+  "link": "https://blog.naver.com/live_in_fact/224518097410"
+ },
+ {
+  "key": "blog:224518104962",
+  "at": "2026-12-16T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[12/16] 탈임상 간호사 채용공고 총정리 (진행 중 163건)",
+  "link": "https://blog.naver.com/live_in_fact/224518104962"
+ },
+ {
   "key": "blog:224516299497",
   "at": "2026-12-15T21:00+09:00",
   "channel": "블로그",
