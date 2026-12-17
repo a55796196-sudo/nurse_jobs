@@ -1,0 +1,40 @@
+{
+ "글1 넥슨어린이재활병원": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55864905",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글2 현대백화점 신촌점": {
+  "url": "https://job.nurscape.net/Jobs/Details/607045",
+  "ok": false,
+  "status": 403,
+  "hit": "0/6",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ },
+ "글3 크레이버코퍼레이션": {
+  "url": "https://job.nurscape.net/Jobs/Details/604084",
+  "ok": false,
+  "why": "열기 실패: Page.goto: net::ERR_ABORTED at https://job.nurscape.net/Jobs/Details/604084\nCall log:\n  - navigating to \"https://job.nur"
+ },
+ "글4 미래컴퍼니": {
+  "url": "https://job.nurscape.net/Jobs/Details/606308",
+  "ok": false,
+  "status": 200,
+  "hit": "0/6",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ },
+ "글5 신촌세브란스병원": {
+  "url": "https://job.nurscape.net/Jobs/Details/607012",
+  "ok": false,
+  "status": 200,
+  "hit": "0/6",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
+ },
+ "글6 삼성서울병원": {
+  "url": "https://cafe.naver.com/cracrc/379991",
+  "ok": true,
+  "status": 200,
+  "hit": "3/7",
+  "why": ""
+ }
+}
