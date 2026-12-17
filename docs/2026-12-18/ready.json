@@ -1,14 +1,8 @@
 {
- "reviewed_at": "2026-12-18T00:40+09:00",
+ "reviewed_at": "2026-12-18T01:01+09:00",
  "remaining_issues": [
   "글2 넥슨어린이재활병원: 지원자격이 1개뿐 — 원문 전체 확인",
-  "글4 롯데건설: 원문에 있는데 비어 있음 → 근무시간, 계약기간",
   "글4 롯데건설: 마감일 없음",
-  "글4 롯데건설: 지원자격이 1개뿐 — 원문 전체 확인",
-  "링크 확인 실패 글1 넥슨어린이재활병원: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?",
-  "링크 확인 실패 글2 현대백화점 신촌점: 페이지에 공고 내용이 안 보임 (링크 확인)",
-  "링크 확인 실패 글3 크레이버코퍼레이션: 열기 실패: Page.goto: net::ERR_ABORTED at https://job.nurscape.net/Jobs/Details/604084\nCall log:\n  - navigating to \"https://job.nur",
-  "링크 확인 실패 글4 미래컴퍼니: 페이지에 공고 내용이 안 보임 (링크 확인)",
-  "링크 확인 실패 글5 신촌세브란스병원: 페이지에 공고 내용이 안 보임 (링크 확인)"
+  "링크 확인 실패 글1 강남구치매안심센터: 페이지에 공고 내용이 안 보임 (링크 확인)"
  ]
 }

@@ -334,6 +334,18 @@ IG_SOURCE = {"alio": "잡알리오", "sen": "서울시교육청 교육일자리�
              "gojobs": "나라일터", "konect": "KoNECT 구인게시판", "work24": "고용24", "incruit": "인크루트", "nursevillage": "널스빌리지", "nurscape": "너스케입", "kaohn": "직업건강협회", "hongseong": "홍성군 고시공고", "site": "기관 채용 홈페이지", "saramin": "사람인"}
 
 
+def _ig_source(job: Job) -> str:
+    """카드 아래 '출처': 찾기 용도 사이트(너스케입·인크루트 등)나 고용24에서 찾았어도 링크가 원문이면 원문 기준 (사용자 12/17)."""
+    if job.source in ("nurscape", "incruit", "navercafe", "nursevillage", "work24"):
+        from .blog import BOARDS
+        u = job.url or ""
+        name = next((v for k, v in BOARDS.items() if k in u), None)
+        if name in ("너스케입", "인크루트", "네이버 카페", "널스빌리지"):
+            return ""
+        return name or "기관 채용 홈페이지"
+    return IG_SOURCE.get(job.source) or str((job.extra or {}).get("source_name") or "")
+
+
 def _sparkle(d: ImageDraw.ImageDraw, x: float, y: float, r: float, col: str) -> None:
     import math
     pts = []
@@ -430,7 +442,7 @@ def ig_post(job: Job, today: date, h: int = H) -> Image.Image:
     label = "접수 마감" + (f" {job.deadline_time}까지" if job.deadline_time else "")
     d.text((x0 + 70, y1 - 225), label, font=font(36, "SemiBold"), fill="#8C8C8C")
     d.text((x0 + 70, y1 - 175), when, font=font(70, "ExtraBold"), fill="#1E1E1E")
-    src = IG_SOURCE.get(job.source) or str((job.extra or {}).get("source_name") or "")
+    src = _ig_source(job)
     d.text((W / 2, h - 65 if sq else H - 85), BRAND + (f"  ·  출처 {src}" if src else ""), font=font(30, "SemiBold"), fill=pt, anchor="mm")
     return img
 
@@ -467,7 +479,7 @@ def _ig_frame(job: Job):
 
 
 def _ig_footer(d, job, pal, page: int, total: int) -> None:
-    src = IG_SOURCE.get(job.source) or str((job.extra or {}).get("source_name") or "")
+    src = _ig_source(job)
     d.text((W / 2, H - 85), BRAND + (f"  ·  출처 {src}" if src else ""), font=font(30, "SemiBold"), fill=pal[2], anchor="mm")
     d.text((W - 110, 160), f"{page}/{total}", font=font(30, "Bold"), fill="#B0B0B0", anchor="ra")
 
