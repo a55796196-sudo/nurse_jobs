@@ -1,7 +1,7 @@
 """인크루트 채용검색에서 CRC·CRA·연구간호사·보건관리자·보험심사 등 민간 공고 수집.
 
 잡코리아·사람인·원티드는 GitHub Actions 서버 접속을 막아서 못 읽는다 (2026-11 확인).
-인크루트는 목록·상세(jobpostcont iframe) 모두 열린다. Playwright 필요.
+12/17부터 검색 목록(search.incruit.com, robots.txt 허용)만 보고 상세는 열지 않는다 (약관상 정보 재사용 금지 → 찾기 용도).
 """
 from __future__ import annotations
 
@@ -64,7 +64,17 @@ def _rows(html: str) -> list[dict]:
 
 def _deadline(main: str) -> str | None:
     m = re.search(r"마감\s*(20\d\d)\.(\d{1,2})\.(\d{1,2})", main)
-    return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else None
+    if m:
+        return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    m = re.search(r"~\s*(\d{1,2})\.(\d{1,2})", main)   # 목록 표기 '~12.20 (일)'
+    if not m:
+        return None
+    today = dt.date.today()
+    mo, d = int(m.group(1)), int(m.group(2))
+    try:
+        return dt.date(today.year + (1 if mo < today.month - 1 else 0), mo, d).isoformat()
+    except ValueError:
+        return None
 
 
 def fetch() -> list[Job]:
@@ -107,40 +117,20 @@ def fetch() -> list[Job]:
                 hit += 1
             print(f"[incruit] {kw}: 목록 {len(rows)}건 중 {hit}건")
             time.sleep(2)
-        for no, r in list(found.items())[:40]:
-            url = VIEW.format(no=no)
-            try:
-                page.goto(url, wait_until="domcontentloaded", timeout=60000)
-                page.wait_for_timeout(3500)
-                main = " ".join(page.inner_text("body").split())
-                cont = ""
-                for fr in page.frames:
-                    if "jobpostcont" in fr.url:
-                        cont = " ".join(fr.inner_text("body").split())
-            except Exception as e:  # noqa: BLE001
-                print(f"[incruit] 상세 실패 {no}: {e}")
-                page.close()
-                page = ctx.new_page()
-                continue
-            i = main.find(r["title"][:12])
-            head = main[i:] if i > 0 else main
-            head = head.split("게시중단 요청")[0]
+        # 상세(job.incruit.com)는 열지 않는다 — 약관상 정보 재사용 금지라 '찾기 용도'로 검색 목록만 본다 (사용자 12/17).
+        # 글·총정리에는 저녁 작업이 원문(기관 홈페이지·고용24 등)을 찾아 url 을 바꾼 공고만 들어간다.
+        for no, r in found.items():
             meta = r["meta"]
             emp = next((m for m in meta if re.search(r"정규직|계약직|인턴|파견|위촉|프리랜서", m)), None)
-            m_emp = re.search(r"고용형태\s*(.+?)\s*(?:경력|근무지역)", head)
             jobs.append(Job(
-                source="incruit", source_id=no, title=r["title"][:150], url=url,
-                org=r["org"] or "인크루트 게시 기관", deadline=_deadline(head),
+                source="incruit", source_id=no, title=r["title"][:150], url=VIEW.format(no=no),
+                org=r["org"] or "인크루트 게시 기관", deadline=_deadline(r["last"]),
                 start_date=(dt.date.today() - dt.timedelta(days=r["ago"] or 0)).isoformat(),
                 location=next((m for m in meta if re.match(r"(서울|경기|인천|부산|대구|광주|대전|울산|세종|강원|충북|충남|전북|전남|경북|경남|제주|전국|해외)", m)), None),
-                employment_type=(m_emp.group(1) if m_emp else emp),
-                raw_text=(r["title"] + " " + cont + " " + head)[:3000],
-                extra={"site_text": head[:4000], "origin_text": cont[:8000], "list_text": " / ".join(meta + [r["last"]]),
-                       "source_name": "인크루트",
-                       # 일부 공고는 본문 자리에 인크루트 AI가 쓴 요약 기사만 있음 → 원문 아님 (기관 홈페이지 확인 필요)
-                       "ai_article": "AI가 작성한 기사" in main},
+                employment_type=emp,
+                raw_text=(r["title"] + " " + " / ".join(meta + [r["last"]]))[:3000],
+                extra={"list_text": " / ".join(meta + [r["last"]]), "source_name": "인크루트", "search_kw": r.get("kw")},
             ))
-            time.sleep(1.5)
         b.close()
     print(f"[incruit] 관련 {len(jobs)}건")
     return jobs

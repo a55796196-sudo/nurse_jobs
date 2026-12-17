@@ -151,6 +151,9 @@ def fetch(days: int = 3, pages: int = 3, max_detail: int = 40) -> list[Job]:
                     body = body[i:] if i > 0 else ""
                     # 사람인·잡코리아 등에서 온 공고는 '채용사이트 바로가기'에 원문 주소가 있음 → 원문 링크·본문도 확보
                     m_o = re.search(r"f_goMove\('([^']+)'\)", page.content())
+                    # 원문이 인크루트·널스빌리지·네이버 카페·너스케입이면 열지 않고 고용24 상세를 링크로 씀 (약관, 사용자 12/17)
+                    if m_o and re.search(r"incruit\.com|nursevillage\.com|cafe\.naver\.com|nurscape\.net", m_o.group(1)):
+                        m_o = None
                     if m_o:
                         r["origin"] = _clean_url(H.unescape(m_o.group(1)))
                         if n_origin < max_origin:

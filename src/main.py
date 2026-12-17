@@ -86,10 +86,15 @@ def is_headhunt(j: Job) -> bool:
     return bool(HEADHUNT.search(" ".join(str(ex.get(k) or "") for k in ("origin_text", "site_text", "list_text"))))
 
 
+# 약관상 자동 수집·정보 재사용을 금지한 민간 사이트 (사용자 12/17 확인 후 결정).
+# 이 사이트 주소로 링크된 공고는 원문(기관 홈페이지 등)이나 다른 채용 사이트 판을 찾아 url 을 바꿔야 글·총정리에 들어간다.
+DISCOVERY_ONLY = ("nurscape.net", "incruit.com", "nursevillage.com", "cafe.naver.com")
+
+
 def nurscape_only(j: Job) -> bool:
-    """너스케입에서만 찾고 병원·기관 원문을 못 찾은 공고 (사용자 12/17: 약관상 너스케입 정보를 옮겨 싣지 않음).
-    저녁 작업에서 원문을 찾아 url 을 원문으로 바꾸면 글·총정리에 들어간다."""
-    return j.source == "nurscape" and "nurscape.net" in (j.url or "")
+    """찾기 용도로만 쓰는 사이트(너스케입·인크루트·널스빌리지·네이버 카페)에만 링크된 공고."""
+    # 잡알리오·고용24 등 공공 출처 공고는 링크가 인크루트여도 그대로 둔다
+    return j.source in ("nurscape", "incruit", "nursevillage", "navercafe") and any(d in (j.url or "") for d in DISCOVERY_ONLY)
 
 
 def closed_keys() -> set[str]:
@@ -196,10 +201,10 @@ def collect() -> Path | None:
         today = (date.fromisoformat(today) + timedelta(days=1)).isoformat()
     seen = load_seen()
     jobs: list[Job] = []
-    from .sources import edu, gojobs, incruit, kaohn, navercafe, nurscape, nursevillage, work24
+    from .sources import edu, gojobs, incruit, kaohn, nurscape, work24
     for name, fn in (("alio", alio.fetch), ("saramin", saramin.fetch), ("edu", edu.fetch), ("gojobs", gojobs.fetch), ("work24", work24.fetch),
-                     ("incruit", incruit.fetch), ("navercafe", navercafe.fetch), ("nursevillage", nursevillage.fetch), ("kaohn", kaohn.fetch),
-                     ("nurscape", nurscape.fetch)):
+                     ("incruit", incruit.fetch), ("kaohn", kaohn.fetch), ("nurscape", nurscape.fetch)):
+        # 네이버 카페(cracrc)·널스빌리지는 약관·robots.txt가 자동 수집을 금지해 12/17부터 수집하지 않음
         try:
             jobs += fn()
         except Exception as e:  # 한 출처가 실패해도 나머지는 계속
@@ -289,8 +294,8 @@ def check(path: Path, strict: bool = True) -> list[str]:
             miss = _missing(j)
             if miss:
                 errors.append(f"#{i} 원문에 있는데 비어 있음({', '.join(miss)}): {j.title} — 원문 확인 후 채우고, 정말 없으면 해당 칸에 '공고문 확인 필요' 등 사실대로 적기 (널스빌리지·사람인 같은 출처 메모는 금지)")
-        if j.blog_pick and j.is_target and nurscape_only(j):
-            errors.append(f"#{i} 너스케입 공고는 병원·기관 원문을 찾아 url·내용을 원문으로 바꿔야 글로 쓸 수 있음: {j.title}")
+        if strict and j.blog_pick and j.is_target and nurscape_only(j):
+            errors.append(f"#{i} 너스케입·인크루트 등 찾기 용도 사이트 공고는 병원·기관 원문(또는 다른 채용 사이트 판)을 찾아 url·내용을 바꿔야 글로 쓸 수 있음: {j.title}")
         if j.blog_pick and j.is_target:
             # 글에 나가는 칸에 출처·작업 메모가 남지 않게 (사용자 12/6: '원문(널스빌리지 요약)에 없음' 등)
             for f in ("salary", "salary_detail", "work_hours", "contract_period", "employment_type", "benefits", "qualifications",
