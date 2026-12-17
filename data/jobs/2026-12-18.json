@@ -1238,7 +1238,7 @@
       "CRC채용",
       "항암연구"
     ],
-    "blog_pick": true,
+    "blog_pick": false,
     "qualifications": [
       "간호사 면허증 소지자 (필수)",
       "임상 경력 1년 이상 (필수)"
@@ -7762,7 +7762,7 @@
       "종양내과",
       "신규간호사"
     ],
-    "blog_pick": true,
+    "blog_pick": false,
     "qualifications": [
       "간호사 면허 소지자",
       "1년 이상 장기 근무 가능자",
