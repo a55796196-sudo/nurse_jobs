@@ -86,6 +86,12 @@ def is_headhunt(j: Job) -> bool:
     return bool(HEADHUNT.search(" ".join(str(ex.get(k) or "") for k in ("origin_text", "site_text", "list_text"))))
 
 
+def nurscape_only(j: Job) -> bool:
+    """너스케입에서만 찾고 병원·기관 원문을 못 찾은 공고 (사용자 12/17: 약관상 너스케입 정보를 옮겨 싣지 않음).
+    저녁 작업에서 원문을 찾아 url 을 원문으로 바꾸면 글·총정리에 들어간다."""
+    return j.source == "nurscape" and "nurscape.net" in (j.url or "")
+
+
 def closed_keys() -> set[str]:
     """매일 확인(src/verify.py)에서 마감·삭제로 확인된 공고 키 (data/closed.json)."""
     try:
@@ -99,7 +105,7 @@ def open_targets(day: str, today_targets: list[Job]) -> list[Job]:
     out, keys = [], set()
     closed = closed_keys()
     for j in today_targets + [j for f in sorted((DATA / "jobs").glob("*.json"), reverse=True) for j in read_jobs(f)]:
-        if not j.is_target or j.key in keys or j.key in closed or (j.deadline and j.deadline < day) or is_headhunt(j):
+        if not j.is_target or j.key in keys or j.key in closed or (j.deadline and j.deadline < day) or is_headhunt(j) or nurscape_only(j):
             continue
         keys.add(j.key)
         out.append(j)
@@ -163,7 +169,7 @@ def backlog(day: str) -> list[Job]:
     files = sorted((DATA / "jobs").glob("*.json"), reverse=True)
     for f in files:
         for j in read_jobs(f):
-            if not j.is_target or j.key in posted or j.key in seen_keys or j.key in closed or is_headhunt(j):
+            if not j.is_target or j.key in posted or j.key in seen_keys or j.key in closed or is_headhunt(j) or nurscape_only(j):
                 continue
             if j.deadline and j.deadline <= day:
                 continue
@@ -283,6 +289,8 @@ def check(path: Path, strict: bool = True) -> list[str]:
             miss = _missing(j)
             if miss:
                 errors.append(f"#{i} 원문에 있는데 비어 있음({', '.join(miss)}): {j.title} — 원문 확인 후 채우고, 정말 없으면 해당 칸에 '공고문 확인 필요' 등 사실대로 적기 (널스빌리지·사람인 같은 출처 메모는 금지)")
+        if j.blog_pick and j.is_target and nurscape_only(j):
+            errors.append(f"#{i} 너스케입 공고는 병원·기관 원문을 찾아 url·내용을 원문으로 바꿔야 글로 쓸 수 있음: {j.title}")
         if j.blog_pick and j.is_target:
             # 글에 나가는 칸에 출처·작업 메모가 남지 않게 (사용자 12/6: '원문(널스빌리지 요약)에 없음' 등)
             for f in ("salary", "salary_detail", "work_hours", "contract_period", "employment_type", "benefits", "qualifications",
@@ -311,7 +319,7 @@ def build(path: Path, day: str, archive: bool = True) -> None:
     if errors:
         sys.exit("분류가 덜 끝났습니다:\n" + "\n".join(errors[:20]))
     jobs = read_jobs(path)
-    targets = [j for j in jobs if j.is_target]
+    targets = [j for j in jobs if j.is_target and not nurscape_only(j)]
     order = list(CATEGORIES)
     targets.sort(key=lambda j: (order.index(j.category), j.deadline or "9999"))
     print(f"탈임상 {len(targets)}건 / 전체 {len(jobs)}건: "
