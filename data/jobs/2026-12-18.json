@@ -2482,11 +2482,11 @@
   {
     "source": "nurscape",
     "source_id": "606557",
-    "title": "강남구치매안심센터 간호사 팀원 채용 공고",
+    "title": "강남구치매안심센터 간호사 팀원 채용",
     "org": "강남구치매안심센터",
-    "url": "https://job.nurscape.net/Jobs/Details/606557",
+    "url": "https://gangnam.nid.or.kr/notice/recruit_view.aspx?no=1087",
     "deadline": "2026-12-20",
-    "location": "서울",
+    "location": "서울 강남구",
     "employment_type": "정규직",
     "raw_text": "[공공기관] 강남구치매안심센터 · 강남구치매안심센터 간호사 팀원 채용 공고 · 정규직 · 3000~8000만원 · 서울 · 경력무관 · ~ 12-20 (일)",
     "start_date": null,
@@ -2495,35 +2495,43 @@
       "nurse_fg": "공공기관",
       "salary_text": "3000~8000만원",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "강남구치매안심센터"
     },
     "is_target": true,
     "category": "공공",
     "subcategory": "보건소/지자체",
     "job_role": "간호사",
-    "summary": "강남구치매안심센터 간호사 채용. 서울 ~2026-12-20.",
+    "summary": "강남구치매안심센터 간호사 팀원 정규직 채용. 경력 무관, 12/20 마감.",
     "requirements": [
       "간호사 면허"
     ],
     "tags": [
       "강남구치매안심센터",
-      "간호사"
+      "치매안심센터",
+      "정규직",
+      "강남구",
+      "간호사채용"
     ],
-    "blog_pick": false,
-    "qualifications": [],
+    "blog_pick": true,
+    "qualifications": [
+      "간호사 면허",
+      "경력 무관"
+    ],
     "preferred": [],
     "process": null,
     "headcount": null,
     "blog_comment": null,
-    "ig_tip": null,
+    "ig_tip": "기간제가 대부분인 치매안심센터에서 드문 정규직 자리라 경력 무관 간호사도 노려볼 만합니다. 마감이 12월 20일(일)이라 서류를 서둘러 준비해야 합니다.",
     "department": null,
     "salary": null,
     "work_hours": null,
     "benefits": [],
     "faq": [],
-    "intro": null,
+    "intro": "서울 강남구치매안심센터가 간호사 팀원을 정규직으로 뽑습니다.\n치매안심센터 간호사 자리는 대부분 기간제라 정규직 공고는 드문 편입니다.\n경력 무관이고, 접수는 12월 20일(일)까지라 시간이 많지 않습니다.",
     "salary_detail": [],
-    "duties": [],
+    "duties": [
+      "치매안심센터 간호사 업무"
+    ],
     "contract_period": null,
     "address": null,
     "deadline_time": null,
