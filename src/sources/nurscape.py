@@ -118,16 +118,15 @@ def fetch() -> list[Job]:
     for sid, (r, name) in found.items():
         d = r["detail"]
         emp = next((x for x in d if re.search(r"정규|계약|별정|아르바이트|인턴|파견|촉탁|소속|연구원|소득자|파트|시급", x)), None)
-        pay = next((x for x in d if re.search(r"만원|협의|회사|내규|면접", x)), None)
-        if pay and re.fullmatch(r"0\s*만원", pay):
-            pay = None
         loc = next((x for x in d if REGION.match(x)), None)
+        # 연봉 범위 등 너스케입이 정리한 정보는 저장하지 않는다 (공개 저장소 · 약관상 정보 유통 금지, 사용자 12/17)
+        d = [x for x in d if not re.search(r"만원|협의|회사|내규|면접", x)]
         list_text = " · ".join(x for x in [r["org"], r["title"], *d, r["career"], r["reg"]] if x)
         jobs.append(Job(
             source="nurscape", source_id=sid, title=r["title"][:150], org=r["org"], url=DETAIL.format(sid),
             deadline=r["deadline"], location=loc, employment_type=emp,
             raw_text=f"[{name}] {list_text}"[:3000],
-            extra={"list_text": list_text, "nurse_fg": name, "salary_text": pay, "career": r["career"],
+            extra={"list_text": list_text, "nurse_fg": name, "career": r["career"],
                    "source_name": "너스케입"},
         ))
     print(f"[nurscape] 후보 {len(jobs)}건")
