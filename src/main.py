@@ -108,7 +108,7 @@ def open_targets(day: str, today_targets: list[Job]) -> list[Job]:
 
 ROLE_WORDS = ("보험심사", "심사", "보건관리", "산업간호", "CRC", "CRA", "연구", "감염관리", "환자안전", "QPS", "교육전담",
               "보건교사", "보건", "예방접종", "결핵", "방문", "모자보건", "치매", "간호")
-SOURCE_RANK = {"alio": 0, "gojobs": 0, "sen": 0, "goe": 0, "site": 0, "manual": 0, "kaohn": 1, "work24": 2, "incruit": 2, "navercafe": 2, "nursevillage": 3}
+SOURCE_RANK = {"alio": 0, "gojobs": 0, "sen": 0, "goe": 0, "site": 0, "manual": 0, "kaohn": 1, "work24": 2, "incruit": 2, "navercafe": 2, "nursevillage": 3, "nurscape": 3}
 
 
 def _core_org(o: str) -> str:
@@ -190,9 +190,10 @@ def collect() -> Path | None:
         today = (date.fromisoformat(today) + timedelta(days=1)).isoformat()
     seen = load_seen()
     jobs: list[Job] = []
-    from .sources import edu, gojobs, incruit, kaohn, navercafe, nursevillage, work24
+    from .sources import edu, gojobs, incruit, kaohn, navercafe, nurscape, nursevillage, work24
     for name, fn in (("alio", alio.fetch), ("saramin", saramin.fetch), ("edu", edu.fetch), ("gojobs", gojobs.fetch), ("work24", work24.fetch),
-                     ("incruit", incruit.fetch), ("navercafe", navercafe.fetch), ("nursevillage", nursevillage.fetch), ("kaohn", kaohn.fetch)):
+                     ("incruit", incruit.fetch), ("navercafe", navercafe.fetch), ("nursevillage", nursevillage.fetch), ("kaohn", kaohn.fetch),
+                     ("nurscape", nurscape.fetch)):
         try:
             jobs += fn()
         except Exception as e:  # 한 출처가 실패해도 나머지는 계속
