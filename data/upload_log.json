@@ -1,5 +1,53 @@
 [
  {
+  "key": "ig:2026-12-17/feed-01",
+  "at": "2026-12-17T10:38+09:00",
+  "channel": "인스타",
+  "kind": "피드·공고 카드뉴스",
+  "title": "송호고등학교 보건교사",
+  "link": "https://www.instagram.com/p/DhCBB2Rnqzu/"
+ },
+ {
+  "key": "ig:2026-12-17/story-02",
+  "at": "2026-12-17T10:32+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "화랑초등학교 보건교사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4053804125477854821"
+ },
+ {
+  "key": "ig:2026-12-17/story-01",
+  "at": "2026-12-17T10:29+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "송호고등학교 보건교사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4053802743957390214"
+ },
+ {
+  "key": "ig:2026-12-17/remind-01",
+  "at": "2026-12-17T10:26+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-17 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4053801243697154583"
+ },
+ {
+  "key": "blog:224519561216",
+  "at": "2026-12-17T10:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건교사)",
+  "title": "[안산] 송호고등학교 보건교사 기간제 채용 (~12/20)",
+  "link": "https://blog.naver.com/live_in_fact/224519561216"
+ },
+ {
+  "key": "blog:224519567349",
+  "at": "2026-12-17T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[12/17] 탈임상 간호사 채용공고 총정리 (진행 중 167건)",
+  "link": "https://blog.naver.com/live_in_fact/224519567349"
+ },
+ {
   "key": "blog:224518103858",
   "at": "2026-12-16T19:00+09:00",
   "channel": "블로그",
