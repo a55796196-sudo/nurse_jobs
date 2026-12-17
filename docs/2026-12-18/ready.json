@@ -1,0 +1,12 @@
+{
+ "reviewed_at": "2026-12-17T20:53+09:00",
+ "remaining_issues": [
+  "글1 넥슨어린이재활병원: 사람인 원문 미수집 — 직무내용·우대·자격 상세가 빠졌을 가능성 큼 (사용자에게 캡처 요청)",
+  "글6 삼성서울병원: 마감일 없음",
+  "링크 확인 실패 글1 넥슨어린이재활병원: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?",
+  "링크 확인 실패 글2 현대백화점 신촌점: 페이지에 공고 내용이 안 보임 (링크 확인)",
+  "링크 확인 실패 글3 크레이버코퍼레이션: 열기 실패: Page.goto: net::ERR_ABORTED at https://job.nurscape.net/Jobs/Details/604084\nCall log:\n  - navigating to \"https://job.nur",
+  "링크 확인 실패 글4 미래컴퍼니: 페이지에 공고 내용이 안 보임 (링크 확인)",
+  "링크 확인 실패 글5 신촌세브란스병원: 페이지에 공고 내용이 안 보임 (링크 확인)"
+ ]
+}
