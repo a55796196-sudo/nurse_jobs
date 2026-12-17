@@ -340,7 +340,7 @@ BOARDS = {  # 채용 게시처 주소 → 이름 (기관 홈페이지가 아니�
     "saramin.co.kr": "사람인", "jobkorea.co.kr": "잡코리아", "incruit.com": "인크루트", "work24.go.kr": "고용24",
     "nursejob.co.kr": "널스잡", "nurse-link.co.kr": "널스링크", "cafe.naver.com": "네이버 카페", "kaohn.or.kr": "직업건강협회",
     "medijob.cc": "메디잡", "catch.co.kr": "캐치", "casemanager.or.kr": "보험심사간호사회", "korea.kr": "정책브리핑",
-    "nursevillage.com": "널스빌리지", "nurscape.net": "너스케입", "gojobs.go.kr": "나라일터", "job.alio.go.kr": "잡알리오",
+    "nursevillage.com": "널스빌리지", "worker.co.kr": "건설워커", "nurscape.net": "너스케입", "gojobs.go.kr": "나라일터", "job.alio.go.kr": "잡알리오",
 }
 
 

@@ -114,6 +114,9 @@ def open_targets(day: str, today_targets: list[Job]) -> list[Job]:
         if not j.is_target or j.key in keys or j.key in closed or (j.deadline and j.deadline < day) or is_headhunt(j) \
                 or "nursevillage.com" in (j.url or ""):   # 요약 사이트 주소는 링크로도 쓰지 않음
             continue
+        # 원문 못 찾은 공고는 괜찮은 것(extra.roundup·shortlist)만 — 개수 채우기가 목표가 아님 (사용자 12/18)
+        if nurscape_only(j) and not (j.extra.get("roundup") or j.extra.get("shortlist")):
+            continue
         keys.add(j.key)
         out.append(j)
     return dedupe_jobs(out)

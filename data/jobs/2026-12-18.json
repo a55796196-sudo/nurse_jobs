@@ -68,7 +68,8 @@
       "list_text": "서울 송파구 / 경력무관 / 학력무관 / 계약직 / ~12.22 (화) (8시간전 등록)",
       "source_name": "인크루트",
       "ai_article": true,
-      "shortlist": true
+      "shortlist": true,
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -500,29 +501,35 @@
     ],
     "blog_pick": true,
     "qualifications": [
-      "대학졸업(2,3년) 이상"
+      "대학졸업(2·3년제) 이상",
+      "보건 관련 자격증 필수"
     ],
-    "preferred": [],
-    "process": "서류심사 → 면접 → 채용",
+    "preferred": [
+      "경력자"
+    ],
+    "process": "서류전형 → 면접전형 → 최종합격",
     "headcount": "1명",
     "blog_comment": null,
-    "ig_tip": "대형 건설사 토목 현장에서 보건관리자 경력을 쌓고 싶은 간호사에게 맞는 서울 자리입니다. 이력서에 긴급연락처·응시분야·희망연봉을 꼭 적어야 합니다.",
+    "ig_tip": "보건 관련 자격증을 갖춘 간호사가 대형 건설 현장 보건관리 경력을 쌓기 좋은 자리입니다. 07시 출근에 월 2회 주말 근무가 있다는 점은 미리 알아둬야 합니다.",
     "department": "영동대로 4공구",
-    "salary": null,
-    "work_hours": null,
+    "salary": "협의",
+    "work_hours": "07:00~17:00 (주말 근무 월 2회)",
     "benefits": [
-      "회사 내규에 따름"
+      "식사 제공",
+      "유류 제공",
+      "숙소 제공"
     ],
     "faq": [],
-    "intro": "롯데건설이 서울 영동대로 지하공간 복합개발 4공구(토목) 현장 보건관리자를 뽑습니다.\n강남 대형 토목 현장에서 근로자 건강관리를 맡는 자리입니다.\n급여는 면접 후 결정되며, 채용 시 마감입니다.",
+    "intro": "롯데건설이 서울 영동대로 지하공간 복합개발 4공구(토목) 현장 보건관리자를 뽑습니다.\n삼성역 근처 대형 토목 현장에서 근로자 건강관리를 맡고, 근무 기간은 2028년 10월 준공까지입니다.\n식사·유류·숙소가 제공되며, 채용 시 마감입니다.",
     "salary_detail": [
-      "협의 (면접 후 결정)"
+      "경력에 따라 협의 (면접 후 결정)",
+      "이력서에 희망연봉 기재 필수"
     ],
     "duties": [
       "영동대로 지하공간 복합개발 4공구(토목) 현장 보건관리"
     ],
-    "contract_period": null,
-    "address": "서울 (영동대로 4공구 현장, 회사 주소 서울 강남구 역삼로107길 20-28)",
+    "contract_period": "채용 시 ~ 2028년 10월 (준공)",
+    "address": "서울 강남구 역삼로107길 20-28 현장 사무실 (삼성역 도보 약 10~15분)",
     "deadline_time": null,
     "education": "대학졸업(2,3년) 이상"
   },
@@ -872,7 +879,8 @@
       "list_text": "서울 서초구 / 경력 5년↑ / 대졸↑ / 정규직 / ~12.27 (일) (5시간전 등록)",
       "source_name": "인크루트",
       "ai_article": false,
-      "dup_note": "삼광 12/9 게시"
+      "dup_note": "삼광 12/9 게시",
+      "roundup": true
     },
     "is_target": true,
     "category": "기업",
@@ -1221,7 +1229,8 @@
       "deadline_time": null,
       "image_urls": [],
       "detail_url": "https://m.cafe.naver.com/ca-fe/web/cafes/15621235/articles/379991",
-      "apply": "이메일 (jjjeunpark@naver.com, 제목: CRC 지원/이름) — 이력서(사진 필수)·간단한 자기소개서"
+      "apply": "이메일 (jjjeunpark@naver.com, 제목: CRC 지원/이름) — 이력서(사진 필수)·간단한 자기소개서",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -1333,7 +1342,8 @@
       "list_text": "(주)평화이즈 · 임상경력 간호사 모집 | 의료 프로그램 QA(품질검증) | 주간근무 · 정규직 · 서울 · 3년 이상 · ~ 12-20 (일)",
       "nurse_fg": "보험심사간호사",
       "career": "3년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -1432,7 +1442,8 @@
       "list_text": "서울세계로병원 · 심사 간호사 모집합니다. · 정규직 · 서울 · 경력무관 · ~ 02-13 (토)",
       "nurse_fg": "보험심사간호사",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기업",
@@ -1481,7 +1492,8 @@
       "list_text": "의료법인명지의료재단명지병원 · [제천명지병원]심사간호사 채용공고 · 정규직 · 충북 · 2년 이상 · ~ 02-13 (토)",
       "nurse_fg": "보험심사간호사",
       "career": "2년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기업",
@@ -1579,7 +1591,8 @@
       "list_text": "바로선병원 · [바로선병원] 보험심사 간호사 정규직 채용 · 정규직 · 서울 · 1년 이상 · ~ 02-08 (월)",
       "nurse_fg": "보험심사간호사",
       "career": "1년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기업",
@@ -1628,7 +1641,8 @@
       "list_text": "민병원 · 보험심사간호사 ,외래간호사 채용합니다 · 정규직 · 서울 · 5년 이상 · ~ 01-30 (토)",
       "nurse_fg": "보험심사간호사",
       "career": "5년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기업",
@@ -1677,7 +1691,8 @@
       "list_text": "의료법인 우리들의료재단, 우리들병원 · 심사 간호사 · 정규직 · 서울 · 1년 이상 · ~ 01-25 (월)",
       "nurse_fg": "보험심사간호사",
       "career": "1년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기업",
@@ -1726,7 +1741,8 @@
       "list_text": "동군산병원 · 동군산병원 심사부 간호사 모집합니다. · 정규직 · 전북 · 4년 이상 · ~ 12-31 (목)",
       "nurse_fg": "보험심사간호사",
       "career": "4년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기업",
@@ -1833,7 +1849,8 @@
       "list_text": "경기도시흥시보건소 · 2027년 시흥시보건소 행복건강센터 기간제근로자 모집 공고 · 계약직 · 경기 · 경력무관 · ~ 02-02 (화)",
       "nurse_fg": "보건관리자",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -1963,7 +1980,7 @@
     "blog_comment": null,
     "ig_tip": "산업체 보건관리 경력 1년 이상인 간호사가 복지 좋은 기업으로 옮기기 좋은 자리입니다. 이력서에 이전 연봉과 희망 연봉을 꼭 적어야 합니다.",
     "department": null,
-    "salary": "월 약 333~417만원",
+    "salary": null,
     "work_hours": "시차출퇴근제 (오전 8~10시 자율 출근)",
     "benefits": [
       "시차출퇴근제, 시간 단위 연차",
@@ -1975,9 +1992,7 @@
     ],
     "faq": [],
     "intro": "스킨1004를 운영하는 K-뷰티 기업 크레이버코퍼레이션이 안전보건 관리체계를 새로 만들 보건관리자를 뽑습니다.\n산업체 보건관리 경력 1년 이상이 필요하고, 1년 계약직입니다.\n복지포인트 월 40만원, 시차출퇴근제 등 복리후생이 눈에 띕니다.",
-    "salary_detail": [
-      "연 4,000~5,000만원 (채용 사이트 표기)"
-    ],
+    "salary_detail": [],
     "duties": [
       "산업안전보건법상 보건관리자 법정 직무 수행",
       "일반건강진단 실시 관리 및 유소견자 사후관리, 건강상담",
@@ -1985,7 +2000,7 @@
       "보건교육, 응급처치 및 구급용품 관리, 보건관리 기록 유지",
       "안전관리자와 협업해 위험성평가 및 중대재해처벌법 보건 분야 의무 이행"
     ],
-    "contract_period": "1년",
+    "contract_period": null,
     "address": "서울 강남구 테헤란로 129 강남빗썸금융타워",
     "deadline_time": null,
     "education": null
@@ -2093,7 +2108,8 @@
       "list_text": "공감산업연구소주식회사 · 공감산업연구소(주) 의정부 보건관리대행팀 산업간호사 모집 · 계약직 · 경기 · 1년 이상 · ~ 02-11 (목)",
       "nurse_fg": "산업간호사",
       "career": "1년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기업",
@@ -2186,7 +2202,8 @@
       "list_text": "연세대학교의료원 산학협력단 · 인천근로자건강센터 뇌심혈관질환예방 상담실 간호사 모집 공고 · 계약직 · 인천 · 경력무관 · ~ 12-18 (금)",
       "nurse_fg": "산업간호사",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기업",
@@ -2323,7 +2340,8 @@
       "list_text": "주식회사 프리클리나 · 연구간호사 | 대구에서 글로벌 스타로 · 정규직 · 대구 · 2년 이상 · ~ 12-27 (일)",
       "nurse_fg": "임상시험모니터(CRA)",
       "career": "2년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -2542,7 +2560,8 @@
       "list_text": "(주)비즈인사이트 · 글로벌케어본부 알람센터 영어 상담 간호사 채용 · 정규직 · 서울 · 1년 이상 · ~ 02-15 (월)",
       "nurse_fg": "일반기업",
       "career": "1년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -2592,7 +2611,8 @@
       "nurse_fg": "일반기업",
       "career": "3년 이상",
       "source_name": "너스케입",
-      "shortlist": true
+      "shortlist": true,
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -2729,7 +2749,8 @@
       "list_text": "(주)커리어넷 · [국립중앙의료원] 제2026-468호 계약직 간호사/간호부-임상시험센터 · 계약직 · 서울 · 경력무관",
       "nurse_fg": "일반기업",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -2778,7 +2799,8 @@
       "list_text": "(주)에임메드 · 제약사 제품정보 상담간호사 기간제 계약직 채용 · 계약직 · 서울 · 2년 이상 · ~ 01-04 (월)",
       "nurse_fg": "일반기업",
       "career": "2년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -2828,7 +2850,8 @@
       "nurse_fg": "일반기업",
       "career": "경력무관",
       "source_name": "너스케입",
-      "shortlist": true
+      "shortlist": true,
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -2926,7 +2949,8 @@
       "list_text": "메디팁에스엠오 · [메디팁에스엠오] 서울/경기지역 SMA(CRC) 채용 · 정규직 · 서울 · 1년 이상 · ~ 01-27 (수)",
       "nurse_fg": "일반기업",
       "career": "1년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -3215,7 +3239,8 @@
       "list_text": "에이스헬스케어 · 에이스헬스케어 마케팅PM · 정규직 · 서울 · 5년 이상 · ~ 02-14 (일)",
       "nurse_fg": "의료기기회사",
       "career": "5년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -3396,7 +3421,8 @@
       "list_text": "미래컴퍼니 · [미래컴퍼니] 의료기기(수술로봇) Clinical Consultant · 정규직 · 서울 · 3년 이상 · ~ 02-02 (화)",
       "nurse_fg": "의료기기회사",
       "career": "3년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -3455,7 +3481,8 @@
       "list_text": "주식회사 유니반 · (주)유니반 : 의료기기 마케팅 Specialist 채용합니다. · 정규직 · 경기 · 경력무관 · ~ 02-01 (월)",
       "nurse_fg": "의료기기회사",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -3504,7 +3531,8 @@
       "list_text": "대화기기(주) · 의료기기 기획/임상/교육 전문가 채용 · 정규직 · 서울 · 경력무관 · ~ 02-01 (월)",
       "nurse_fg": "의료기기회사",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -3553,7 +3581,8 @@
       "list_text": "주식회사 알피 · [알피] AI 의료기기 임상연구원(Clinical Researcher) · 정규직 · 경기 · 3년 이상 · ~ 01-31 (일)",
       "nurse_fg": "의료기기회사",
       "career": "3년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -3602,7 +3631,8 @@
       "list_text": "원텍 주식회사 · [코스닥상장사]원텍(주) 의료기기 교육 담당자 채용 · 정규직 · 경기 · 5년 이상 · ~ 01-30 (토)",
       "nurse_fg": "의료기기회사",
       "career": "5년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -3651,7 +3681,8 @@
       "list_text": "(주)정안인터내셔널 · (주)정안인터내셔널 의료기기 마케팅 Specialist 채용(금천구) · 정규직 · 서울 · 2년 이상 · ~ 01-01 (금)",
       "nurse_fg": "의료기기회사",
       "career": "2년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -3700,7 +3731,8 @@
       "list_text": "은평구보건소 · 2027년 은평구 보건소 건강돌봄센터 기간제근로자(간호사) 채용 · 계약직 · 서울 · 경력무관 · ~ 12-28 (월)",
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -3798,7 +3830,8 @@
       "list_text": "강서구보건소 · 2027년 강서구 방화보건지소 건강돌봄센터 기간제근로자(간호사) 채용 · 정규직 · 서울 · 경력무관 · ~ 12-22 (화)",
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -3847,7 +3880,8 @@
       "list_text": "광명시보건소 · 광명시 치매안심센터 기간제근로자(간호사 1~2명) 공개모집 공고 · 계약직 · 경기 · 경력무관 · ~ 12-20 (일)",
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -3896,7 +3930,8 @@
       "list_text": "영통구보건소 · 2027년 영통구보건소 모자보건사업 기간제 노동자(간호사) 모집 공고 · 계약직 · 경기 · 경력무관 · ~ 12-21 (월)",
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -3994,7 +4029,8 @@
       "list_text": "기흥구보건소 · 2027년 기흥구보건소 예방접종사업 기간제근로자(간호사) 채용공고 · 기간제근로자 · 경기 · 경력무관 · ~ 01-11 (월)",
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -4043,7 +4079,8 @@
       "list_text": "종로구보건소 · 종로구보건소 기간제근로자(임신 사전건강관리 지원사업) 채용공고 · 계약직 · 서울 · 경력무관 · ~ 12-18 (금)",
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -4092,7 +4129,8 @@
       "list_text": "경기도시흥시보건소 · 2027년도시흥시보건소 예방접종실 운영 기간제 근로자 채용 공고 · 기간제근로자 · 경기 · 경력무관 · ~ 01-11 (월)",
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -4141,7 +4179,8 @@
       "list_text": "은평구보건소 · 은평구 AI-IoT기반 어르신 건강관리사업 기간제근로자(간호사) 채용 · 계약직 · 서울 · 경력무관 · ~ 12-21 (월)",
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -4190,7 +4229,8 @@
       "list_text": "성동구고혈압당뇨병등록교육센터 · 성동구 고혈압당뇨병 등록교육센터 간호사 직원 채용공고 · 계약직 · 서울 · 2년 이상 · ~ 12-23 (수)",
       "nurse_fg": "보건소/보건지소",
       "career": "2년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -4239,7 +4279,8 @@
       "list_text": "강동구보건소 · 강동구보건소 감염병대응팀(결핵, 예방접종사업) 기간제근로자 채용 공고 · 계약직 · 서울 · 경력무관 · ~ 12-21 (월)",
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -4288,7 +4329,8 @@
       "list_text": "강북구보건소 · 서울특별시 강북구보건소 아이맘건강센터 기간제근로자 모집 · 계약직 · 서울 · 경력무관 · ~ 01-09 (토)",
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -4337,7 +4379,8 @@
       "list_text": "안중보건지소 · 2027년 평택시 안중보건지소 결핵관리실 기간제근로자(간호사)채용 · 계약직 · 경기 · 경력무관 · ~ 01-07 (목)",
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -4435,7 +4478,8 @@
       "list_text": "광진구보건소 · 2027 서울시 광진구 국가결핵관리사업 기간제근로자(간호사) 채용 · 계약직 · 서울 · 경력무관 · ~ 02-02 (화)",
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -4485,7 +4529,8 @@
       "nurse_fg": "보건소/보건지소",
       "career": "경력무관",
       "source_name": "너스케입",
-      "shortlist": true
+      "shortlist": true,
+      "roundup": true
     },
     "is_target": true,
     "category": "공공",
@@ -4877,7 +4922,8 @@
       "list_text": "KNF새빛어린이집 · KNF새빛어린이집 육아휴직 대체 간호사 채용(27년 2월~28년 5월) · 정규직 · 대전 · 경력무관 · ~ 02-07 (일)",
       "nurse_fg": "학교",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "학교",
@@ -4975,7 +5021,8 @@
       "list_text": "덜위치칼리지서울영국학교 · 영국계 국제학교 간호사/응급구조사 모집(기간제, 파트타임) · 계약직 · 서울 · 1년 이상 · ~ 01-03 (일)",
       "nurse_fg": "학교",
       "career": "1년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "학교",
@@ -5363,7 +5410,8 @@
       "nurse_fg": "협회/재단",
       "career": "3년 이상",
       "source_name": "너스케입",
-      "shortlist": true
+      "shortlist": true,
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -5510,7 +5558,8 @@
       "list_text": "기흥2나노시티삼성어린이집 · [기흥2나노시티삼성어린이집] 간호사(출산 및 육아휴직 대체(계약직)) · 계약직 · 경기 · 경력무관 · ~ 01-04 (월)",
       "nurse_fg": "보건교사",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "학교",
@@ -5701,7 +5750,8 @@
       "list_text": "의료법인 토마스의료재단 윌스기념병원 · [수원윌스기념병원] 감염관리팀 경력간호사 채용 · 정규직 · 경기 · 경력무관",
       "nurse_fg": "감염관리간호사",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -5995,7 +6045,8 @@
       "list_text": "참조은병원(경기광주) · [참조은병원] 감염관리실 간호사 모집 · 정규직 · 경기 · 경력무관 · ~ 02-14 (일)",
       "nurse_fg": "감염관리간호사",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -6044,7 +6095,8 @@
       "list_text": "의료법인 서명의료재단 · 세명종합병원 감염관리간호사 채용 · 정규직 · 경북 · 3년 이상 · ~ 01-14 (목)",
       "nurse_fg": "감염관리간호사",
       "career": "3년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -6289,7 +6341,8 @@
       "list_text": "마스터플러스병원 · * 의정부 마스터플러스병원 \"감염전담 간호사\" 모집 · 정규직 · 경기 · 3년 이상 · ~ 01-07 (목)",
       "nurse_fg": "감염관리간호사",
       "career": "3년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -6632,7 +6685,8 @@
       "list_text": "의료법인 토마스의료재단 윌스기념병원 · [수원윌스기념병원] QI팀, 진료협력팀 간호사 계약직 채용 · 계약직 · 경기 · 경력무관",
       "nurse_fg": "QPS간호사",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -6730,7 +6784,8 @@
       "list_text": "린여성병원 · 린여성병원 QPS실 채용합니다. · 정규직 · 서울 · 경력무관 · ~ 01-05 (화)",
       "nurse_fg": "QPS간호사",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -6828,7 +6883,8 @@
       "list_text": "의료법인 양진의료재단 평택성모병원 · 평택성모병원 적정진료관리실 간호사 채용 · 계약직 · 경기 · 2년 이상 · ~ 02-14 (일)",
       "nurse_fg": "QPS간호사",
       "career": "2년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -7024,7 +7080,8 @@
       "list_text": "누네안과병원 · [누네안과병원] QPS담당 간호사 채용 · 정규직 · 서울 · 1년 이상 · ~ 02-03 (수)",
       "nurse_fg": "QPS간호사",
       "career": "1년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -7073,7 +7130,8 @@
       "list_text": "안산시립 노인전문병원 · [안산시립노인전문병원]환자안전 전담자(QPS) 채용공고 · 정규직 · 경기 · 경력무관 · ~ 01-03 (일)",
       "nurse_fg": "QPS간호사",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -7220,7 +7278,8 @@
       "list_text": "나은병원 · 나은병원 QPS실 / 감염관리실 / CRM 간호사 모집 · 정규직 · 인천 · 3년 이상 · ~ 01-27 (수)",
       "nurse_fg": "QPS간호사",
       "career": "3년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -7318,7 +7377,8 @@
       "list_text": "강남베드로병원 · [강남베드로병원] QPS실 팀장 채용 공고 · 정규직 · 서울 · 3년 이상 · ~ 12-29 (화)",
       "nurse_fg": "QPS간호사",
       "career": "3년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "기타",
@@ -7367,7 +7427,8 @@
       "list_text": "서울송도병원 · CRC 간호사 채용 · 계약직->정규직 전 · 서울 · 1년 이상 · ~ 02-12 (금)",
       "nurse_fg": "연구간호사(CRC)",
       "career": "1년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -7416,7 +7477,8 @@
       "list_text": "충북대학교병원 · [공고]*충북대학교병원 종양내과 연구간호사 모집 공고 (업데이트)* · 과 소속 · 충북 · 경력무관 · ~ 02-09 (화)",
       "nurse_fg": "연구간호사(CRC)",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -7515,7 +7577,8 @@
       "list_text": "분당서울대학교병원 · 분당서울대병원 순환기내과 연구간호사 채용 공고 · 교수님 개인연구원 · 경기 · 경력무관 · ~ 02-10 (수)",
       "nurse_fg": "연구간호사(CRC)",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -7564,7 +7627,8 @@
       "list_text": "가톨릭대학교 성빈센트병원 · : 가톨릭대학교 성빈센트병원 내분비내과 CRC모집 · 계약직 · 경기 · 1년 이상 · ~ 02-10 (수)",
       "nurse_fg": "연구간호사(CRC)",
       "career": "1년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -7615,7 +7679,8 @@
       "career": "경력무관",
       "source_name": "너스케입",
       "apply": "너스케입 온라인 입사지원 (2027.2.9 23시 마감)",
-      "origin_text": "[사용자 PDF 전사] 신촌 세브란스 종양내과 Breast team 연구간호사(신규). 업무: CRC/임상연구 환자관리, 증례기록서 작성 및 SAE보고, 연구자 주도 연구 관리 및 IRB 서류. 모집 0명. 자격: 간호사 면허 소지자, 1년 이상 장기 근무 가능자, Oncology 연구간호사 1년 이상 우대, 2026년도 임상시험 종사자교육 20시간 이수(필수). 학력 대학교(4년). 급여 신규 세전 300만원(수습 3개월 260만원)→2년차 340만원→3년차 370만원, 4대보험 불가. 근무 월~금 9:00~17:00. 복리후생 퇴직금, 진료비 50%, 교육비 지원, 식대/통신비, 명절 상여. 마감 2027.02.09 23시."
+      "origin_text": "[사용자 PDF 전사] 신촌 세브란스 종양내과 Breast team 연구간호사(신규). 업무: CRC/임상연구 환자관리, 증례기록서 작성 및 SAE보고, 연구자 주도 연구 관리 및 IRB 서류. 모집 0명. 자격: 간호사 면허 소지자, 1년 이상 장기 근무 가능자, Oncology 연구간호사 1년 이상 우대, 2026년도 임상시험 종사자교육 20시간 이수(필수). 학력 대학교(4년). 급여 신규 세전 300만원(수습 3개월 260만원)→2년차 340만원→3년차 370만원, 4대보험 불가. 근무 월~금 9:00~17:00. 복리후생 퇴직금, 진료비 50%, 교육비 지원, 식대/통신비, 명절 상여. 마감 2027.02.09 23시.",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -7692,7 +7757,8 @@
       "list_text": "노원을지대학교병원 · 노원을지대학교병원_당뇨센터_CRC 모집(주 4일근무) · 계약직 · 서울 · 2년 이상 · ~ 02-07 (일)",
       "nurse_fg": "연구간호사(CRC)",
       "career": "2년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -7741,7 +7807,8 @@
       "list_text": "재단법인 승일희망재단 승일희망요양병원 · 승일희망요양병원 전문요양병원 시범사업관련 연구간호사 모집공고 · 계약직 · 경기 · 1년 이상 · ~ 02-07 (일)",
       "nurse_fg": "연구간호사(CRC)",
       "career": "1년 이상",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -7790,7 +7857,8 @@
       "list_text": "화순전남대학교병원 · 화순전남대학교병원 혈액내과 -림프종-연구간호사(CRC) 모집합니다. · 계약직 · 전남광주 · 경력무관 · ~ 12-21 (월)",
       "nurse_fg": "연구간호사(CRC)",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -7839,7 +7907,8 @@
       "list_text": "고려대학교의과대학부속구로병원 · [고려대학교 구로병원] 신장내과 CRC 모집 · 계약직 · 서울 · 경력무관 · ~ 01-18 (월)",
       "nurse_fg": "연구간호사(CRC)",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
@@ -7888,7 +7957,8 @@
       "list_text": "학교법인 가톨릭학원 가톨릭대학교 대전성모병원 · 가톨릭의대 대전성모병원 소화기내과 연구간호사 모집 · 계약직 · 대전 · 경력무관 · ~ 12-26 (토)",
       "nurse_fg": "연구간호사(CRC)",
       "career": "경력무관",
-      "source_name": "너스케입"
+      "source_name": "너스케입",
+      "roundup": true
     },
     "is_target": true,
     "category": "연구",
