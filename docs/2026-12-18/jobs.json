@@ -3295,7 +3295,8 @@
    "list_text": "캠프앤에듀 · 2027 겨울방학캠프 보건교사 (간호사) · 아르바이트 · 경기 · 1년 이상 · ~ 12-20 (일)",
    "nurse_fg": "일반기업",
    "career": "1년 이상",
-   "source_name": "너스케입"
+   "source_name": "너스케입",
+   "roundup": true
   },
   "is_target": true,
   "category": "학교",
@@ -3444,7 +3445,8 @@
    "list_text": "청심국제중고등학교 · 청심영어캠프에서 함께할 보건교사(간호사)를 모집합니다. · 계약직 · 경기 · 1년 이상 · ~ 01-10 (일)",
    "nurse_fg": "학교",
    "career": "1년 이상",
-   "source_name": "너스케입"
+   "source_name": "너스케입",
+   "roundup": true
   },
   "is_target": true,
   "category": "학교",
