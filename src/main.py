@@ -110,7 +110,9 @@ def open_targets(day: str, today_targets: list[Job]) -> list[Job]:
     out, keys = [], set()
     closed = closed_keys()
     for j in today_targets + [j for f in sorted((DATA / "jobs").glob("*.json"), reverse=True) for j in read_jobs(f)]:
-        if not j.is_target or j.key in keys or j.key in closed or (j.deadline and j.deadline < day) or is_headhunt(j) or nurscape_only(j):
+        # 찾기 용도 사이트 공고도 총정리엔 주소만 넣는다 (사용자 12/17: 원문 못 찾으면 기관·직무·마감 + 링크만)
+        if not j.is_target or j.key in keys or j.key in closed or (j.deadline and j.deadline < day) or is_headhunt(j) \
+                or "nursevillage.com" in (j.url or ""):   # 요약 사이트 주소는 링크로도 쓰지 않음
             continue
         keys.add(j.key)
         out.append(j)
@@ -157,7 +159,7 @@ def dedupe_jobs(jobs: list[Job]) -> list[Job]:
     """같은 공고가 여러 출처·여러 날에 수집된 것을 하나로 (블로그 글로 쓴 것 → 공식 출처 → 원문 링크 있는 것 우선)."""
     posted = load_posted()
     rank = lambda j: (0 if (j.blog_pick or j.key in posted) else 1, SOURCE_RANK.get(j.source, 2),
-                      1 if "nursevillage.com" in (j.url or "") else 0, "~" if not j.deadline else "".join(chr(200 - ord(c)) for c in j.deadline))
+                      1 if any(d in (j.url or "") for d in DISCOVERY_ONLY) else 0, "~" if not j.deadline else "".join(chr(200 - ord(c)) for c in j.deadline))
     out: list[Job] = []
     for j in sorted(jobs, key=rank):
         if any(_same_posting(j, k) for k in out):
@@ -324,7 +326,7 @@ def build(path: Path, day: str, archive: bool = True) -> None:
     if errors:
         sys.exit("분류가 덜 끝났습니다:\n" + "\n".join(errors[:20]))
     jobs = read_jobs(path)
-    targets = [j for j in jobs if j.is_target and not nurscape_only(j)]
+    targets = [j for j in jobs if j.is_target]   # 찾기 용도 사이트 공고는 글로는 못 고르고(check) 총정리엔 주소만
     order = list(CATEGORIES)
     targets.sort(key=lambda j: (order.index(j.category), j.deadline or "9999"))
     print(f"탈임상 {len(targets)}건 / 전체 {len(jobs)}건: "

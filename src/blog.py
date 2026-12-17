@@ -498,7 +498,8 @@ def summary_html(jobs: list[Job], today: date) -> str:
             ncell = f'<a href="{_e(_post_url(same, posted) or _blog_search(_org(j)))}">📝</a>' if has_post else "-"
             loc = (j.location or "").replace(",", "·")
             sub = " · ".join(x for x in (_e(role), _e(loc), kcell) if x)
-            out.append(f'<tr><td {mid}>{dcell}</td><td>{new}<b><a href="{_e(_link(j))}">{_e(_org(j))}</a></b><br>'
+            login = ' <span style="color:#868e96">(로그인 필요)</span>' if "nurscape.net" in _link(j) else ""
+            out.append(f'<tr><td {mid}>{dcell}</td><td>{new}<b><a href="{_e(_link(j))}">{_e(_org(j))}</a></b>{login}<br>'
                        f'<span style="color:#495057">{sub}</span></td><td {mid}>{ncell}</td></tr>')
         out.append("</table><p>&nbsp;</p>")
     out.append("<p>📝 정리글에는 급여·자격요건·전형 절차·근무시간을 공고별로 자세히 정리해 두었습니다.</p>")
