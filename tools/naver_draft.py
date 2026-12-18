@@ -40,7 +40,7 @@ from pathlib import Path
 #   09:00 총정리 → 공고 글 10·12·14·16·18·20시(많은 날은 21·19·13·17시… 추가) → 가이드: 실무/직장생활 11:00, 자격증/시험 15:00,
 #   취업준비·직무알아보기는 그날 마지막 공고 글 다음 시각
 AUTO_PUBLISH = os.environ.get("NAVER_AUTO_PUBLISH", "1") == "1"
-GUIDE_SLOT_HOUR = {"실무/직장생활": 11, "자격증/시험": 15}   # 그 밖(취업준비·직무알아보기)은 그날 맨 마지막
+GUIDE_SLOT_HOUR = {"실무/직장생활": 11, "지원금": 12, "자격증/시험": 15}   # 지원금: 월요일 점심 (12/18)   # 그 밖(취업준비·직무알아보기)은 그날 맨 마지막
 # 진행 중 공고 총정리 글은 기본으로 다음 날 09:00 예약 발행 (끄려면 NAVER_AUTO_PUBLISH_SUMMARY=0)
 AUTO_PUBLISH_SUMMARY = os.environ.get("NAVER_AUTO_PUBLISH_SUMMARY", "1") == "1"
 # 예약 발행 시각 (기본 09:00). 실행할 때 --time 08:30 으로 바꾸거나 환경변수 NAVER_PUBLISH_TIME.

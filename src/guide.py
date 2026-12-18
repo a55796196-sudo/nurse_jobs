@@ -32,6 +32,8 @@ def time_slot(g: dict) -> str:
     """노트북 예약 발행 시각을 정하는 글 종류 (사용자 요청 12/6):
     실무/직장생활 11시 · 자격증/시험 15시 · 취업준비·직무알아보기는 그날 마지막."""
     series = g.get("series") or ""
+    if series == "이번 주 지원금":   # 월요일 점심 12시 (사용자 12/18)
+        return "지원금"
     if series in ("자격증 가이드", "2027 시험 일정"):
         return "자격증/시험"
     if series == "실무 스킬":
@@ -44,7 +46,8 @@ def time_slot(g: dict) -> str:
 def blog_category(g: dict) -> str:
     """네이버 블로그 카테고리 (사용자 블로그 카테고리 개편 12/6: 실무/직장생활·자격증/시험·취업준비·직무알아보기).
     노트북 프로그램은 '>' 뒤 이름으로 고른다."""
-    return f"탈임상 가이드 > {time_slot(g)}"
+    slot = time_slot(g)
+    return f"탈임상 가이드 > {'실무/직장생활' if slot == '지원금' else slot}"
 
 
 BASE_TAGS = ["탈임상", "탈임상간호사", "간호사이직", "간호사취업"]
