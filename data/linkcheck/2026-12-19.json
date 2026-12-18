@@ -1,0 +1,35 @@
+{
+ "글1 대구 달성군": {
+  "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=402633",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글2 시믹코리아": {
+  "url": "https://www.jobplanet.co.kr/companies/70442/landing/%EC%8B%9C%EB%AF%B9%EC%BD%94%EB%A6%AC%EC%95%84",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ },
+ "글3 엠케이이앤씨": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K172112612160010&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+  "ok": true,
+  "status": 200,
+  "hit": "3/3",
+  "why": ""
+ },
+ "글4 발카코리아": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55879349",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글5 드림씨아이에스": {
+  "url": "https://dreamcis.ninehire.site/job_posting/YcTyLQcW",
+  "ok": true,
+  "status": 200,
+  "hit": "10/10",
+  "why": ""
+ }
+}
