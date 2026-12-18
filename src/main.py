@@ -256,6 +256,14 @@ def collect() -> Path | None:
         print(f"채용 사이트에서 추가 발견 {len(extra_jobs)}건")
     except Exception as e:  # 사이트 읽기 실패해도 수집은 계속
         print(f"[sites] 전체 실패: {e}")
+    # 병원·공공의료기관 자체 채용 사이트를 매일 직접 훑기 (모음 사이트 대신 원 게시처, 12/18 추가)
+    try:
+        from .sources import hospitals
+        hosp_jobs = hospitals.fetch(seen=set(seen), known_titles=[j.title for j in new_jobs], today=today)
+        new_jobs += hosp_jobs
+        print(f"병원 채용 사이트에서 {len(hosp_jobs)}건")
+    except Exception as e:  # noqa: BLE001
+        print(f"[hospitals] 전체 실패: {e}")
 
     for j in new_jobs:
         seen[j.key] = today
