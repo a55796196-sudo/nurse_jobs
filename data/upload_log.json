@@ -1,5 +1,45 @@
 [
  {
+  "key": "ig:2026-12-18/feed-02",
+  "at": "2026-12-18T09:51+09:00",
+  "channel": "인스타",
+  "kind": "피드·공고 카드뉴스",
+  "title": "넥슨어린이재활병원 CRC",
+  "link": "https://www.instagram.com/p/DhEgeYVh9AZ/"
+ },
+ {
+  "key": "ig:2026-12-18/story-02",
+  "at": "2026-12-18T09:45+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "넥슨어린이재활병원 CRC",
+  "link": "https://www.instagram.com/stories/live_in_fact/4054505240006101569"
+ },
+ {
+  "key": "ig:2026-12-18/story-01",
+  "at": "2026-12-18T09:42+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "강남구치매안심센터 간호사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4054503974232240333"
+ },
+ {
+  "key": "ig:2026-12-18/remind-01",
+  "at": "2026-12-18T09:40+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-18 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4054502872548041854"
+ },
+ {
+  "key": "blog:224520988826",
+  "at": "2026-12-18T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[12/18] 탈임상 간호사 채용공고 총정리 (진행 중 190건)",
+  "link": "https://blog.naver.com/live_in_fact/224520988826"
+ },
+ {
   "key": "blog:224519566429",
   "at": "2026-12-17T19:00+09:00",
   "channel": "블로그",
