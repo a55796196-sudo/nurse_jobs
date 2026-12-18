@@ -390,6 +390,23 @@ def _closing(g: dict, total: int) -> Image.Image:
 
 def thumb(g: dict) -> Image.Image:
     """블로그 썸네일: 표지와 같은 포스터형 정사각형. 블로그 바탕(연노랑)에서 경계가 보이게 옅은 베이지 테두리."""
+    if is_quiet(g):   # 정보 공유만 하는 글: 흰 바탕에 글자만 (사용자 12/18 '더 수수하게')
+        img = Image.new("RGB", (W, 1080), "#FFFFFF")
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 0, W - 1, 1079), outline="#E5E5E5", width=4)
+        lines = [x for x in (g.get("cover") or [g["title"]]) if x]
+        f, fs = font(64, "SemiBold"), font(32, "Regular")
+        lh = 92
+        y = (1080 - lh * len(lines)) // 2 - 30
+        for ln in lines:
+            w = d.textlength(ln, font=f)
+            d.text(((W - w) / 2, y), ln, font=f, fill="#333333")
+            y += lh
+        sub = g.get("subtitle") or ""
+        if sub:
+            w = d.textlength(sub, font=fs)
+            d.text(((W - w) / 2, y + 30), sub, font=fs, fill="#888888")
+        return img
     img = _cover(g, 0, h=1080)
     ImageDraw.Draw(img).rectangle((0, 0, W - 1, 1079), outline="#E6DCC2", width=14)
     return img
