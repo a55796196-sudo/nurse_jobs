@@ -43,6 +43,13 @@ def time_slot(g: dict) -> str:
     return "직무알아보기"
 
 
+QUIET_SERIES = ("이번 주 지원금",)   # 정보 공유만: 블로그 본문 카드 이미지 없이 글만, 인스타 게시 안 함 (사용자 12/18)
+
+
+def is_quiet(g: dict) -> bool:
+    return (g.get("series") or "") in QUIET_SERIES
+
+
 def blog_category(g: dict) -> str:
     """네이버 블로그 카테고리 (사용자 블로그 카테고리 개편 12/6: 실무/직장생활·자격증/시험·취업준비·직무알아보기).
     노트북 프로그램은 '>' 뒤 이름으로 고른다."""
@@ -135,7 +142,7 @@ def post_html(g: dict, day: str = "") -> str:
     """네이버 블로그용 본문. 가운데 정렬 · 짧은 줄 · 인용구 소제목 · 구분선 · 카드 이미지 사이사이."""
     import time as _t
     ver = int(_t.time())   # 다시 만들 때마다 주소가 바뀌어 예전 이미지(캐시)가 붙여넣어지지 않게
-    img = (lambda n: f'<p {C}><img src="{PAGES}/guides/{day}/card-{n:02d}.jpg?v={ver}" width="540" alt="카드 {n}"></p>') if day else (lambda n: "")
+    img = (lambda n: f'<p {C}><img src="{PAGES}/guides/{day}/card-{n:02d}.jpg?v={ver}" width="540" alt="카드 {n}"></p>') if day and not is_quiet(g) else (lambda n: "")
     out = [img(0), _gap(), _br(g["intro"]), _gap(), "<hr>"]
     for n, s in enumerate(g["sections"], 1):
         out.append(f'<blockquote {C}><p {C}><b>{_e(s["heading"])}</b></p></blockquote>')

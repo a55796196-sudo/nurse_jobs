@@ -145,6 +145,12 @@ def _guide_posts(day: str) -> list[dict]:
     imgs = sorted(d.glob("card-*.jpg"))
     if not imgs:
         return []
+    try:   # '이번 주 지원금'처럼 블로그에서 정보 공유만 하는 글은 인스타에 올리지 않음 (사용자 12/18)
+        from .guide import is_quiet
+        if is_quiet(json.loads((d / "guide.json").read_text(encoding="utf-8"))):
+            return []
+    except (OSError, ValueError):
+        pass
     cap = (d / "caption.txt").read_text(encoding="utf-8") if (d / "caption.txt").exists() else ""
     return [{"id": f"guides/{day}", "images": imgs, "caption": cap}]
 
