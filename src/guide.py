@@ -406,6 +406,12 @@ def thumb(g: dict) -> Image.Image:
         if sub:
             w = d.textlength(sub, font=fs)
             d.text(((W - w) / 2, y + 30), sub, font=fs, fill="#888888")
+            y += 30 + 50
+        ag = " · ".join(g.get("agencies") or [])   # 주관 기관 이름만 작게 (사진·로고 대신, 사용자 12/18)
+        if ag:
+            fa = font(26, "Regular")
+            w = d.textlength(ag, font=fa)
+            d.text(((W - w) / 2, y + 20), ag, font=fa, fill="#AAAAAA")
         return img
     img = _cover(g, 0, h=1080)
     ImageDraw.Draw(img).rectangle((0, 0, W - 1, 1079), outline="#E6DCC2", width=14)
