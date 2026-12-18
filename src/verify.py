@@ -21,6 +21,8 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 # 본문 위쪽(제목 근처)에 나오는 마감 안내만 — 페이지 아래 안내문의 '마감된 채용정보' 같은 문구는 제외
 CLOSED_TOP = re.compile(r"(접수|모집|채용)\s*(가\s*)?(마감|종료)(되었|된\s*공고|됨)|마감된\s*공고입니다|삭제된\s*(게시물|공고)|존재하지\s*않는\s*(공고|게시물|페이지)|찾을\s*수\s*없는\s*(공고|페이지)")
 STALE_DAYS = 30
+# GitHub 서버에서 접속이 막힌 사이트 (열어 봐야 오류만 남)
+NO_OPEN = ("saramin.co.kr", "jobkorea.co.kr", "wanted.co.kr")
 
 
 def load() -> dict:
@@ -36,7 +38,7 @@ def _title_words(title: str) -> list[str]:
 
 def check(day: str) -> dict:
     from playwright.sync_api import sync_playwright
-    from .main import load_seen, open_targets
+    from .main import DISCOVERY_ONLY, load_seen, open_targets
     jobs = open_targets(day, [])
     seen = load_seen()
     closed = load()
@@ -101,6 +103,20 @@ def check(day: str) -> dict:
                             if strikes[j.key] >= 2:
                                 why = f"{j.source} 상세가 {strikes[j.key]}번 연속 열리지 않음 (상태 {r.status if r else '-'}) — 내려간 공고로 봄"
                             print(f"[verify] 확인 불가 {j.key} {j.org} (상태 {r.status if r else '-'}, 제목 {'있음' if has_title else '없음'}) 화면: {txt[:120]}")
+                elif (j.url or "").startswith("http") and not any(d in j.url for d in DISCOVERY_ONLY + NO_OPEN):
+                    # 기관 홈페이지·나라일터·교육청 등 원문 주소 (사용자 12/18: 고용24 말고도 마감 확인)
+                    # 확실한 근거(없는 공고·마감 안내)가 있을 때만 뺀다. 열리지 않거나 애매하면 마감일 기준 유지
+                    dialogs.clear()
+                    page.goto("about:blank")
+                    r = page.goto(j.url, wait_until="domcontentloaded", timeout=45000)
+                    page.wait_for_timeout(2500)
+                    txt = " ".join(page.inner_text("body").split())
+                    if r and r.status in (404, 410):
+                        why = f"원문 {r.status} (공고 없음)"
+                    elif any(re.search(r"없는|삭제|존재하지", m) for m in dialogs):
+                        why = f"원문 안내창: {dialogs[0][:60]}"
+                    elif CLOSED_TOP.search(txt[:3000]) and sum(w in txt for w in _title_words(j.title)) >= 1:   # 목록 화면의 다른 공고 '마감' 표시 오판 방지
+                        why = f"원문: '{CLOSED_TOP.search(txt[:3000]).group(0)}'"
             except Exception as e:  # noqa: BLE001
                 print(f"[verify] 확인 실패 {j.key}: {str(e)[:80]}")
                 page.close()
