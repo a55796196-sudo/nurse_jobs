@@ -1,0 +1,44 @@
+{
+ "글1 원주세브란스기독병원": {
+  "url": "https://ywmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275585",
+  "ok": true,
+  "status": 200,
+  "hit": "6/6",
+  "why": ""
+ },
+ "글2 고려대학교 안산병원": {
+  "url": "https://kumc.recruiter.co.kr/career/jobs/137934",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글3 경기도의료원 포천병원": {
+  "url": "https://medical.recruiter.co.kr/career/jobs/137830",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글4 서울후암초등학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116739",
+  "ok": true,
+  "status": 200,
+  "hit": "6/7",
+  "why": ""
+ },
+ "글5 국민건강보험공단 일산병원": {
+  "url": "https://nhimc.recruiter.co.kr/career/jobs/137082",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글6 제이인츠바이오": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55881743&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ }
+}
