@@ -474,12 +474,12 @@
  {
   "source": "work24",
   "source_id": "55881743",
-  "title": "[제이인츠바이오] 임상팀 CRA·Sr. CRA 경력사원 모집",
+  "title": "[제이인츠바이오] 임상팀 CRA·Sr. CRA 경력사원 모집 (정규직)",
   "org": "제이인츠바이오",
-  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55881743&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+  "url": "http://saram.in/s/cbgHdPV1dF",
   "deadline": "2027-01-17",
   "location": "서울 성동구",
-  "employment_type": "경력직",
+  "employment_type": "정규직 (수습 6개월)",
   "raw_text": "[[제이인츠바이오] 임상팀 CRA , Sr. CRA 경력사원 모집 (주)제이인츠바이오 [[제이인츠바이오] 임상팀 CRA , Sr. CRA 경력사원 모집 해제됨 요약보기 회사내규에 따름 경력2년 대졸(4년) 서울 성동구 D-29 마감일 : 2027-01-17 등록일 : 2026-12-18 ",
   "start_date": "2026-12-18",
   "extra": {
@@ -487,9 +487,10 @@
    "site_text": "",
    "detail_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55881743&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
    "origin_url": null,
-   "origin_text": "",
+   "origin_text": "[사용자 캡처 전사] 제이인츠바이오 임상팀 CRA·Sr.CRA 경력사원, 정규직(수습 6개월), 경력 2년↑, 대졸(4년) 이상(예정자 가능), 급여 면접 후 결정, 서울 성동구, 우대 간호학·임상병리학. 임상개발 CRA 2명. 주요업무 Clinical Trial Management & Site Operations, Clinical Development & Project Support, Regulatory & IRB Management(IND·식약처, IRB, 실시기관 계약 및 연구비 관리), Clinical Collaboration & Oncology Development. 근무지 서울 성동구 아차산로17길 49 생각공장데시앙플렉스 312호. 접수 2026-12-18 19시~2027-01-17 24시, 자유양식 이력서, 사람인 입사지원, 서류→1차면접→2차면접→최종합격.",
    "search_kw": "CRA",
-   "source_name": "고용24"
+   "source_name": "고용24",
+   "apply": "사람인 입사지원 — 자유양식 이력서"
   },
   "is_target": true,
   "category": "연구",
@@ -502,36 +503,45 @@
   "tags": [
    "제이인츠바이오",
    "CRA채용",
-   "임상팀",
-   "바이오",
+   "항암제임상",
+   "바이오기업",
    "성동구"
   ],
   "blog_pick": true,
   "qualifications": [
    "경력 2년 이상",
-   "대졸(4년)"
+   "대학교 졸업(4년) 이상, 졸업 예정자 지원 가능"
   ],
-  "preferred": [],
-  "process": null,
-  "headcount": null,
+  "preferred": [
+   "전공: 간호학, 임상병리학"
+  ],
+  "process": "서류전형 → 1차 면접 → 2차 면접 → 최종 합격",
+  "headcount": "2명",
   "blog_comment": null,
-  "ig_tip": "CRA 경력 2년 이상이 바이오 회사 임상팀으로 옮기기 좋은 자리입니다. 세부 자격과 급여는 회사 공고에서 확인해야 합니다.",
+  "ig_tip": "CRA 경력 2년 이상이 바이오 회사에서 항암제 임상개발 전 과정을 경험할 수 있는 정규직 자리입니다. 수습이 6개월이고, 업무에 실시기관 계약·연구비 관리도 포함됩니다.",
   "department": null,
   "salary": null,
   "work_hours": null,
   "benefits": [],
   "faq": [],
-  "intro": "서울 성동구 바이오 기업 제이인츠바이오가 임상팀 CRA와 Sr. CRA를 뽑습니다.\n경력 2년 이상이면 지원할 수 있어, CRO에서 쌓은 모니터링 경력을 제약·바이오 회사 쪽으로 옮기기 좋습니다.\n마감은 2027년 1월 17일입니다.",
+  "intro": "항암제 개발 바이오 기업 제이인츠바이오가 임상개발 CRA를 정규직으로 2명 뽑습니다.\n모니터링뿐 아니라 IRB·식약처 대응, 연구자 미팅까지 임상개발 전 과정을 다루는 자리입니다.\n간호학 전공자를 우대하고, 마감은 2027년 1월 17일입니다.",
   "salary_detail": [
-   "회사 내규에 따름"
+   "면접 후 결정"
   ],
   "duties": [
-   "임상팀 CRA·Sr. CRA 업무"
+   "국내외 임상시험 프로젝트 계획·실행·운영 관리",
+   "실시기관(Site) 선정·개시·모니터링·종료 등 Site Management",
+   "CRO·연구기관 관리, 임상시험 진행 현황과 품질 관리",
+   "임상시험 관련 문서 개발·검토 (Protocol 검토 등), 예산 수립·집행 관리",
+   "IND 제출 등 식약처 등 규제기관 대응, IRB 제출·승인 절차 관리",
+   "실시기관 계약 및 연구비 관리, 필수 문서·규제 요건 준수 관리",
+   "연구자 미팅·자문위원회 기획·운영, KOL 협업",
+   "항암제 임상시험 수행 및 임상개발 기반 구축"
   ],
   "contract_period": null,
-  "address": null,
-  "deadline_time": null,
-  "education": "대졸(4년)"
+  "address": "서울 성동구 아차산로17길 49 생각공장데시앙플렉스 312호",
+  "deadline_time": "23:59",
+  "education": "대학교 졸업(4년) 이상, 졸업 예정자 가능"
  },
  {
   "source": "nurscape",
