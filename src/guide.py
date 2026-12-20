@@ -149,6 +149,11 @@ def post_html(g: dict, day: str = "") -> str:
         out.append(img(n))
         for p in s.get("paragraphs") or []:
             out += [_br(p), _gap()]
+        if s.get("prompt"):   # 복사해서 쓰는 프롬프트: 왼쪽 정렬 블록 (사용자 12/20)
+            L = 'style="text-align:left"'
+            out += [f"<p {C}><b>📋 복사해서 쓰는 프롬프트</b></p>",
+                    f"<p {L}>" + "<br>".join(_e(x) if x.strip() else "&nbsp;" for x in s["prompt"].split("\n")) + "</p>", _gap()]
+            out += [_br(p) for p in s.get("after") or []] + ([_gap()] if s.get("after") else [])
         if s.get("bullets"):
             out += [f"<p {C}>" + "<br>".join("✔️ " + _e(b) for b in s["bullets"]) + "</p>", _gap()]
         if s.get("tip"):
