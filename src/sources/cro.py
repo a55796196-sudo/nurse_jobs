@@ -21,10 +21,7 @@ from ..models import Job
 # (tenant, wd 번호, site, 회사명)
 COMPANIES = [
     ("syneoshealth", "wd12", "Syneos_Health_External_Site", "Syneos Health"),
-    ("iqvia", "wd1", "IQVIA", "IQVIA"),
-    ("fortrea", "wd1", "Fortrea", "Fortrea"),
-    ("icon", "wd3", "broadbean_external", "ICON"),
-    ("parexel", "wd1", "Parexel_External_Careers", "Parexel"),
+    # IQVIA·Fortrea·ICON·Parexel 은 자동 요청에 429(요청 제한)로 응답해 넣지 않음 (12/21 확인). 우회하지 않는다.
 ]
 KOREA = re.compile(r"Korea|KOR\b|KOR-|Seoul", re.I)
 WANT = re.compile(r"CRA|Clinical Research|Clinical Trial|CTA|CTM|Study Start|Start[- ]?up|Site|Monitor|"
