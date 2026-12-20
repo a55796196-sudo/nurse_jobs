@@ -1,0 +1,26 @@
+{
+ "글1 삼호개발": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55654148",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글2 고려대학교 구로병원": {
+  "url": "https://kumc.recruiter.co.kr/career/jobs/137876",
+  "ok": true,
+  "status": 200,
+  "hit": "9/9",
+  "why": ""
+ },
+ "글3 KCC건설": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55704876",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글4 에스에프에이": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55808274&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+  "ok": true,
+  "status": 200,
+  "hit": "6/6",
+  "why": ""
+ }
+}
