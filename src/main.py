@@ -124,7 +124,7 @@ def open_targets(day: str, today_targets: list[Job]) -> list[Job]:
 
 ROLE_WORDS = ("보험심사", "심사", "보건관리", "산업간호", "CRC", "CRA", "연구", "감염관리", "환자안전", "QPS", "교육전담",
               "보건교사", "보건", "예방접종", "결핵", "방문", "모자보건", "치매", "간호")
-SOURCE_RANK = {"alio": 0, "gojobs": 0, "sen": 0, "goe": 0, "site": 0, "manual": 0, "kaohn": 1, "work24": 2, "incruit": 2, "navercafe": 2, "nursevillage": 3, "nurscape": 3}
+SOURCE_RANK = {"alio": 0, "gojobs": 0, "sen": 0, "goe": 0, "site": 0, "manual": 0, "kaohn": 1, "work24": 2, "incruit": 2, "navercafe": 2, "nursevillage": 3, "nurscape": 3, "cro": 1}
 
 
 def _core_org(o: str) -> str:
@@ -264,6 +264,14 @@ def collect() -> Path | None:
         print(f"병원 채용 사이트에서 {len(hosp_jobs)}건")
     except Exception as e:  # noqa: BLE001
         print(f"[hospitals] 전체 실패: {e}")
+    # CRO·제약사 공식 채용 페이지(Workday)에서 한국 근무 임상 직무 (카페 대신 원 게시처, 12/21 추가)
+    try:
+        from .sources import cro
+        cro_jobs = cro.fetch(seen=set(seen))
+        new_jobs += cro_jobs
+        print(f"CRO 채용 페이지에서 {len(cro_jobs)}건")
+    except Exception as e:  # noqa: BLE001
+        print(f"[cro] 전체 실패: {e}")
 
     for j in new_jobs:
         seen[j.key] = today
