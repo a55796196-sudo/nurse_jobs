@@ -1,10 +1,8 @@
 {
  "reviewed_at": "2026-12-20T23:23+09:00",
  "remaining_issues": [
-  "글1 삼호개발: 원문에 있는데 비어 있음 → 근무시간",
   "글1 삼호개발: 마감 시각 23:59이 원문에서 안 보임 — 확인",
   "글2 고려대학교 구로병원: 마감 시각 23:59이 원문에서 안 보임 — 확인",
-  "글3 KCC건설: 원문에 있는데 비어 있음 → 근무시간",
   "글3 KCC건설: 마감 시각 23:59이 원문에서 안 보임 — 확인",
   "글4 에스에프에이: 마감 시각 23:59이 원문에서 안 보임 — 확인",
   "링크 확인 실패 글1 삼호개발: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?",
