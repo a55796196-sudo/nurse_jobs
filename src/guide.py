@@ -423,15 +423,66 @@ def thumb(g: dict) -> Image.Image:
     return img
 
 
+def _prompt_card(s: dict, idx: int, total: int) -> Image.Image:
+    """섹션 prompt 전문 카드 (인스타 저장용, 사용자 12/20). [머리말] 줄은 색으로 구분."""
+    img = Image.new("RGB", (W, H), G_BG)
+    box = (80, 130, W - 80, H - 150)
+    d = _paper(img, box)
+    x0, y0, x1, y1 = box
+    X = x0 + 60
+    d.text((X, y0 + 70), "PROMPT", font=font(34, "ExtraBold"), fill=G_PT)
+    d.text((x1 - 50, y0 + 70), "복사해서 쓰기", font=font(30, "SemiBold"), fill=G_SUB, anchor="ra")
+    ft = font(64, "Title")
+    y = y0 + 120
+    _hl(d, X, y, _t(s.get("card_title") or s["heading"]), ft, 64)
+    top, maxw = y + 110, x1 - X - 50
+    src = s["prompt"].split("\n")
+    for size in (34, 32, 30, 28, 26, 24, 22):
+        fr, fb = font(size, "Medium"), font(size, "Bold")
+        LH = int(size * 1.45)
+        rows = []
+        for ln in src:
+            if not ln.strip():
+                rows.append(("gap", ""))
+                continue
+            head = bool(re.match(r"^\[[^\]]+\]$", ln.strip()))
+            for w in wrap(d, ln, fb if head else fr, maxw, 4):
+                rows.append(("head" if head else "txt", w))
+        hgt = sum(LH // 2 if k == "gap" else LH for k, _ in rows)
+        if top + hgt <= y1 - 40:
+            break
+    yy = top
+    for k, t in rows:
+        if k == "gap":
+            yy += LH // 2
+            continue
+        d.text((X, yy), t, font=fb if k == "head" else fr, fill=G_PT if k == "head" else "#2A2A2A")
+        yy += LH
+    _foot(d, idx, total)
+    return img
+
+
+IG_MAX = 10   # 인스타 캐러셀 최대 장수
+
+
 def render(g: dict, out: Path) -> list[Path]:
     secs = g["sections"]
-    total = len(secs) + 2
-    imgs = [_cover(g, total)] + [_section(g, s, n, n + 1, total) for n, s in enumerate(secs, 1)] + [_closing(g, total)]
+    room = IG_MAX - (len(secs) + 2)
+    pr = [n for n, s in enumerate(secs, 1) if s.get("prompt")][:max(0, room)]   # 프롬프트 카드: 해당 섹션 바로 뒤
+    total = len(secs) + 2 + len(pr)
+    order = [("00", "cover", None)]
+    for n, s in enumerate(secs, 1):
+        order.append((f"{n:02d}", "sec", (n, s)))
+        if n in pr:
+            order.append((f"{n:02d}p", "prompt", s))
+    order.append((f"{len(secs) + 1:02d}", "closing", None))
     for old in out.glob("card-*.jpg"):  # 섹션이 줄었을 때 예전 장이 남아 함께 올라가지 않도록
         old.unlink()
     paths = []
-    for i, im in enumerate(imgs):
-        p = out / f"card-{i:02d}.jpg"
+    for idx, (name, kind, arg) in enumerate(order, 1):
+        im = (_cover(g, total) if kind == "cover" else _section(g, arg[1], arg[0], idx, total) if kind == "sec"
+              else _prompt_card(arg, idx, total) if kind == "prompt" else _closing(g, total))
+        p = out / f"card-{name}.jpg"   # 블로그 본문은 card-NN 번호를 씀, 프롬프트 카드(card-NNp)는 인스타용
         im.save(p, quality=93)
         paths.append(p)
     return paths
