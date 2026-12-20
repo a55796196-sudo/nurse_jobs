@@ -1,0 +1,16 @@
+name: 출처 후보 확인
+
+# 새 채용 출처 후보(병원·공공기관 recruiter.co.kr, CRO Workday)가 열리는지 확인만 함 (수집·커밋 없음)
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - run: python -m src.sources.probe
