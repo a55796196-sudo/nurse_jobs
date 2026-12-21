@@ -1,5 +1,61 @@
 [
  {
+  "key": "ig:2026-12-21/roundup",
+  "at": "2026-12-21T11:27+09:00",
+  "channel": "인스타",
+  "kind": "피드·총정리",
+  "title": "📋 12/21 기준 탈임상 간호사 채용공고 184건",
+  "link": "https://www.instagram.com/p/DhMZ28vBzt3/"
+ },
+ {
+  "key": "ig:2026-12-21/story-01",
+  "at": "2026-12-21T11:18+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "삼호개발 보건관리자",
+  "link": "https://www.instagram.com/stories/live_in_fact/4056726320544368558"
+ },
+ {
+  "key": "ig:2026-12-21/remind-02",
+  "at": "2026-12-21T11:16+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-21 내일 마감 알림 02",
+  "link": "https://www.instagram.com/stories/live_in_fact/4056725374737196541"
+ },
+ {
+  "key": "ig:2026-12-21/remind-01",
+  "at": "2026-12-21T11:13+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-21 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4056723757287650234"
+ },
+ {
+  "key": "blog:224524396229",
+  "at": "2026-12-21T10:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건관리자)",
+  "title": "[서울] 삼호개발 보건관리자(간호사) 계약직 채용 (~12/24)",
+  "link": "https://blog.naver.com/live_in_fact/224524396229"
+ },
+ {
+  "key": "blog:224524663853",
+  "at": "2026-12-21T09:26+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[서울] 고려대학교 구로병원 호흡기내과 결핵관리실 간호사 계약직 채용 (~12/27)",
+  "link": "https://blog.naver.com/live_in_fact/224524663853"
+ },
+ {
+  "key": "blog:224524401897",
+  "at": "2026-12-21T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[12/21] 탈임상 간호사 채용공고 총정리 (진행 중 184건)",
+  "link": "https://blog.naver.com/live_in_fact/224524401897"
+ },
+ {
   "key": "ig:2026-12-20/story-06",
   "at": "2026-12-20T22:27+09:00",
   "channel": "인스타",
