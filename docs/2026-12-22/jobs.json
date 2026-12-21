@@ -68,7 +68,7 @@
   ],
   "contract_period": "2027.02.01~2028.03.31 (출산·육아휴직 대체 14개월)",
   "address": "부산광역시 사상구 대동로 303 부산디지털밸리아파트형공장 1층 부산근로자건강센터",
-  "deadline_time": "24:00",
+  "deadline_time": null,
   "education": "대학졸업(2,3년) 이상"
  },
  {
@@ -123,12 +123,8 @@
   "benefits": [],
   "faq": [],
   "intro": "인천 남동구 에몬스가구 인사총무팀에서 보건관리자를 뽑습니다.\n중견 제조기업 사내 보건관리자 자리로, 경력 2년 이상이면 지원할 수 있습니다.",
-  "salary_detail": [
-   "회사 내규에 따름"
-  ],
-  "duties": [
-   "사내 보건관리자 업무 (인사총무팀 소속)"
-  ],
+  "salary_detail": [],
+  "duties": [],
   "contract_period": null,
   "address": null,
   "deadline_time": null,
@@ -141,7 +137,7 @@
   "org": "김포근로자건강센터",
   "url": "https://www.kaohn.or.kr/board/bbs81_1/1229",
   "deadline": "2027-02-28",
-  "location": null,
+  "location": "경기 김포시",
   "employment_type": "계약직",
   "raw_text": "김포근로자건강센터(분소) 간호사 모집 모집부문 김포근로자건강센터(분소) 간호사 모집 작성자 강다인 날짜 2026-12-21 지원자격 및 우대사항 간호사, 운전면허 필수 담당업무 뇌심혈관 질환 예방 상담, 건강진단 사후관리, 사업장 보건 관리, 근로자 안전보건 교육, 행정업무 등 근무조건 근무요일 및 시간 주5일, 40시간, 월~금 09:00 ~ 18:00 (주말, 공휴일 휴무 / 센터 프로그램 운영에 따라 변경가능 ) 근무지 [분소] 경기도 김포시 고촌읍 아라육로58번길 105-1, 유호프라자 2층 고용형태 계약직 급여조건 연봉 3000 ~ 3200 만원(여비별도) 복리후생 직무교육비, 독감예방접종비 지원 전형안내 접수기간 2026.12.21 ~ 2027.02.28 전형절차 서류 -> 면접 -> 채용 기타 회사정보 김포근로자건강센터(분소) 및 직업트라우마센터는 고용노동부, 안전보건공단이 위탁하여 (사)한국안전보건단체총연합회에서 운영 담당자 연락처 강다인 사무국장 031-8049-9474 이력서 양식 첨부파일 [[자사양식].hwpx] 목록 이전글 [부천근로자건강센터] 부천 근로자건강센터 산업위생관리기사 채용안내 다음글 다음글이 없습니다. ",
   "start_date": "2026-12-21",
@@ -364,7 +360,7 @@
   "process": "서류전형 → 면접전형 → 채용검진",
   "headcount": null,
   "blog_comment": null,
-  "ig_tip": "CRC 경력이 없어도 임상시험 종사자 교육을 이수했다면 도전할 수 있는 대학병원 자리입니다. 2027년 2월 중 임용 예정이며 경력증명서는 기관장 직인본으로 올려야 합니다.",
+  "ig_tip": "CRC 경력이 없어도 임상시험 종사자 교육을 이수했다면 도전할 수 있는 대학병원 자리입니다. 경력이 있다면 기관장 직인이 찍힌 경력증명서를 함께 올려야 합니다.",
   "department": "임상시험센터",
   "salary": "약 371~397만원",
   "work_hours": "1일 8시간, 08:00~17:00 (휴게시간 포함)",
@@ -383,13 +379,13 @@
   "contract_period": "임용일~2028.05.10 (전임자 휴직기간 대체)",
   "address": null,
   "deadline_time": "23:59",
-  "education": "전문학사 이상 (급여 기준)"
+  "education": "공고에 기재 없음"
  },
  {
   "source": "cro",
   "source_id": "syneoshealth:25113839",
   "title": "CRA II based in Korea",
-  "org": "시네오스헬스(Syneos Health)",
+  "org": "시네오스헬스",
   "url": "https://syneoshealth.wd12.myworkdayjobs.com/en-US/Syneos_Health_External_Site/job/KOR-Client/CRA-II-based-in-Korea_25113839",
   "deadline": null,
   "location": "서울",
@@ -444,7 +440,7 @@
   "source": "cro",
   "source_id": "syneoshealth:25115610",
   "title": "Sr CRA based in Korea",
-  "org": "시네오스헬스(Syneos Health)",
+  "org": "시네오스헬스",
   "url": "https://syneoshealth.wd12.myworkdayjobs.com/en-US/Syneos_Health_External_Site/job/KOR-Remote/Sr-CRA-based-in-Korea_25115610",
   "deadline": null,
   "location": "서울",
@@ -499,7 +495,7 @@
   "source": "cro",
   "source_id": "syneoshealth:25111546",
   "title": "CTM II - Sr.CTM for FSP BU, South Korea",
-  "org": "시네오스헬스(Syneos Health)",
+  "org": "시네오스헬스",
   "url": "https://syneoshealth.wd12.myworkdayjobs.com/en-US/Syneos_Health_External_Site/job/KOR-Remote/CTM-II---SrCTM-for-FSP-BU--South-Korea_25111546",
   "deadline": null,
   "location": "서울",
@@ -554,7 +550,7 @@
   "source": "cro",
   "source_id": "syneoshealth:25111534",
   "title": "CRA II - Sr.CRA I for FSP BU, South Korea",
-  "org": "시네오스헬스(Syneos Health)",
+  "org": "시네오스헬스",
   "url": "https://syneoshealth.wd12.myworkdayjobs.com/en-US/Syneos_Health_External_Site/job/KOR-Remote/SrCRA-II-for-FSP-BU--South-Korea_25111534",
   "deadline": null,
   "location": "서울",
@@ -609,11 +605,11 @@
   "source": "cro",
   "source_id": "syneoshealth:25115877",
   "title": "CRA II - Sr. CRA I, FSP BU based in Korea",
-  "org": "시네오스헬스(Syneos Health)",
+  "org": "시네오스헬스",
   "url": "https://syneoshealth.wd12.myworkdayjobs.com/en-US/Syneos_Health_External_Site/job/KOR-Remote/CRA-II---Sr-CRA-I--FSP-BU-based-in-Korea_25115877",
   "deadline": null,
-  "location": "서울",
-  "employment_type": "정규직(풀타임)",
+  "location": "한국(재택)",
+  "employment_type": "풀타임",
   "raw_text": "CRA II - Sr. CRA I, FSP BU based in Korea KOR-Remote CRA II - Sr. CRA I, FSP BU based in Korea \n Syneos Health® is a leading fully-integrated life sciences services organization built to accelerate customer success. We partner with innovators at every point across the drug development and commercialization continuum, helping them navigate complexity, anticipate change and accelerate progress.\n \nOur Clinical Solutions team members act with a drug development mindset, applying their years of experience and deep expertise to truly understand customer needs and represent those in the solutions we shape. \n \nWhether you join us in a Functional Service Provider partnership or a Full-Service environment, you’ll collaborate with passionate problem solvers, innovating as a team to help our customers achieve their goals. We are agile and driven to deliver – for one another, our customers, and, most importantly, for those in need. \n \nDiscover what your 25,000 future colleagues already know: \n \nWhy Syneos Health\n• We are passionate about developing our people, through career development and progression; supportive and engaged line management; technical and therapeutic area training; peer recognition and total rewards program.\n• We are committed to building an inclusive culture – where you can authentically be yourself. Central to this is our purpose – Driven to Deliver – which captures the passion of our colleagues to show up each day and shape solutions that have the ability to dramatically impact someone’s life.  \n• We are continuously building the company we all want to work for and our customers want to work with. Why? Because we know that when we bring together smart colleagues from across the world, we can shape the future of healthcare, driving impact for customers and defining the pace of patient progress. \n \n Job Responsibilities \n \n \n Performs site qualification, site initiation, interim monitoring, site management and close-out visits (performed on-site or remotely) ensuring regulatory, ICH-GCP and/or Good Pharmacoepidemiology Practice (GPP) and protocol compliance. Uses judgment and experience to evaluate overall performance of site and site staff and to provide recommendations regarding site-specific actions; immediately communicates/escalates serious issues to the project team and develops action plans. Maintains a working knowledge of ICH/GCP Guidelines or other applicable guidance, relevant regulations, and company SOPs/processes.\n\n Verifies the process of obtaining informed consent has been adequately performed and documented for each subject/patient as required/appropriate. Demonstrates diligence in protecting the confidentiality of each subject/patient. Assesses factors that might affect subject/patient’s safety and clinical data integrity at an investigator/physician site such as protocol deviation/violations and pharmacovigilance issues.\n\n Per the Clinical Monitoring/Site Management Plan (CMP/SMP): Assesses site processes. Conducts Source",
   "start_date": null,
   "extra": {
@@ -792,7 +788,7 @@
   "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116806",
   "deadline": "2026-12-29",
   "location": "서울 중구",
-  "employment_type": "기간제교원",
+  "employment_type": "기간제 교원",
   "raw_text": "본문 바로가기 검색창 검색버튼 채용담당자로그인 채용담당자로그인 로그인 로그인 회원가입 회원가입 채용공고 채용계획 사전 공개 고객센터 공지사항 채용공고등록 지원서작성 장충중학교 2027학년도 장충중학교 기간제교원 채용 공고(보건) 관심공고 채용조건 채용직종 계약제교원 기간제교원 보건교사 채용인원 1명 과목 (담당업무) 보건 채용기간 2027.03.01~2028.02.29 접수기간 2026.12.24 00:00~2026.12.29 15:00 근무조건 및 접수방법 근무시간 보수/임금 접수방법 이메일 접수 (toystory81@sen.go.kr) , 방문접수 제출서류 상세요강 1. 채용분야: 기간제교원(보건) 2. 채용인원: 1명 3. 채용기간: 2027. 3. 1.~2028. 2. 29. 4. 근무 예정지: 장충중학교 5. 원서접수기간: 2026. 12. 24.(목)~12. 29.(화) 15:00까지 6. 선발방법: 1차 서류심사, 2차 수업실연 및 면접심사 7. 담당부서(연락처): 장충중학교 행정실 070-8686-7003 * 기타 자세한 내용은 첨부파일 확인 바랍니다. 참고파일 미리보기 다운로드 2027학년도 기간제 교원 채용 공고(보건).hwpx 근무지역 주소 서울특별시 중구 동호로15길 93 (신당동) 장충중학교 50m 채용담당자 이름 최** 연락처 070 -8686 -7003 이전으로 관심공고 사이트맵 이용약관 개인정보처리방침 이용안내 본청 및 교육지원청 직속기관 도서관&평생학습관 Copyright(c) SEOUL METROPOIITAN OFFICE OF EDUCATION All Rights Reserved\n9 기 간 제 교 원 채 용 공 고 2 0 2 7 학 년 도 장 충 중 학 교 기 간 제 교 원 채 용 을 다 음 과 같 이 공 고 합 니 다 . 2 0 2 6 년 1 2 월 2 1 일 장 충 중 학 교 장 ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ 1 . 채 용 과 목 및 인 원 2 . 자 격 요 건 및 계 약 해 지 사 유 가 . 응 모 자 격 : 임 용 상 한 연 령 ( 교 육 공 무 원 의 정 년 만 6 2 세 와 동 일 하 게 학 기 말 까 지 적 용 ) 미 해 당 자 . 1 ) 1 차 공 고 모 집 시 부 터 예 외 적 으 로 6 5 세 까 지 임 용 가 능 2 ) 다 만 , 1 차 공 고 시 적 격 자 없 을 경 우 2 차 부 터 6 9 세 까 지 임 용 가 능 3 ) 6 2 세 이 상 채 용 시 계 약 기 간 은 해 당 학 기 이 내 로 정 함 나 . 자 격 1 ) 해 당 교 과 교 원 자 격 증 소 지 자 2 ) 병 역 을 필 한 자 또 는 면 제 자 ( 남 자 의 경 우 ) 다 . 채 용 의 제 한 ( 다 음 각 호 의 하 나 에 해 당 하 는 자 는 응 모 할 수 없 음 ) ( 「 사 립 학 교 법 」 제 5 4 조 의 3 ) 1 ) 「 국 가 공 무 원 법 」 제 3 3 조 ( 결 격 사 유 ) 각 호 의 어 느 하 나 에 해 당 하 는 자 2 ) 「 교 육 공 무 원 법 」 제 1 0 조 의 3 ( 채 용 의 제 한 ) 제 1 항 및 제 1 0 조 의 4 ( 결 격 사 유 ) 에 해 당 하 는 자 3 ) 「 교 육 공 무 원 임 용 령 」 제 1 1 조 의 4 ( 부 정 행 위 자 에 대 한 조 치 ) 제 1 항 및 제 2 항 해 당 하 는 자 4 ) 병 역 복 무 중 인 경 우 채 용 일 까 지 미 전 역 예 정 자 5 ) 「 아 동 · 청 소 년 의 성 보 호 에 관 한 법 률 」 제 5 6 조 ( 아 동 · 청 소 년 관 련 기 관 등 에 의 취 업 제 한 등 ) 제 1 항 해 당 자 6 ) 퇴 직 일 로 부 터 2 년 이 경 과 하 지 않 은 명 예 퇴 직 교 원 ( 2 0 1 7 . 4 . 1 . 이 후 부 터 적 용 ) - 단 , 1 차 공 고 에 도 채 용 이 어 려 운 경 우 , 2 차 공 고 시 부 터 예 외 적 으 로 채 용 가 능 7 ) 채 용 비 리 와 관 련 하 여 임 용 계 약 이 해 지 되 었 던 기 간 제 교 원 8 ) 기 타 관 계 법 령 에 의 하 여 임 용 에 결 격 사 유 가 있 는 자 과 목 인 원 계 약 기 간 비 고 보 건 1 명 2 0 2 7 . 3 . 1 . ~ 2 0 2 8 . 2 . 2 9 . 휴 직 에 따 른 결 원 충 원 라 . 계 약 의 해 지 사 유 1 ) 업 무 를 태 만 히 하 거 나 업 무 수 행 능 력 이 부 족 한 때 2 ) 신 체 · 정 신 상 의 이 상 으 로 계 약 기 간 내 에 계 약 내 용 을 수 행 하 기 곤 란 한 때 3 ) 복 무 상 의 무 에 위 반 한 때 4 ) 채 용 결 격 사 유 에 해 당 되 거 나 형 사 사 건 으 로 기 소 된 때 , 다 만 , 약 식 명 령 이 청 구 된 경 우 에 는 제 외 ( 단 , 혈 중 알 콜 농 도 0 . 0 3 % 이 상 으 로 음 주 운 전 적 발 시 는 해 임 가 능 ) 5 ) 휴 직 , 파 견 , 휴 가 등 의 사 유 소 멸 로 해 당 교 원 이 소 속 교 로 조 기 복 직 · 복 귀 하 게 된 때 6 ) 특 별 한 이 유 없 이 1 주 일 이 상 연 속 하 여 근 무 하 지 않 는 경 우 7 ) 채 용 과 정 에 서 금 품 제 공 등 부 당 한 방 법 으 로 채 용 된 경 우 나 근 무 과 정 에 서 부 당 행 위 가 적 발 된 경 우 8 ) 직 무 의 내 외 를 불 문 하 고 사 회 적 으 로 물 의 를 일 으 킨 경 우 ( 예 , 성 범 죄 로 수 사 중 인 경 우 ) 9 ) 채 용 전 성 관 련 비 위 사 실 이 드 러 나 거 나 근 무 과 정 에 서 성 비 위 관 련 범 죄 를 저 지 르 게 된 경 우 1 0 ) 기 타 계 약 서 에 의 한 임 무 를 성 실 하 게 수 행 하 지 아 니 한 경 우 3 . 구 비 서 류 구 분 제 출 서 류 제 출 일 비 고 지 원 자 공 통 ◦ 지 원 서 및 자 기 소 개 서 ( 본 교 소 정 양 식 ) 원 서 접 수 기 간 서 류 전 형 합 격 자 ◦ 최 종 학 ",
   "start_date": "2026-12-24",
   "extra": {
