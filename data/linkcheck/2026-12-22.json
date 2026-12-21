@@ -1,0 +1,44 @@
+{
+ "글1 장충중학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116806",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글2 아주대학교의료원": {
+  "url": "https://ajoumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275905",
+  "ok": true,
+  "status": 200,
+  "hit": "4/5",
+  "why": ""
+ },
+ "글3 부산대학교산학협력단": {
+  "url": "https://matchingbank.career.co.kr/jobs/view.asp?id_num=19395808",
+  "ok": true,
+  "status": 200,
+  "hit": "6/6",
+  "why": ""
+ },
+ "글4 에몬스가구": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55893487&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ },
+ "글5 김포근로자건강센터": {
+  "url": "https://www.kaohn.or.kr/board/bbs81_1/1229",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ },
+ "글6 시네오스헬스(Syneos Health)": {
+  "url": "https://syneoshealth.wd12.myworkdayjobs.com/en-US/Syneos_Health_External_Site/job/KOR-Remote/CRA-II---Sr-CRA-I--FSP-BU-based-in-Korea_25115877",
+  "ok": true,
+  "status": 200,
+  "hit": "11/12",
+  "why": ""
+ }
+}
