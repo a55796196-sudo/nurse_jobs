@@ -56,7 +56,7 @@ def _resting(path: Path) -> bool:
 KST = timezone(timedelta(hours=9))
 QUIET_START, QUIET_END = 1, 7   # 이 시간(KST)에는 예약 업로드를 하지 않음
 # 계정 보호: 하루 상한 (넘으면 다음 날로)
-FEED_PER_DAY = 1   # 12/5: 매일 총정리 뒤 한도 응답이 반복돼 하루 1개로 줄임 (사용자 요청)
+FEED_PER_DAY = 2   # 12/22: 매일 공고 모음 + (가이드 또는 월요일 총정리). 12/5엔 한도 응답 때문에 1개였음 — 한 번 실행에 1개씩, 매시간 실행이라 1시간 이상 간격
 STORY_PER_DAY = 8
 # 이 말이 응답에 있으면 '행동 차단'으로 보고 완전히 멈춤 (호출 한도 초과 code 4 는 6시간 쉬기)
 BLOCK_SIGNS = ('"error_subcode":2207051', '"code":368', "temporarily blocked", "Action Blocked", "spam")
@@ -79,7 +79,9 @@ def _graph() -> str:
 
 ROUNDUP_WEEKDAY = 0   # 총정리 피드 올리는 요일 (0=월 … 4=금) — ROUNDUP_DAILY 가 True면 무시
 ROUNDUP_DAILY = False  # 12/5 사용자 요청으로 다시 주 1회(월요일). 매일로 돌리려면 True
-JOB_FEED = True  # 총정리·가이드가 없는 날은 그날 고른 공고 중 1개를 카드뉴스(ig-NN-*.jpg)로 피드에 올림 (사용자 요청 12/5)
+JOB_FEED = False  # (12/5~12/21) 총정리·가이드 없는 날 공고 1개 카드뉴스 → 12/22부터 PICKS_FEED 로 바꿈
+PICKS_FEED = True  # 매일 '오늘 블로그에 올라간 공고 모음' 카드뉴스 (표지 + 공고별 표지 카드), 마지막 공고 글 발행 뒤 (사용자 12/22)
+AFTER_BLOG_MIN = 5  # 블로그 예약 시각에서 이만큼 지난 뒤 올림
 
 
 # ---------- 게시물 목록 ----------
@@ -140,6 +142,45 @@ def _job_feed(day: str) -> list[dict]:
     return [{"id": f"{day}/feed-{n:02d}", "images": imgs[:10], "caption": ig_caption(j, date.fromisoformat(day))}]
 
 
+def _day_picks(day: str) -> list:
+    try:
+        from src.blog import picks
+        from src.models import Job
+        return picks([Job.from_dict(x) for x in json.loads((DOCS / day / "jobs.json").read_text(encoding="utf-8"))])
+    except (OSError, ValueError):
+        return []
+
+
+def _guide_category(day: str) -> str:
+    try:
+        return json.loads((DOCS / "guides" / day / "guide.json").read_text(encoding="utf-8")).get("category") or ""
+    except (OSError, ValueError):
+        return ""
+
+
+def _after(day: str, hour: int) -> bool:
+    """그날 블로그 예약 시각(hour시) + AFTER_BLOG_MIN분이 지났는지."""
+    when = datetime.fromisoformat(f"{day}T{hour:02d}:00:00").replace(tzinfo=KST) + timedelta(minutes=AFTER_BLOG_MIN)
+    return datetime.now(KST) >= when
+
+
+def _picks_feed(day: str) -> list[dict]:
+    """오늘 블로그에 올라간 공고 모음: 표지(picks-cover.jpg) + 공고별 표지 카드(ig-NN-1.jpg), 최대 10장.
+    마지막 공고 글 예약 시각 뒤에만 (블로그 글이 다 올라간 다음, 사용자 12/22)."""
+    from src.schedule import job_hours
+    d = DOCS / day
+    cover = d / "picks-cover.jpg"
+    jobs = _day_picks(day)
+    if not cover.exists() or not jobs:
+        return []
+    hours = job_hours(len(jobs), _guide_category(day))
+    if hours and not _after(day, max(hours)):
+        return []
+    imgs = [cover] + [d / f"ig-{n:02d}-1.jpg" for n in range(1, len(jobs) + 1) if (d / f"ig-{n:02d}-1.jpg").exists()]
+    cap = (d / "picks_caption.txt").read_text(encoding="utf-8") if (d / "picks_caption.txt").exists() else ""
+    return [{"id": f"{day}/picks", "images": imgs[:10], "caption": cap}]
+
+
 def _guide_posts(day: str) -> list[dict]:
     d = DOCS / "guides" / day
     imgs = sorted(d.glob("card-*.jpg"))
@@ -158,6 +199,13 @@ def _guide_posts(day: str) -> list[dict]:
 def posts_for(target: str) -> list[dict]:
     if target.startswith("guides/"):
         return _guide_posts(target.split("/", 1)[1])
+    if target.endswith("/picks"):   # 그날 공고 모음 (수동 업로드: 시각 조건 무시)
+        day = target.split("/", 1)[0]
+        d = DOCS / day
+        n = len(_day_picks(day))
+        imgs = [d / "picks-cover.jpg"] + [d / f"ig-{k:02d}-1.jpg" for k in range(1, n + 1) if (d / f"ig-{k:02d}-1.jpg").exists()]
+        cap = (d / "picks_caption.txt").read_text(encoding="utf-8") if (d / "picks_caption.txt").exists() else ""
+        return [{"id": target, "images": imgs[:10], "caption": cap}] if (d / "picks-cover.jpg").exists() else []
     if target.endswith("/roundup"):   # 요일과 상관없이 그날 총정리만
         return _roundup_post(target.split("/", 1)[0])
     if "/story-" in target or "/remind-" in target:   # 스토리 한 장만 (시험·수동 업로드용)
@@ -213,6 +261,10 @@ def pending() -> list[dict]:
     for d in range(0, MAX_AGE_DAYS + 1):
         day = (today - timedelta(days=d)).isoformat()
         g = _guide_posts(day) if (DOCS / "guides" / day).is_dir() else []
+        if g and d == 0:   # 가이드 피드는 그날 가이드 블로그 글이 올라간 뒤 (사용자 12/22)
+            from src.schedule import guide_hour
+            if not _after(day, guide_hour(len(_day_picks(day)), _guide_category(day))):
+                g = []
         dp = _day_posts(day) if (DOCS / day).is_dir() else []
         if d:   # 지난 날짜 총정리는 늦게 올리지 않음 (12/8 밤에 12/7 총정리가 올라간 문제, 사용자 12/9)
             dp = [p for p in dp if not p["id"].endswith("/roundup")]
@@ -221,12 +273,14 @@ def pending() -> list[dict]:
         out += ru + g + [p for p in dp if p not in ru]
         if JOB_FEED and d == 0 and not g and not any(p["id"].endswith("/roundup") for p in dp) and (DOCS / day).is_dir():
             out += _job_feed(day)   # 총정리·가이드 없는 날만 공고 1개
+        if PICKS_FEED and d == 0 and (DOCS / day).is_dir():
+            out += _picks_feed(day)
     out = [p for p in out if p["id"] not in done and not p.get("expired")]
     # 날짜만 옮긴 같은 가이드를 다시 올리지 않음 (12/12·12/15 CRC 가이드 중복 게시, 사용자 12/15)
     seen = _posted_guide_titles()
     out = [p for p in out if not (p["id"].startswith("guides/") and _first_line(p.get("caption", "")) in seen)]
     # 밀린 가이드·총정리가 있으면 그날 공고 피드보다 먼저
-    return sorted(out, key=lambda p: 1 if "/feed-" in p["id"] else 0)
+    return sorted(out, key=lambda p: 1 if ("/feed-" in p["id"] or p["id"].endswith("/picks")) else 0)
 
 
 # ---------- API ----------

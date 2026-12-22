@@ -37,7 +37,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # 발행일 글은 전부 예약 발행 (사용자 12/8: 임시저장엔 예약 시간이 안 남음). 임시저장만 하려면 NAVER_AUTO_PUBLISH=0
-#   09:00 총정리 → 공고 글 10·12·14·16·18·20시(많은 날은 21·19·13·17시… 추가) → 가이드: 실무/직장생활 11:00, 자격증/시험 15:00,
+#   09:00 총정리 → 공고 글 1시간 간격 10·11·12…시 → 가이드: 실무/직장생활 11:00, 자격증/시험 15:00,
 #   취업준비·직무알아보기는 그날 마지막 공고 글 다음 시각
 AUTO_PUBLISH = os.environ.get("NAVER_AUTO_PUBLISH", "1") == "1"
 GUIDE_SLOT_HOUR = {"실무/직장생활": 11, "지원금": 12, "자격증/시험": 15}   # 지원금: 월요일 점심 (12/18)   # 그 밖(취업준비·직무알아보기)은 그날 맨 마지막
@@ -48,15 +48,15 @@ AUTO_PUBLISH_SUMMARY = os.environ.get("NAVER_AUTO_PUBLISH_SUMMARY", "1") == "1"
 PUBLISH_TIME = os.environ.get("NAVER_PUBLISH_TIME", "09:00")
 
 
-# 공고 글 시각 (총정리 기준 시각 h0에서 몇 시간 뒤인지, 사용자 요청 12/8):
-#   기본은 2시간 간격 10·12·14·16·18·20시, 글이 많은 날은 많이 볼 시간대(저녁·점심)에 끼워 넣음 21→19→13→17→22→11→15시
-JOB_BASE = [1, 3, 5, 7, 9, 11]
-JOB_EXTRA = [12, 10, 4, 8, 13, 2, 6]
+# 공고 글 시각 (총정리 기준 시각 h0에서 몇 시간 뒤인지): 1시간 간격 10·11·12…시 (사용자 12/22, 이전엔 2시간 간격)
+#   가이드 고정 자리(GUIDE_SLOT_HOUR)는 피함. src/schedule.py 와 같은 규칙 (인스타 피드가 이 시각 뒤에 올라감)
+JOB_BASE = list(range(1, 15))
+JOB_EXTRA: list[int] = []
 
 
 def _slot_hm(key: str, n_posts: int, gslot: str = "") -> tuple[str, str]:
     """글 종류·순서별 예약 시각. 같은 시각에 두 글이 나가지 않게 한다.
-    총정리 = 기준 시각(기본 09:00) / 공고 글 = 2시간 간격(많은 날은 저녁·점심에 추가), 빠른 시각부터 1번 순서대로 /
+    총정리 = 기준 시각(기본 09:00) / 공고 글 = 1시간 간격, 빠른 시각부터 1번 순서대로 /
     가이드 실무/직장생활 11시·자격증/시험 15시 자리는 공고 글이 피함 / 취업준비·직무알아보기 가이드는 마지막 공고 글 다음 빈 시각."""
     h0, m0 = (int(x) for x in _pub_hm())
     reserved = GUIDE_SLOT_HOUR.get(gslot)

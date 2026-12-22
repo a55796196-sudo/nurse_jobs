@@ -679,6 +679,52 @@ def summary_thumb(today: date, total: int, counts: list[tuple[str, int]], soon: 
     return img
 
 
+def picks_cover(jobs: list[Job], today: date) -> Image.Image:
+    """인스타 피드 '오늘 블로그에 올라간 공고 모음' 표지(1080x1350): 기관 · 직무 · 근무지 · D-day 목록 (사용자 12/22)."""
+    bg, mark, pt = SUMMARY_PAL
+    img = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = 60, 70, W - 60, H - 110
+    d.rounded_rectangle((x0, y0 + 10, x1, y1 + 10), 48, fill=mark)
+    d.rounded_rectangle((x0, y0, x1, y1), 48, fill="white")
+    X = x0 + 70
+    fc = font(44, "Bold")
+    lab = f"{today.month}/{today.day}"
+    cw = d.textlength(lab, font=fc)
+    d.rounded_rectangle((X - 6, y0 + 60, X + cw + 46, y0 + 132), 36, fill=pt)
+    d.text((X + 20, y0 + 96), lab, font=fc, fill="white", anchor="lm")
+    _sparkle(d, x1 - 90, y0 + 90, 30, mark)
+    t = font(92, "Title")
+    y = y0 + 170
+    for i, ln in enumerate(("오늘의", "탈임상 공고")):
+        if i == 1:
+            tw = d.textlength(ln, font=t)
+            d.rounded_rectangle((X - 8, y + 92 * 0.55, X + tw + 8, y + 92 * 1.05), 12, fill=mark)
+        d.text((X, y), ln, font=t, fill="#1E1E1E"); y += 116
+    d.text((X, y + 6), f"블로그 정리글 {len(jobs)}건", font=font(50, "ExtraBold"), fill=pt)
+    y += 100
+    ROW, show = 104, 6 if len(jobs) > 6 else len(jobs)
+    for j in jobs[:show]:
+        c = _pal(j)
+        left = (date.fromisoformat(j.deadline) - today).days if j.deadline else None
+        dd = ("D-DAY" if left == 0 else f"D-{left}") if left is not None else "상시"
+        urgent = left is not None and left <= 3
+        d.rounded_rectangle((X - 10, y + 16, X + 142, y + 76), 30, fill="#E5383B" if urgent else c[2])
+        d.text((X + 66, y + 46), dd, font=font(34, "ExtraBold"), fill="white", anchor="mm")
+        org = re.sub(r"^\((재|사|주)\)|\(주\)|㈜", "", j.org).strip()
+        fr = font(40, "Bold")
+        while d.textlength(org, font=fr) > x1 - X - 240 and len(org) > 4:
+            org = org[:-2]
+        d.text((X + 170, y + 6), org, font=fr, fill="#1E1E1E")
+        sub = " · ".join(x for x in (j.job_role or "", (j.location or "").split(",")[0]) if x)
+        d.text((X + 170, y + 56), sub, font=font(30, "Medium"), fill="#7A7A7A")
+        y += ROW
+    if len(jobs) > show:
+        d.text((X, y + 10), f"외 {len(jobs) - show}건", font=font(36, "Bold"), fill=MUTED)
+    d.text((W / 2, H - 55), BRAND + "  ·  옆으로 넘겨 보기 → 자세한 조건은 프로필 링크(블로그)", font=font(28, "SemiBold"), fill=pt, anchor="mm")
+    return img
+
+
 # ---------- 인스타 스토리 (공고 1개 = 스토리 1장, 1080x1920) ----------
 def ig_story(job: Job, today: date, header: str = "오늘의 탈임상 공고") -> Image.Image:
     bg, mark, pt, lab = _pal(job)

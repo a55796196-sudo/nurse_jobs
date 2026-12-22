@@ -118,6 +118,22 @@ def ig_caption(job: Job, today: date) -> str:
     return "\n".join(lines)
 
 
+def picks_caption(jobs: list[Job], today: date) -> str:
+    """인스타 피드 '오늘 블로그에 올라간 공고 모음' 캡션."""
+    lines = [f"📌 {today.month}/{today.day} 오늘의 탈임상 공고 {len(jobs)}건", ""]
+    for j in jobs:
+        dl = d_day(j.deadline, today).split(" ·")[0] if j.deadline else "상시"
+        role = " ".join(x for x in (j.department, j.job_role) if x)
+        loc = (j.location or "").split(",")[0]
+        lines.append(f"· {_org(j)} {role}" + (f" | {loc}" if loc else "") + f" ({dl})")
+    lines += ["", "👉 옆으로 넘겨서 공고별 카드 보기", "🔗 급여·자격요건·지원 링크는 프로필 링크(블로그)에서", "💾 저장해두고 마감 체크", ""]
+    tags = ["탈임상", "탈임상간호사", "간호사채용", "간호사이직", "간호사취업", "간호사채용공고"]
+    subs = {"보건관리자": "보건관리자", "보험심사": "보험심사간호사", "임상연구": "CRC", "보건교사": "보건교사", "보건소/지자체": "보건소간호사", "공공기관": "공공기관채용"}
+    tags += [subs[j.subcategory] for j in jobs if j.subcategory in subs]
+    lines.append(" ".join("#" + t for t in dict.fromkeys(tags)))
+    return "\n".join(lines)
+
+
 def _job_rows(jobs: list[Job], show_role: bool = True) -> str:
     rows = []
     for j in sorted(jobs, key=lambda x: x.deadline or "9999"):
@@ -205,6 +221,13 @@ def build_day(jobs: list[Job], today: date, docs: Path, card_paths: list[list[Pa
         im.save(day_dir / f"roundup-{k}.jpg", quality=92)
     for n, j in enumerate(picks(jobs), start=1):
         ig_story(j, post_day or today).save(day_dir / f"story-{n:02d}.jpg", quality=92)
+    # 인스타 피드 '오늘 블로그에 올라간 공고 모음' 표지·캡션 (사용자 12/22, 마지막 공고 글 발행 뒤 올라감)
+    from .render import picks_cover
+    for old_f in day_dir.glob("picks-*.jpg"):
+        old_f.unlink()
+    if picks(jobs):
+        picks_cover(picks(jobs), post_day or today).save(day_dir / "picks-cover.jpg", quality=92)
+        (day_dir / "picks_caption.txt").write_text(picks_caption(picks(jobs), post_day or today), encoding="utf-8")
     # 내일 마감 알림 스토리: 총정리에 있는 공고 중 내일 마감 전부를 목록 카드로 (사용자 12/10, 이전엔 블로그 글 공고만 1장씩)
     from .main import load_posted
     from .render import deadline_stories
@@ -221,6 +244,9 @@ def build_day(jobs: list[Job], today: date, docs: Path, card_paths: list[list[Pa
 <div class="box"><b>피드: 진행 중 공고 총정리</b> <span class="muted">({len(rcards)}장 · 순서대로)</span>
 <div style="display:flex;flex-wrap:wrap;margin-top:8px">{rc_imgs}</div>
 <pre id="rcap" style="margin:8px 0">{_e(roundup_caption(open_jobs, post_day or today))}</pre><button onclick="copyText('rcap',this)">캡션 복사</button></div>
+<div class="box"><b>피드: 오늘 블로그 공고 모음</b> <span class="muted">(마지막 공고 글 발행 뒤 자동 업로드 · 표지 + 공고별 카드)</span>
+<div style="display:flex;flex-wrap:wrap;margin-top:8px">{('<img src="picks-cover.jpg" style="width:150px;border-radius:8px;border:1px solid var(--line);margin:0 6px 6px 0">' if (day_dir / "picks-cover.jpg").exists() else "")}</div>
+<pre id="pcap" style="margin:8px 0">{_e((day_dir / "picks_caption.txt").read_text(encoding="utf-8") if (day_dir / "picks_caption.txt").exists() else "")}</pre></div>
 <div class="box"><b>스토리: 오늘 공고</b> <span class="muted">(링크 스티커로 블로그 글 연결)</span>
 <div style="display:flex;flex-wrap:wrap;margin-top:8px">{st_imgs}</div></div>
 {ig_job_html}"""
