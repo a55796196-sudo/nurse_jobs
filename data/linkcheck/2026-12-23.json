@@ -1,0 +1,40 @@
+{
+ "글1 배곧라라초등학교": {
+  "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancList.do?mi=10502",
+  "ok": true,
+  "status": 200,
+  "hit": "4/7",
+  "why": ""
+ },
+ "글2 가천대길병원": {
+  "url": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275776",
+  "ok": true,
+  "status": 200,
+  "hit": "6/6",
+  "why": ""
+ },
+ "글3 강동경희대학교병원": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=2612220000868&infoTypeCd=CIN&infoTypeGroup=tb_workinfogubun",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글4 국립중앙의료원": {
+  "url": "https://nmc.recruiter.co.kr/career/jobs/138150",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ },
+ "글5 (주)동우개발": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55901766",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글6 클리리아클리니컬리서치": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55903042",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ }
+}
