@@ -1199,11 +1199,12 @@
    "origin_url": null,
    "origin_text": "",
    "search_kw": "연구간호사",
-   "source_name": "고용24"
+   "source_name": "고용24",
+   "closed": true
   },
-  "is_target": true,
-  "category": "연구",
-  "subcategory": "임상연구",
+  "is_target": false,
+  "category": null,
+  "subcategory": null,
   "job_role": "연구간호사",
   "summary": "강동경희대병원 임상의학연구소 정형외과 연구간호사 채용. 신입·경력 모두 지원 가능, 12월 28일 마감.",
   "requirements": [
@@ -1216,7 +1217,7 @@
    "임상연구",
    "서울연구간호사"
   ],
-  "blog_pick": true,
+  "blog_pick": false,
   "qualifications": [
    "신입·경력 모두 지원 가능",
    "학력무관"
