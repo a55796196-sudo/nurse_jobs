@@ -15,7 +15,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 70   # 수집 25분+마감 확인 20분이 45분을 넘겨 저장 전에 취소된 적 있음(12/4)
+    timeout-minutes: 120  # 수집 25분+마감 확인 20분이 45분을 넘겨 저장 전에 취소된 적 있음(12/4). 12/22: 사이트 응답 지연으로 수집만 65분 → 70분 제한에 저장 전 취소되어 120분으로
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +29,7 @@ jobs:
       - name: 수집 (API 키가 있으면 분류·카드까지)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PYTHONUNBUFFERED: "1"   # 로그가 실시간으로 남게 (어디서 느린지 확인용)
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           SARAMIN_KEY: ${{ secrets.SARAMIN_KEY }}
           BRAND_NAME: ${{ vars.BRAND_NAME }}
