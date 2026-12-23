@@ -1,0 +1,29 @@
+{
+ "글1 고려대학교 안암병원": {
+  "url": "https://kumc.recruiter.co.kr/career/jobs/138360",
+  "ok": true,
+  "status": 200,
+  "hit": "9/9",
+  "why": ""
+ },
+ "글2 신광초등학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116955",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://work.sen.go.kr/work/search/recInfo/BD_selectRe"
+ },
+ "글3 국가생명윤리정책원": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=308156",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://job.alio.go.kr/recruitview.do?idx=308156\", wai"
+ },
+ "글4 앰앰아이": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K180012612040032&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView"
+ },
+ "글5 남양주한양병원": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55912909",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ }
+}
