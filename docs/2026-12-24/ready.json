@@ -1,0 +1,12 @@
+{
+ "reviewed_at": "2026-12-23T20:52+09:00",
+ "remaining_issues": [
+  "글4 앰앰아이: 원문 상세를 못 읽음 (site_text·origin_text 없음) — 다시 수집하거나 사용자에게 캡처 요청",
+  "글5 남양주한양병원: 원문 상세를 못 읽음 (site_text·origin_text 없음) — 다시 수집하거나 사용자에게 캡처 요청",
+  "글5 남양주한양병원: 사람인 원문 미수집 — 직무내용·우대·자격 상세가 빠졌을 가능성 큼 (사용자에게 캡처 요청)",
+  "링크 확인 실패 글2 신광초등학교: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://work.sen.go.kr/work/search/recInfo/BD_selectRe",
+  "링크 확인 실패 글3 국가생명윤리정책원: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://job.alio.go.kr/recruitview.do?idx=308156\", wai",
+  "링크 확인 실패 글4 앰앰아이: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView",
+  "링크 확인 실패 글5 남양주한양병원: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ ]
+}
