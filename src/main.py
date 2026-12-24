@@ -172,9 +172,53 @@ def dedupe_jobs(jobs: list[Job]) -> list[Job]:
     return sorted(out, key=lambda j: order[id(j)])
 
 
+def _url_key(u: str) -> str:
+    u = (u or "").strip().rstrip("/")
+    if not u.startswith("http") or u.endswith(("/list", "/redrecruit", "reMenuAction.do")):
+        return ""   # 목록·게시판 첫 화면 주소는 공고를 가리지 못함
+    return re.sub(r"^https?://(www\.)?", "", u)
+
+
+def posted_before(day: str) -> list[Job]:
+    """day 전에 블로그 글로 올린 공고들 (같은 공고를 다른 출처로 또 올리는 것 방지, 사용자 12/24)."""
+    posted, out = load_posted(), []
+    for f in sorted((DATA / "jobs").glob("*.json")):
+        if f.stem >= day:
+            continue
+        out += [j for j in read_jobs(f) if j.blog_pick and j.key in posted]
+    return out
+
+
+def already_posted(j: Job, prev: list[Job]) -> Job | None:
+    """이미 글로 쓴 같은 공고인지 (다른 출처·다른 날 수집). 같은 기관의 다른 공고(다른 팀·다른 학교)를 막지 않게 엄격하게."""
+    uk = _url_key(j.url)
+    tnorm = lambda t: re.sub(r"\W|\[?끌올\]?|\[?간호사 ?채용\]?|채용|공고|모집|D-\d+", "", t or "")
+    for k in prev:
+        if k.key == j.key:
+            return k
+        oa, ob = _core_org(j.org), _core_org(k.org)
+        if not (oa and ob and (oa in ob or ob in oa)):
+            continue
+        if (uk and uk == _url_key(k.url)) or tnorm(j.title) == tnorm(k.title):
+            return k
+        if not j.deadline or j.deadline != k.deadline:
+            continue   # 상시 공고는 주소·제목이 같을 때만 같은 공고로 봄
+        da, db = re.sub(r"\W", "", j.department or ""), re.sub(r"\W", "", k.department or "")
+        if da and db and not (da in db or db in da):
+            continue
+        emp = lambda x: "정규" if "정규직" in (x.title or "") else ("임시" if re.search(r"휴직|대체|계약직|기간제", x.title or "") else "")
+        if emp(j) and emp(k) and emp(j) != emp(k):
+            continue   # 같은 부서라도 정규직 공고와 휴직대체 공고는 다른 공고 (서울적십자 보험심사실)
+        ta, tb = _toks(j.title), _toks(k.title)
+        if bool(ta and tb) and len(ta & tb) / max(1, min(len(ta), len(tb))) >= 0.6 or (da and db and (j.job_role or "") == (k.job_role or "")):
+            return k
+    return None
+
+
 def backlog(day: str) -> list[Job]:
     """아직 블로그에 안 올린, 마감 전(내일 이후) 탈임상 공고. 수도권 → 마감 빠른 순."""
     posted, seen_keys, out = load_posted(), set(), []
+    prev = None
     closed = closed_keys()   # 마감일이 없거나 남아 있어도 실제로 닫힌 공고(상시채용 등)는 후보·대기열에서 뺌
     files = sorted((DATA / "jobs").glob("*.json"), reverse=True)
     for f in files:
@@ -183,6 +227,10 @@ def backlog(day: str) -> list[Job]:
                 continue
             if j.deadline and j.deadline <= day:
                 continue
+            if prev is None:
+                prev = posted_before(day)
+            if already_posted(j, prev):
+                continue   # 다른 출처로 이미 글을 쓴 같은 공고
             seen_keys.add(j.key)
             out.append(j)
     out.sort(key=lambda j: (not any(c in (j.location or "") for c in CAPITAL), j.deadline or "9999"))
@@ -310,7 +358,10 @@ def _missing(j: Job) -> list[str]:
 
 def check(path: Path, strict: bool = True) -> list[str]:
     errors = []
+    prev = posted_before(path.stem) if re.match(r"\d{4}-\d{2}-\d{2}$", path.stem) else []
     for i, j in enumerate(read_jobs(path)):
+        if j.blog_pick and j.is_target and (k := already_posted(j, prev)):
+            errors.append(f"#{i} 이미 블로그에 올린 공고와 같음({k.title[:40]} / {k.key}) — blog_pick 빼기 (마감 연장·재공고라도 새 글 대신 총정리로): {j.title}")
         if strict and j.blog_pick and j.is_target:
             miss = _missing(j)
             if miss:
