@@ -1,0 +1,12 @@
+{
+ "reviewed_at": "2026-12-24T21:00+09:00",
+ "remaining_issues": [
+  "글1 NS홈쇼핑: 사람인 원문 미수집 — 직무내용·우대·자격 상세가 빠졌을 가능성 큼 (사용자에게 캡처 요청)",
+  "링크 확인 실패 글1 NS홈쇼핑: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?",
+  "링크 확인 실패 글2 경복초등학교: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://work.sen.go.kr/work/search/recInfo/BD_selectRe",
+  "링크 확인 실패 글3 안양시청: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.korea.kr/archive/recruitInfoView.do?dataId",
+  "링크 확인 실패 글4 대한적십자사: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://job.alio.go.kr/recruitview.do?idx=308374\", wai",
+  "링크 확인 실패 글5 부산 연제구청: 열기 실패: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.korea.kr/archive/recruitInfoView.do?dataId=402984\nCall log:\n  - ",
+  "링크 확인 실패 글6 뺑스톡(프랑스루브르바게트): 열기 실패: Page.goto: Navigation to \"https://www.jobkorea.co.kr/Recruit/GI_Read/50592732\" is interrupted by another navigation to \""
+ ]
+}
