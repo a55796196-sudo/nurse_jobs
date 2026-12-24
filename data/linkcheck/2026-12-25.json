@@ -1,0 +1,32 @@
+{
+ "글1 NS홈쇼핑": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55926480",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글2 경복초등학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117072",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://work.sen.go.kr/work/search/recInfo/BD_selectRe"
+ },
+ "글3 안양시청": {
+  "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=402970",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.korea.kr/archive/recruitInfoView.do?dataId"
+ },
+ "글4 대한적십자사": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=308374",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://job.alio.go.kr/recruitview.do?idx=308374\", wai"
+ },
+ "글5 부산 연제구청": {
+  "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=402984",
+  "ok": false,
+  "why": "열기 실패: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.korea.kr/archive/recruitInfoView.do?dataId=402984\nCall log:\n  - "
+ },
+ "글6 뺑스톡(프랑스루브르바게트)": {
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50592732",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Navigation to \"https://www.jobkorea.co.kr/Recruit/GI_Read/50592732\" is interrupted by another navigation to \""
+ }
+}
