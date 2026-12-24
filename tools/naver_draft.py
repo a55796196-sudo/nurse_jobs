@@ -90,6 +90,7 @@ PAGES = os.environ.get("PAGES_BASE_URL", "https://a55796196-sudo.github.io/nurse
 HOME = Path.home() / ".nurse_jobs_naver"
 PROFILE = HOME / "browser"
 DONE = HOME / "drafted.json"
+LEFT_DRAFT: list[str] = []   # 예약 발행하려다 임시저장으로만 남은 글 (끝에 크게 알림, 사용자 12/24)
 SHOTS = HOME / "screenshots"
 KST = timezone(timedelta(hours=9))
 MOD = "Meta" if sys.platform == "darwin" else "Control"
@@ -660,6 +661,8 @@ def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thum
         save_draft(fr)
         _mark(key, title)
         log(f"  임시저장 완료")
+        if AUTO_PUBLISH or is_summary:
+            LEFT_DRAFT.append(title or key)
     except Exception:
         SHOTS.mkdir(parents=True, exist_ok=True)
         shot = SHOTS / f"{key.replace('/', '_')}_{datetime.now(KST):%H%M%S}.png"
@@ -754,6 +757,10 @@ def run(day: str, only: int | None, with_summary: bool, redo: bool = False) -> N
                     log(f"  오류: {e}")
                     fail += 1
         log(f"끝: 예약·임시저장 {ok}개, 실패 {fail}개")
+        if LEFT_DRAFT:
+            log("⚠️ 예약 발행이 안 되고 임시저장에만 남은 글 — 네이버 '임시저장 글'에서 직접 예약/발행하세요:")
+            for t in LEFT_DRAFT:
+                log(f"   · {t}")
         ctx.close()
 
 
