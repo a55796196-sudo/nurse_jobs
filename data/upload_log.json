@@ -1,5 +1,61 @@
 [
  {
+  "key": "ig:2026-12-24/story-02",
+  "at": "2026-12-24T12:26+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "앰앰아이 보건관리자",
+  "link": "https://www.instagram.com/stories/live_in_fact/4058934915071311865"
+ },
+ {
+  "key": "ig:2026-12-24/story-01",
+  "at": "2026-12-24T12:24+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "고려대학교 안암병원 CRC",
+  "link": "https://www.instagram.com/stories/live_in_fact/4058933898043006983"
+ },
+ {
+  "key": "ig:2026-12-24/remind-01",
+  "at": "2026-12-24T12:21+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-24 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4058932547965531768"
+ },
+ {
+  "key": "blog:224528623496",
+  "at": "2026-12-24T12:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (공공기관)",
+  "title": "[서울] 국가생명윤리정책원 행정직(간호사 지원 가능) 정규직 채용 (~12/31)",
+  "link": "https://blog.naver.com/live_in_fact/224528623496"
+ },
+ {
+  "key": "blog:224528622051",
+  "at": "2026-12-24T11:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건관리자)",
+  "title": "[화성] 앰앰아이 보건관리자(간호사) 채용 (~12/31)",
+  "link": "https://blog.naver.com/live_in_fact/224528622051"
+ },
+ {
+  "key": "blog:224528621020",
+  "at": "2026-12-24T10:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (임상연구)",
+  "title": "[서울] 고려대학교 안암병원 임상약리학과 CRC(간호사 지원 가능) 계약직 채용 (~12/29)",
+  "link": "https://blog.naver.com/live_in_fact/224528621020"
+ },
+ {
+  "key": "blog:224528627301",
+  "at": "2026-12-24T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[12/24] 탈임상 간호사 채용공고 총정리 (진행 중 187건)",
+  "link": "https://blog.naver.com/live_in_fact/224528627301"
+ },
+ {
   "key": "ig:guides/2026-12-23",
   "at": "2026-12-23T19:27+09:00",
   "channel": "인스타",
