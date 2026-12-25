@@ -1,0 +1,23 @@
+{
+ "글1 희망학교": {
+  "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancList.do?mi=10502",
+  "ok": true,
+  "status": 200,
+  "hit": "5/9",
+  "why": ""
+ },
+ "글2 계성초등학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117056",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글3 롯데건설": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K120142612240023&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ }
+}
