@@ -4,6 +4,10 @@
 
 | 올라간 시각 (KST) | 채널 | 종류 | 내용 | 링크 |
 |---|---|---|---|---|
+| 2026-12-26 22:26 | 인스타 | 피드·가이드 카드뉴스 | 💡 임상연구 공고에 나오는 CRA·CTA·SSU·PV… 각각 무슨 일인지 한 번에 정리했습니다 | [열기](https://www.instagram.com/p/DhadPfpQ-YC/) |
+| 2026-12-26 22:18 | 인스타 | 스토리·공고 | 롯데건설 보건관리자 | [열기](https://www.instagram.com/stories/live_in_fact/4060682389188377744) |
+| 2026-12-26 22:15 | 인스타 | 스토리·공고 | 계성초등학교 보건교사(기간제) | [열기](https://www.instagram.com/stories/live_in_fact/4060680800592834184) |
+| 2026-12-26 16:00 | 블로그 | 가이드 (직무 알아보기) | 임상연구 직무 한눈에 보기: CRC·CRA·CTA·SSU·DM·PM·PV·RA·QA는 각각 무슨 일? (임상시험 직무 정리) | [열기](https://blog.naver.com/live_in_fact/224530982246) |
 | 2026-12-26 15:06 | 인스타 | 스토리·공고 | NAVER 산업보건 담당 | [열기](https://www.instagram.com/stories/live_in_fact/4060464987470479798) |
 | 2026-12-26 15:03 | 인스타 | 스토리·공고 | 현대로템 보건관리자 | [열기](https://www.instagram.com/stories/live_in_fact/4060463475365102733) |
 | 2026-12-26 15:00 | 인스타 | 스토리·공고 | 희망학교 보건교사(기간제) | [열기](https://www.instagram.com/stories/live_in_fact/4060462062856584843) |
