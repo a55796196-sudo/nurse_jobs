@@ -1,0 +1,16 @@
+{
+ "글1 서한": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K140112612240009&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+  "ok": true,
+  "status": 200,
+  "hit": "9/9",
+  "why": ""
+ },
+ "글2 에스포항병원": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141112612140026&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+  "ok": true,
+  "status": 200,
+  "hit": "4/4",
+  "why": ""
+ }
+}
