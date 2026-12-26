@@ -1,5 +1,37 @@
 [
  {
+  "key": "ig:2026-12-26/story-01",
+  "at": "2026-12-26T09:11+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "현대로템 보건관리자",
+  "link": "https://www.instagram.com/stories/live_in_fact/4060286532948606445"
+ },
+ {
+  "key": "ig:2026-12-26/remind-02",
+  "at": "2026-12-26T09:09+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-26 내일 마감 알림 02",
+  "link": "https://www.instagram.com/stories/live_in_fact/4060285536407289990"
+ },
+ {
+  "key": "ig:2026-12-26/remind-01",
+  "at": "2026-12-26T09:06+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-26 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4060284067453017979"
+ },
+ {
+  "key": "blog:224530975867",
+  "at": "2026-12-26T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[12/26] 탈임상 간호사 채용공고 총정리 (진행 중 194건)",
+  "link": "https://blog.naver.com/live_in_fact/224530975867"
+ },
+ {
   "key": "ig:2026-12-25/picks",
   "at": "2026-12-25T23:09+09:00",
   "channel": "인스타",
