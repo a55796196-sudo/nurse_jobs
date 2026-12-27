@@ -4,7 +4,7 @@
 - 널스빌리지: 공고 데이터의 isClosed·deletedAt·endDate
 - 고용24·인크루트: 상세 화면에 공고 제목이 그대로 있는지, '마감' 안내가 본문 위쪽에 있는지
 - 원문 주소가 직접 열리면(기관 홈페이지 등) 그 화면도 확인
-- 마감일 없는 '상시' 공고는 수집 후 30일이 지나면, 위에서 열려 있다고 확인되지 않는 한 총정리에서 뺀다
+- 마감일 없는 '상시' 공고는 수집 후 14일이 지나면, 위에서 열려 있다고 확인되지 않는 한 총정리에서 뺀다
 결과: data/closed.json {공고키: {"why": 이유, "at": 날짜}} → 총정리(open_targets)에서 제외
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ STRIKES = ROOT / "data" / "verify_strikes.json"   # 서버 오류·제목 없음
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 # 본문 위쪽(제목 근처)에 나오는 마감 안내만 — 페이지 아래 안내문의 '마감된 채용정보' 같은 문구는 제외
 CLOSED_TOP = re.compile(r"(접수|모집|채용)\s*(가\s*)?(마감|종료)(되었|된\s*공고|됨)|마감된\s*공고입니다|삭제된\s*(게시물|공고)|존재하지\s*않는\s*(공고|게시물|페이지)|찾을\s*수\s*없는\s*(공고|페이지)")
-STALE_DAYS = 30
+STALE_DAYS = 14   # 12/27 사용자: 채용시 마감 공고가 일찍 닫혀도 오래 남던 문제로 30일 → 14일
 # GitHub 서버에서 접속이 막힌 사이트 (열어 봐야 오류만 남)
 NO_OPEN = ("saramin.co.kr", "jobkorea.co.kr", "wanted.co.kr")
 
