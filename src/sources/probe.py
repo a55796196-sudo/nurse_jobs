@@ -16,6 +16,14 @@ RECRUITER = [
     "snuh", "kbsmc", "hyumc", "kuh", "khmc", "eumc", "ajoumc", "hallym", "schmc", "cmc", "cmcseoul",
     "bohun", "comwel", "kohi", "khidi", "nhis", "hira", "redcross", "kdca", "kuksiwon", "kpcc", "kihasa",
     "khis", "nmhc", "ncmh", "ksmc", "drh", "hanyang", "dkuh", "gdph", "seoulmc", "brmh", "ilsanpaik",
+    # 12/27 추가 후보: 보건·의료 공공기관, 지방의료원, 대학병원
+    "nids", "drugsafe", "kids", "khepi", "neca", "kofih", "nrc", "kosha", "nps", "kead", "kmdia", "kpta",
+    "kpbma", "kcdc", "nhiss", "nhisilsan", "hiraa", "kirams", "kcch", "ncc", "kfda", "mfds", "nifds",
+    "khidi", "kohi", "koiha", "kona", "kfs", "khf", "lh", "kepco", "kogas", "kwater", "korail", "humetro",
+    "seoulmetro", "sisul", "kosaf", "kicox", "kotra", "kca", "kosmes", "keiti", "kiost",
+    "incheonmc", "suwonmc", "anseongmc", "uijeongbumc", "pocheonmc", "ichonmc", "gmc", "ghmc", "dmc",
+    "eumc", "kuhs", "dumc", "kyuh", "wkuh", "inha", "ewha", "sch", "hallym", "cmcnu", "catholic",
+    "kangdong", "kdh", "ndmc", "hyemin", "nowon", "seouluniv", "snubh", "amc", "smc", "smcrecruit",
 ]
 
 # Workday 공개 채용 API (CRO·제약). (tenant, wd번호, site)
@@ -56,8 +64,37 @@ def workday(tenant: str, wd: str, site: str) -> str:
         return f"실패 {type(e).__name__}"
 
 
+ALIO_WIDE = r"간호|보건|요양직|심사직|건강|의료|역학|감염|방역|임상|약무|CRC|CRA|산업안전|안전보건|(?<![A-Z])RA(?![A-Z])"
+
+
+def alio_wide() -> None:
+    """잡알리오 진행 중 공고 전체를 받아, 지금 필터(alio.py)에는 안 걸리고 넓힌 필터에만 걸리는 공고 제목을 찍는다."""
+    import os
+    import re
+    from . import alio
+    key = (os.environ.get("DATA_GO_KR_KEY") or "").strip()
+    if not key:
+        print("[alio-wide] 키 없음")
+        return
+    total, extra = 0, []
+    for page in range(1, 30):
+        items = alio._get({"serviceKey": key, "pageNo": page, "numOfRows": 100, "resultType": "json", "ongoingYn": "Y"}).json().get("result") or []
+        total += len(items)
+        for it in items:
+            text = " ".join(str(it.get(k) or "") for k in ("recrutPbancTtl", "ncsCdNmLst", "aplyQlfcCn", "prefCondCn", "recrutSeNm"))
+            now = alio.NURSE_PATTERN.search(text) or alio.MED_PATTERN.search(text) or alio.MED_ORG.search(str(it.get("instNm") or ""))
+            if not now and re.search(ALIO_WIDE, text):
+                extra.append(f"{it.get('instNm')} | {it.get('recrutPbancTtl')} | {it.get('ncsCdNmLst')} | ~{it.get('pbancEndYmd')}")
+        if len(items) < 100:
+            break
+    print(f"[alio-wide] 진행 중 전체 {total}건, 넓힌 필터에만 걸린 {len(extra)}건")
+    for x in extra:
+        print("  ", x[:200])
+
+
 if __name__ == "__main__":
-    for h in RECRUITER:
+    alio_wide()
+    for h in dict.fromkeys(RECRUITER):
         print(f"[recruiter] {h}: {recruiter(h)}")
     for t in WORKDAY:
         print(f"[workday] {t[0]}: {workday(*t)}")
