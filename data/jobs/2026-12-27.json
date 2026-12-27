@@ -376,7 +376,8 @@
    "origin_text": "",
    "search_kw": "보건관리자",
    "source_name": "고용24",
-   "shortlist": true
+   "shortlist": true,
+   "moved_to": "2026-12-28"
   },
   "is_target": true,
   "category": "기업",
@@ -394,7 +395,7 @@
    "서울보건관리자",
    "보건관리자채용"
   ],
-  "blog_pick": true,
+  "blog_pick": false,
   "qualifications": [
    "보건관리자 선임 가능 자격자",
    "경력 3년 이상",
@@ -449,7 +450,8 @@
    "origin_text": "",
    "search_kw": "보건관리자",
    "source_name": "고용24",
-   "shortlist": true
+   "shortlist": true,
+   "moved_to": "2026-12-28"
   },
   "is_target": true,
   "category": "기업",
@@ -465,7 +467,7 @@
    "포항간호사",
    "병원보건관리자"
   ],
-  "blog_pick": true,
+  "blog_pick": false,
   "qualifications": [
    "경력 3년 이상",
    "학력무관"
