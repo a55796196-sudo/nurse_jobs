@@ -129,7 +129,7 @@ def post_title(job: Job) -> str:
     emp = "" if "강사" in role else _title_emp(job)
     if emp and emp in role:
         emp = ""
-    if "간호" not in role and "교사" not in role:
+    if "간호" not in role and "교사" not in role and not job.extra.get("no_nurse_suffix"):   # 간호사 면허로 지원 불가한 공고 (사용자 12/27)
         role += "(간호사)" if "보건" in role else "(간호사 지원 가능)"
     reg = region(job)
     head = f"[{reg}] " if reg else ""

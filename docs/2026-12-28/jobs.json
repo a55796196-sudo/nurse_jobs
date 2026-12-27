@@ -173,7 +173,8 @@
    "search_kw": "보건관리자",
    "source_name": "고용24",
    "shortlist": true,
-   "work24_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141112612140026&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet"
+   "work24_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141112612140026&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+   "no_nurse_suffix": true
   },
   "is_target": true,
   "category": "기업",
