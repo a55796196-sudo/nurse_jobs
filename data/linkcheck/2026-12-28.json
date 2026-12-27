@@ -1,0 +1,28 @@
+{
+ "글1 국립중앙의료원": {
+  "url": "https://nmc.recruiter.co.kr/career/jobs/137408",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글2 세브란스병원": {
+  "url": "https://yuhs.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276054",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글3 (주)엠이에스티": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55925181",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글4 주식회사애플트리컴퍼니": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K120232612110013&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ }
+}
