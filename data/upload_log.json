@@ -1,5 +1,29 @@
 [
  {
+  "key": "ig:2026-12-27/story-01",
+  "at": "2026-12-27T10:41+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "서한 보건관리자",
+  "link": "https://www.instagram.com/stories/live_in_fact/4061056508704030347"
+ },
+ {
+  "key": "ig:2026-12-27/remind-02",
+  "at": "2026-12-27T10:38+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-27 내일 마감 알림 02",
+  "link": "https://www.instagram.com/stories/live_in_fact/4061055043501309071"
+ },
+ {
+  "key": "ig:2026-12-27/remind-01",
+  "at": "2026-12-27T10:35+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-27 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4061053546543941813"
+ },
+ {
   "key": "ig:guides/2026-12-26",
   "at": "2026-12-26T22:26+09:00",
   "channel": "인스타",
