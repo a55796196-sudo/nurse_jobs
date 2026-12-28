@@ -1,5 +1,53 @@
 [
  {
+  "key": "ig:2026-12-28/roundup",
+  "at": "2026-12-28T10:30+09:00",
+  "channel": "인스타",
+  "kind": "피드·총정리",
+  "title": "📋 12/28 기준 탈임상 간호사 채용공고 183건",
+  "link": "https://www.instagram.com/p/DheU6tXw19S/"
+ },
+ {
+  "key": "ig:2026-12-28/story-02",
+  "at": "2026-12-28T10:20+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "세브란스병원 간호사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4061770896547940326"
+ },
+ {
+  "key": "ig:2026-12-28/story-01",
+  "at": "2026-12-28T10:18+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "국립중앙의료원 일반연구원",
+  "link": "https://www.instagram.com/stories/live_in_fact/4061769475232385580"
+ },
+ {
+  "key": "ig:2026-12-28/remind-01",
+  "at": "2026-12-28T10:14+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-28 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4061767817349852533"
+ },
+ {
+  "key": "blog:224533022115",
+  "at": "2026-12-28T10:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (공공기관)",
+  "title": "[서울] 국립중앙의료원 닥터헬기·현장이송팀 일반연구원(간호사 지원 가능) 정규직 채용 (~12/29)",
+  "link": "https://blog.naver.com/live_in_fact/224533022115"
+ },
+ {
+  "key": "blog:224533029508",
+  "at": "2026-12-28T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[12/28] 탈임상 간호사 채용공고 총정리 (진행 중 183건)",
+  "link": "https://blog.naver.com/live_in_fact/224533029508"
+ },
+ {
   "key": "ig:guides/2026-12-27",
   "at": "2026-12-27T18:03+09:00",
   "channel": "인스타",
