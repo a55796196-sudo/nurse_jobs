@@ -352,33 +352,47 @@ def fill_tags(page, fr, tags: str) -> None:
 
 
 def select_category(fr, category: str) -> str:
-    """발행 창이 열린 상태에서 블로그 카테고리 선택. 'A > B' 이면 마지막 이름(B)으로 고름. 고른 이름을 돌려줌."""
+    """발행 창이 열린 상태에서 블로그 카테고리 선택. 'A > B' 이면 마지막 이름(B)으로 고름. 고른 이름을 돌려줌.
+    목록이 늦게 뜨거나 하위 카테고리가 아래쪽에 있어 못 찾던 문제(12/24·12/29 '직무알아보기') → 최대 3번 다시 열고, 목록을 스크롤해 찾음."""
     base = category.split(">")[-1].strip()
     names = list(dict.fromkeys([base, base.replace("·", "/"), base.replace("/", "·"), base.replace("·", "")]))
-    fr.locator("button[class*='selectbox_button'], [class*='option_category'] button").first.click()
-    pause(0.8, 1.2)
+    key = base.replace(" ", "").replace("·", "").replace("/", "")
+    btn = lambda: fr.locator("button[class*='selectbox_button'], [class*='option_category'] button").first
     name = None
-    for nm in names:   # 블로그 카테고리 이름이 '산업간호사/기업'처럼 다른 구분자일 수 있음
-        item = fr.locator(f"[class*='option_list'] :text-is('{nm}'), label:text-is('{nm}'), span:text-is('{nm}')").first
-        if item.count():
-            item.click()
-            name = nm
-            break
-    if not name:   # 띄어쓰기만 다른 경우('직무알아보기' vs '직무 알아보기', 12/13)
-        key = base.replace(" ", "").replace("·", "").replace("/", "")
-        items = fr.locator("[class*='option_list'] label, [class*='option_list'] span")
-        for i in range(items.count()):
-            it = items.nth(i)
-            t = (it.inner_text() or "").strip()
-            if t and t.replace(" ", "").replace("·", "").replace("/", "") == key:
-                it.click()
-                name = t
+    for attempt in range(3):
+        if attempt:
+            pause(1.5, 2.5)
+        btn().click()
+        pause(1.2 + attempt, 1.8 + attempt)   # 목록이 다 뜰 때까지 (다시 열 때마다 더 기다림)
+        for nm in names:   # 블로그 카테고리 이름이 '산업간호사/기업'처럼 다른 구분자일 수 있음
+            item = fr.locator(f"[class*='option_list'] :text-is('{nm}'), label:text-is('{nm}'), span:text-is('{nm}')").first
+            if item.count():
+                item.scroll_into_view_if_needed(timeout=3000)
+                item.click()
+                name = nm
                 break
+        if not name:   # 띄어쓰기만 다른 경우('직무알아보기' vs '직무 알아보기'), 글 수 표시가 붙은 경우
+            items = fr.locator("[class*='option_list'] label, [class*='option_list'] span, [class*='option_list'] li")
+            for i in range(items.count()):
+                it = items.nth(i)
+                t = (it.inner_text() or "").strip()
+                tk = re.sub(r"\(\d+\)$", "", t).replace(" ", "").replace("·", "").replace("/", "")
+                if t and tk == key:
+                    it.scroll_into_view_if_needed(timeout=3000)
+                    it.click()
+                    name = t
+                    break
+        if name:
+            break
+        try:   # 다음 시도 전에 열린 목록 닫기
+            btn().click()
+        except Exception:  # noqa: BLE001
+            pass
     if not name:
-        raise RuntimeError(f"카테고리 '{base}'를 목록에서 못 찾음")
+        raise RuntimeError(f"카테고리 '{base}'를 목록에서 못 찾음 (3번 시도)")
     pause(0.8, 1.2)
-    shown = fr.locator("button[class*='selectbox_button'], [class*='option_category'] button").first.inner_text()
-    if name not in shown:
+    shown = btn().inner_text()
+    if re.sub(r"\s", "", name) not in re.sub(r"\s", "", shown):
         raise RuntimeError(f"카테고리 선택 확인 실패 ({shown.strip()[:20]})")
     return name
 
