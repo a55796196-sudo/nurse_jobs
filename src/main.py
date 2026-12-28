@@ -215,15 +215,16 @@ def already_posted(j: Job, prev: list[Job]) -> Job | None:
     return None
 
 
-def backlog(day: str) -> list[Job]:
-    """아직 블로그에 안 올린, 마감 전(내일 이후) 탈임상 공고. 수도권 → 마감 빠른 순."""
+def backlog(day: str, include_discovery: bool = False) -> list[Job]:
+    """아직 블로그에 안 올린, 마감 전(내일 이후) 탈임상 공고. 수도권 → 마감 빠른 순.
+    include_discovery=True 면 원문 링크를 아직 못 찾은 너스케입·인크루트 등 찾기 용도 공고도 포함 (후보 비교용, 12/29)."""
     posted, seen_keys, out = load_posted(), set(), []
     prev = None
     closed = closed_keys()   # 마감일이 없거나 남아 있어도 실제로 닫힌 공고(상시채용 등)는 후보·대기열에서 뺌
     files = sorted((DATA / "jobs").glob("*.json"), reverse=True)
     for f in files:
         for j in read_jobs(f):
-            if not j.is_target or j.key in posted or j.key in seen_keys or j.key in closed or is_headhunt(j) or nurscape_only(j):
+            if not j.is_target or j.key in posted or j.key in seen_keys or j.key in closed or is_headhunt(j) or (nurscape_only(j) and not include_discovery):
                 continue
             if j.deadline and j.deadline <= day:
                 continue
@@ -467,9 +468,23 @@ def main() -> None:
     elif cmd == "backlog":  # 대기열 보기: python -m src.main backlog [날짜]
         for j in backlog(day):
             print(f"{j.key} | {j.org} | {j.job_role or j.title[:30]} | {j.location} | ~{j.deadline}")
+    elif cmd == "candidates":  # 글 고르기 전 후보 전체: 오늘 새 공고 + 이전 공고(모든 출처, 원문 필요 표시)
+        posted = load_posted()
+        new = [j for j in (read_jobs(inbox_file) if inbox_file.exists() else []) if j.is_target and j.key not in posted
+               and not (j.deadline and j.deadline <= day)]
+        old = [j for j in backlog(day, include_discovery=True) if j.key not in {x.key for x in new}]
+        rows = [("신규", j) for j in new] + [("이전", j) for j in old]
+        rows.sort(key=lambda r: (not any(c in (r[1].location or "") for c in CAPITAL), r[1].deadline or "9999"))
+        for tag, j in rows:
+            marks = " ".join(m for m in (
+                "★후보" if j.extra.get("shortlist") else "",
+                "❓원문필요(캡처)" if nurscape_only(j) else "",
+                "카페" if j.source == "navercafe" else "") if m)
+            print(f"[{tag}] {j.key} | {j.org} | {j.job_role or j.title[:30]} | {j.subcategory or ''} | {j.location} | ~{j.deadline} {marks}")
+        print(f"총 {len(rows)}건 (신규 {len(new)} / 이전 {len(old)}, 원문필요 {sum(nurscape_only(j) for _, j in rows)})")
     elif cmd == "backlog-add":  # 대기열 공고를 그날 inbox 에 추가: python -m src.main backlog-add 날짜 KEY [KEY...]
         keys = set(sys.argv[3:])
-        add = [j for j in backlog(day) if j.key in keys]
+        add = [j for j in backlog(day, include_discovery=True) if j.key in keys]
         for j in add:
             j.blog_pick = True
         cur = read_jobs(inbox_file) if inbox_file.exists() else []
