@@ -4637,8 +4637,8 @@
    "roundup": false
   },
   "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
+  "category": "연구",
+  "subcategory": "임상연구",
   "job_role": "Clinical Consultant",
   "summary": "미래컴퍼니 수술로봇사업부문 복강경 수술로봇 Clinical Consultant(임상영업) 정규직. 간호사 면허가 필수이고 경력 3년 이상이 필요합니다.",
   "requirements": [
@@ -4788,7 +4788,7 @@
   "source_id": "607201",
   "title": "분당서울대병원 순환기내과 연구간호사 채용 공고",
   "org": "분당서울대학교병원",
-  "url": "mailto:r1756@snubh.org",
+  "url": "https://job.nurscape.net/Jobs/Details/607201",
   "deadline": "2027-02-10",
   "location": "경기 성남시",
   "employment_type": "교수 개인연구원",
@@ -4799,8 +4799,7 @@
    "nurse_fg": "연구간호사(CRC)",
    "career": "경력무관",
    "source_name": "기관 공고",
-   "roundup": false,
-   "apply": "이메일 접수 r1756@snubh.org (파일명: CRC_지원자 이름 / 이력서·자기소개서)"
+   "roundup": true
   },
   "is_target": true,
   "category": "연구",
@@ -4819,7 +4818,7 @@
    "순환기내과",
    "성남연구간호사"
   ],
-  "blog_pick": true,
+  "blog_pick": false,
   "qualifications": [
    "간호사 면허 소지자",
    "CRC 또는 임상 간호 경력 최소 1년 이상",
@@ -4828,7 +4827,7 @@
   "preferred": [
    "임상시험 종사자 교육 이수자"
   ],
-  "process": "서류전형 → 면접 (서류 합격자에게 개별 통보)",
+  "process": null,
   "headcount": "1명",
   "blog_comment": null,
   "ig_tip": "임상 1년 차 이상이 첫 CRC 경력을 쌓기 좋은 대학병원 연구팀입니다. 4대보험이 아닌 2대보험이라 건강보험·연금은 따로 챙겨야 합니다.",

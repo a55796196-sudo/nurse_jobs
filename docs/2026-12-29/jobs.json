@@ -621,10 +621,89 @@
  },
  {
   "source": "nurscape",
+  "source_id": "606308",
+  "title": "[미래컴퍼니] 의료기기(수술로봇) Clinical Consultant",
+  "org": "미래컴퍼니",
+  "url": "https://www.meerecompany.com/",
+  "deadline": "2027-02-02",
+  "location": "서울 송파구",
+  "employment_type": "정규직",
+  "raw_text": "[의료기기회사] 미래컴퍼니 · [미래컴퍼니] 의료기기(수술로봇) Clinical Consultant · 정규직 · 서울 · 3년 이상 · ~ 02-02 (화)",
+  "start_date": null,
+  "extra": {
+   "list_text": "미래컴퍼니 · [미래컴퍼니] 의료기기(수술로봇) Clinical Consultant · 정규직 · 서울 · 3년 이상 · ~ 02-02 (화)",
+   "nurse_fg": "의료기기회사",
+   "career": "3년 이상",
+   "source_name": "기관 공고",
+   "roundup": false
+  },
+  "is_target": true,
+  "category": "연구",
+  "subcategory": "임상연구",
+  "job_role": "Clinical Consultant",
+  "summary": "미래컴퍼니 수술로봇사업부문 복강경 수술로봇 Clinical Consultant(임상영업) 정규직. 간호사 면허가 필수이고 경력 3년 이상이 필요합니다.",
+  "requirements": [
+   "간호사 면허 필수",
+   "경력 3년 이상",
+   "4년제 대졸"
+  ],
+  "tags": [
+   "미래컴퍼니채용",
+   "수술로봇",
+   "의료기기회사",
+   "임상영업",
+   "간호사이직"
+  ],
+  "blog_pick": true,
+  "qualifications": [
+   "간호사 면허 소지",
+   "경력 3년 이상",
+   "대학교(4년) 졸업"
+  ],
+  "preferred": [
+   "로봇·복강경 수술 등의 경력자",
+   "전담간호사(SA) 경력",
+   "의료기기 영업 업무 경험",
+   "원활한 커뮤니케이션 능력",
+   "컴퓨터 활용(PPT 등)"
+  ],
+  "process": "지원서 접수 → 1차 면접 → 2차 면접 → 처우 협의",
+  "headcount": null,
+  "blog_comment": null,
+  "ig_tip": "수술실·복강경 경력 3년 이상 간호사가 의료기기 회사로 옮기기 좋은 정규직입니다. 임상영업 직무라 병원 방문과 고객 응대가 업무의 중심입니다.",
+  "department": null,
+  "salary": "약 333~583만원",
+  "work_hours": "주 5일(월~금) 08:30~17:30",
+  "benefits": [
+   "4대보험, 연·월차, 경조금",
+   "직원식당, 기숙사 제공, 직원 편의시설",
+   "복지포인트, 사내대출제도",
+   "건강검진·건강상담, 의료비·가족의료비 지원",
+   "교육비 지원",
+   "우수사원·우수제안·우수팀 포상",
+   "명절·생일·창립기념일 선물, 웰컴키트"
+  ],
+  "faq": [],
+  "intro": "수술실·복강경 경력을 살려 병원 밖으로 나갈 수 있는 의료기기 회사 정규직입니다. 국내 최초 복강경 수술로봇을 만든 코스닥 상장사로, 연봉 범위가 4,000~7,000만원으로 공개돼 있습니다.",
+  "salary_detail": [
+   "연봉 4,000~7,000만원 (회사 내규에 따름)"
+  ],
+  "duties": [
+   "신규 설치 교육 및 임상 컨설팅을 통한 수술 CASE 증대",
+   "사용자 사용 패턴 분석 기반 Revo 수술 컨설팅 제공",
+   "주요 고객과의 장기적 파트너십 구축 및 Revo 수술 솔루션 사업 전략 구현"
+  ],
+  "contract_period": null,
+  "address": "서울 송파구 송파대로 167, 테라타워 B동 7층 문정오피스1 (8호선 문정역 2번 출구 3분)",
+  "deadline_time": "23:00",
+  "education": "대학교(4년) 졸업"
+ },
+ {
+  "source": "nurscape",
   "source_id": "607201",
   "title": "분당서울대병원 순환기내과 연구간호사 채용 공고",
   "org": "분당서울대학교병원",
-  "url": "mailto:r1756@snubh.org",
+  "url": "https://job.nurscape.net/Jobs/Details/607201",
   "deadline": "2027-02-10",
   "location": "경기 성남시",
   "employment_type": "교수 개인연구원",
@@ -635,8 +714,7 @@
    "nurse_fg": "연구간호사(CRC)",
    "career": "경력무관",
    "source_name": "기관 공고",
-   "roundup": false,
-   "apply": "이메일 접수 r1756@snubh.org (파일명: CRC_지원자 이름 / 이력서·자기소개서)"
+   "roundup": true
   },
   "is_target": true,
   "category": "연구",
@@ -655,7 +733,7 @@
    "순환기내과",
    "성남연구간호사"
   ],
-  "blog_pick": true,
+  "blog_pick": false,
   "qualifications": [
    "간호사 면허 소지자",
    "CRC 또는 임상 간호 경력 최소 1년 이상",
@@ -664,7 +742,7 @@
   "preferred": [
    "임상시험 종사자 교육 이수자"
   ],
-  "process": "서류전형 → 면접 (서류 합격자에게 개별 통보)",
+  "process": null,
   "headcount": "1명",
   "blog_comment": null,
   "ig_tip": "임상 1년 차 이상이 첫 CRC 경력을 쌓기 좋은 대학병원 연구팀입니다. 4대보험이 아닌 2대보험이라 건강보험·연금은 따로 챙겨야 합니다.",
@@ -768,84 +846,5 @@
   "address": "한국(고객사 배치, 하이브리드)",
   "deadline_time": null,
   "education": "학사 이상 또는 간호사(RN)"
- },
- {
-  "source": "nurscape",
-  "source_id": "606308",
-  "title": "[미래컴퍼니] 의료기기(수술로봇) Clinical Consultant",
-  "org": "미래컴퍼니",
-  "url": "https://www.meerecompany.com/",
-  "deadline": "2027-02-02",
-  "location": "서울 송파구",
-  "employment_type": "정규직",
-  "raw_text": "[의료기기회사] 미래컴퍼니 · [미래컴퍼니] 의료기기(수술로봇) Clinical Consultant · 정규직 · 서울 · 3년 이상 · ~ 02-02 (화)",
-  "start_date": null,
-  "extra": {
-   "list_text": "미래컴퍼니 · [미래컴퍼니] 의료기기(수술로봇) Clinical Consultant · 정규직 · 서울 · 3년 이상 · ~ 02-02 (화)",
-   "nurse_fg": "의료기기회사",
-   "career": "3년 이상",
-   "source_name": "기관 공고",
-   "roundup": false
-  },
-  "is_target": true,
-  "category": "기타",
-  "subcategory": "기타",
-  "job_role": "Clinical Consultant",
-  "summary": "미래컴퍼니 수술로봇사업부문 복강경 수술로봇 Clinical Consultant(임상영업) 정규직. 간호사 면허가 필수이고 경력 3년 이상이 필요합니다.",
-  "requirements": [
-   "간호사 면허 필수",
-   "경력 3년 이상",
-   "4년제 대졸"
-  ],
-  "tags": [
-   "미래컴퍼니채용",
-   "수술로봇",
-   "의료기기회사",
-   "임상영업",
-   "간호사이직"
-  ],
-  "blog_pick": true,
-  "qualifications": [
-   "간호사 면허 소지",
-   "경력 3년 이상",
-   "대학교(4년) 졸업"
-  ],
-  "preferred": [
-   "로봇·복강경 수술 등의 경력자",
-   "전담간호사(SA) 경력",
-   "의료기기 영업 업무 경험",
-   "원활한 커뮤니케이션 능력",
-   "컴퓨터 활용(PPT 등)"
-  ],
-  "process": "지원서 접수 → 1차 면접 → 2차 면접 → 처우 협의",
-  "headcount": null,
-  "blog_comment": null,
-  "ig_tip": "수술실·복강경 경력 3년 이상 간호사가 의료기기 회사로 옮기기 좋은 정규직입니다. 임상영업 직무라 병원 방문과 고객 응대가 업무의 중심입니다.",
-  "department": null,
-  "salary": "약 333~583만원",
-  "work_hours": "주 5일(월~금) 08:30~17:30",
-  "benefits": [
-   "4대보험, 연·월차, 경조금",
-   "직원식당, 기숙사 제공, 직원 편의시설",
-   "복지포인트, 사내대출제도",
-   "건강검진·건강상담, 의료비·가족의료비 지원",
-   "교육비 지원",
-   "우수사원·우수제안·우수팀 포상",
-   "명절·생일·창립기념일 선물, 웰컴키트"
-  ],
-  "faq": [],
-  "intro": "수술실·복강경 경력을 살려 병원 밖으로 나갈 수 있는 의료기기 회사 정규직입니다. 국내 최초 복강경 수술로봇을 만든 코스닥 상장사로, 연봉 범위가 4,000~7,000만원으로 공개돼 있습니다.",
-  "salary_detail": [
-   "연봉 4,000~7,000만원 (회사 내규에 따름)"
-  ],
-  "duties": [
-   "신규 설치 교육 및 임상 컨설팅을 통한 수술 CASE 증대",
-   "사용자 사용 패턴 분석 기반 Revo 수술 컨설팅 제공",
-   "주요 고객과의 장기적 파트너십 구축 및 Revo 수술 솔루션 사업 전략 구현"
-  ],
-  "contract_period": null,
-  "address": "서울 송파구 송파대로 167, 테라타워 B동 7층 문정오피스1 (8호선 문정역 2번 출구 3분)",
-  "deadline_time": "23:00",
-  "education": "대학교(4년) 졸업"
  }
 ]
