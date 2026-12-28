@@ -3922,7 +3922,8 @@
    "origin_text": "",
    "search_kw": "보건관리자",
    "source_name": "고용24",
-   "no_nurse_suffix": true
+   "no_nurse_suffix": true,
+   "shortlist": true
   },
   "is_target": true,
   "category": "기업",
@@ -3940,7 +3941,7 @@
    "산업위생관리기사",
    "부산보건관리자"
   ],
-  "blog_pick": true,
+  "blog_pick": false,
   "qualifications": [
    "산업위생관리기사 자격 소지자(필수)",
    "대졸(4년) 이상",
@@ -4085,7 +4086,8 @@
    "origin_url": null,
    "origin_text": "",
    "search_kw": "연구간호사",
-   "source_name": "고용24"
+   "source_name": "고용24",
+   "shortlist": true
   },
   "is_target": true,
   "category": "연구",
@@ -4103,7 +4105,7 @@
    "대구연구간호사",
    "신경과"
   ],
-  "blog_pick": true,
+  "blog_pick": false,
   "qualifications": [
    "대학 졸업(2·3년제) 이상",
    "간호사 또는 임상병리사 면허증 소지자",
@@ -4413,7 +4415,8 @@
    "origin_url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55924787",
    "origin_text": "",
    "search_kw": "보건관리자",
-   "source_name": "고용24"
+   "source_name": "고용24",
+   "shortlist": true
   },
   "is_target": true,
   "category": "기업",
@@ -4430,7 +4433,7 @@
    "이천보건관리자",
    "보건관리자채용"
   ],
-  "blog_pick": true,
+  "blog_pick": false,
   "qualifications": [
    "경력무관",
    "대졸(2~3년) 이상"
@@ -4614,5 +4617,246 @@
   "address": "서울 중구 세종대로 39, 서울상공회의소 7층 (시청역 9번 출구 인근)",
   "deadline_time": "23:59",
   "education": "학사 이상(전공 무관)"
+ },
+ {
+  "source": "nurscape",
+  "source_id": "606308",
+  "title": "[미래컴퍼니] 의료기기(수술로봇) Clinical Consultant",
+  "org": "미래컴퍼니",
+  "url": "https://www.meerecompany.com/",
+  "deadline": "2027-02-02",
+  "location": "서울 송파구",
+  "employment_type": "정규직",
+  "raw_text": "[의료기기회사] 미래컴퍼니 · [미래컴퍼니] 의료기기(수술로봇) Clinical Consultant · 정규직 · 서울 · 3년 이상 · ~ 02-02 (화)",
+  "start_date": null,
+  "extra": {
+   "list_text": "미래컴퍼니 · [미래컴퍼니] 의료기기(수술로봇) Clinical Consultant · 정규직 · 서울 · 3년 이상 · ~ 02-02 (화)",
+   "nurse_fg": "의료기기회사",
+   "career": "3년 이상",
+   "source_name": "기관 공고",
+   "roundup": false
+  },
+  "is_target": true,
+  "category": "기타",
+  "subcategory": "기타",
+  "job_role": "Clinical Consultant",
+  "summary": "미래컴퍼니 수술로봇사업부문 복강경 수술로봇 Clinical Consultant(임상영업) 정규직. 간호사 면허가 필수이고 경력 3년 이상이 필요합니다.",
+  "requirements": [
+   "간호사 면허 필수",
+   "경력 3년 이상",
+   "4년제 대졸"
+  ],
+  "tags": [
+   "미래컴퍼니채용",
+   "수술로봇",
+   "의료기기회사",
+   "임상영업",
+   "간호사이직"
+  ],
+  "blog_pick": true,
+  "qualifications": [
+   "간호사 면허 소지",
+   "경력 3년 이상",
+   "대학교(4년) 졸업"
+  ],
+  "preferred": [
+   "로봇·복강경 수술 등의 경력자",
+   "전담간호사(SA) 경력",
+   "의료기기 영업 업무 경험",
+   "원활한 커뮤니케이션 능력",
+   "컴퓨터 활용(PPT 등)"
+  ],
+  "process": "지원서 접수 → 1차 면접 → 2차 면접 → 처우 협의",
+  "headcount": null,
+  "blog_comment": null,
+  "ig_tip": "수술실·복강경 경력 3년 이상 간호사가 의료기기 회사로 옮기기 좋은 정규직입니다. 임상영업 직무라 병원 방문과 고객 응대가 업무의 중심입니다.",
+  "department": null,
+  "salary": "약 333~583만원",
+  "work_hours": "주 5일(월~금) 08:30~17:30",
+  "benefits": [
+   "4대보험, 연·월차, 경조금",
+   "직원식당, 기숙사 제공, 직원 편의시설",
+   "복지포인트, 사내대출제도",
+   "건강검진·건강상담, 의료비·가족의료비 지원",
+   "교육비 지원",
+   "우수사원·우수제안·우수팀 포상",
+   "명절·생일·창립기념일 선물, 웰컴키트"
+  ],
+  "faq": [],
+  "intro": "수술실·복강경 경력을 살려 병원 밖으로 나갈 수 있는 의료기기 회사 정규직입니다. 국내 최초 복강경 수술로봇을 만든 코스닥 상장사로, 연봉 범위가 4,000~7,000만원으로 공개돼 있습니다.",
+  "salary_detail": [
+   "연봉 4,000~7,000만원 (회사 내규에 따름)"
+  ],
+  "duties": [
+   "신규 설치 교육 및 임상 컨설팅을 통한 수술 CASE 증대",
+   "사용자 사용 패턴 분석 기반 Revo 수술 컨설팅 제공",
+   "주요 고객과의 장기적 파트너십 구축 및 Revo 수술 솔루션 사업 전략 구현"
+  ],
+  "contract_period": null,
+  "address": "서울 송파구 송파대로 167, 테라타워 B동 7층 문정오피스1 (8호선 문정역 2번 출구 3분)",
+  "deadline_time": "23:00",
+  "education": "대학교(4년) 졸업"
+ },
+ {
+  "source": "nurscape",
+  "source_id": "605836",
+  "title": "[알피] AI 의료기기 임상연구원(Clinical Researcher)",
+  "org": "알피",
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55713606",
+  "deadline": "2026-12-31",
+  "location": "경기 성남시",
+  "employment_type": "정규직(수습 3개월)",
+  "raw_text": "[의료기기회사] 주식회사 알피 · [알피] AI 의료기기 임상연구원(Clinical Researcher) · 정규직 · 경기 · 3년 이상 · ~ 01-31 (일)",
+  "start_date": null,
+  "extra": {
+   "list_text": "주식회사 알피 · [알피] AI 의료기기 임상연구원(Clinical Researcher) · 정규직 · 경기 · 3년 이상 · ~ 01-31 (일)",
+   "nurse_fg": "의료기기회사",
+   "career": "3년 이상",
+   "source_name": "너스케입",
+   "roundup": false
+  },
+  "is_target": true,
+  "category": "연구",
+  "subcategory": "임상연구",
+  "job_role": "임상연구원",
+  "summary": "AI 심전도 분석 의료기기(ECG Buddy) 기업 알피의 임상연구원 정규직. 간호학 등 관련 전공에 관련 경력 3년 이상이 필요하고 유연근무제를 운영합니다.",
+  "requirements": [
+   "간호학·보건학 등 관련 전공",
+   "관련 경력 3년 이상",
+   "대졸 이상"
+  ],
+  "tags": [
+   "알피채용",
+   "ARPI",
+   "AI의료기기",
+   "임상연구원",
+   "판교채용"
+  ],
+  "blog_pick": true,
+  "qualifications": [
+   "학력: 대졸 이상",
+   "전공: 간호학, 보건학, 생명과학 등 관련 전공",
+   "경력: 관련 경력 3년 이상",
+   "연구계획서, 보고서, 논문 등 문서작업 경험이 있는 분"
+  ],
+  "preferred": [
+   "관련 자격 면허증 소지자",
+   "응급실 혹은 중환자실, 순환기내과 관련 근무 경력",
+   "의료기기, SaMD 임상시험 혹은 데이터 임상시험 경험",
+   "헬스케어 AI 관련 지식 보유",
+   "영어 문서 작성 및 독해 능력 우수",
+   "연구자 및 관련 담당자와 원활한 의사소통·협업 능력"
+  ],
+  "process": "서류전형 → 1차 면접 → 2차 면접 → 최종 합격",
+  "headcount": null,
+  "blog_comment": null,
+  "ig_tip": "CRC나 순환기 경력이 있고 연구 문서 작업을 해 본 간호사에게 맞는 정규직입니다. 지원은 사람인 온라인 이력서로만 받습니다.",
+  "department": null,
+  "salary": "면접 후 결정",
+  "work_hours": "유연근무제 (08:00~10:00 출근 / 17:00~19:00 퇴근)",
+  "benefits": [
+   "유연근무제, 자율 복장",
+   "점심 식대 제공, 사내 간식·커피 무제한",
+   "자유로운 휴가 사용(반차·반반차), 여름휴가 3일",
+   "명절 상여금",
+   "사내 워크샵 및 조직문화 프로그램",
+   "정부 지원제도(근로자 휴가지원사업, 중소기업 재직자 우대 저축공제, 청년 소득세 감면)"
+  ],
+  "faq": [],
+  "intro": "응급실·중환자실·순환기내과 경력이 우대 조건으로 직접 적힌 AI 의료기기 회사 임상연구원 정규직입니다. 출근 시간을 8~10시 사이에서 고르는 유연근무제를 운영하며, 마감이 12월 31일로 짧습니다.",
+  "salary_detail": [
+   "면접 후 결정 (수습기간 3개월, 수습 중 급여 동일)"
+  ],
+  "duties": [
+   "자사 AI SaMD 제품을 활용한 국내외 임상연구 기획 및 수행 관리",
+   "국내외 의료기관·연구자와의 공동연구 체계 구축 및 프로젝트 관리",
+   "임상연구 결과 기반 국내외 인허가 관련 임상 문서 작성 지원",
+   "연구용 임상 데이터 관리",
+   "선행연구·최신 의료 동향 및 임상 근거 조사·분석",
+   "논문 작성·투고·출판 등 학술 성과 창출 및 관리",
+   "의료진·연구자 대상 임상·학술 커뮤니케이션 지원",
+   "국내외 학술대회 참가 및 학술 세션·부스 운영 지원",
+   "마케팅·사업개발 등 유관부서의 임상·학술 콘텐츠 지원"
+  ],
+  "contract_period": null,
+  "address": "경기 성남시 분당구 성남대로331번길 8 킨스타워",
+  "deadline_time": "23:59",
+  "education": "대졸(4년제) 이상"
+ },
+ {
+  "source": "nurscape",
+  "source_id": "607201",
+  "title": "분당서울대병원 순환기내과 연구간호사 채용 공고",
+  "org": "분당서울대학교병원",
+  "url": "https://www.snubh.org/",
+  "deadline": "2027-02-10",
+  "location": "경기 성남시",
+  "employment_type": "교수 개인연구원",
+  "raw_text": "[연구간호사(CRC)] 분당서울대학교병원 · 분당서울대병원 순환기내과 연구간호사 채용 공고 · 교수님 개인연구원 · 경기 · 경력무관 · ~ 02-10 (수)",
+  "start_date": null,
+  "extra": {
+   "list_text": "분당서울대학교병원 · 분당서울대병원 순환기내과 연구간호사 채용 공고 · 교수님 개인연구원 · 경기 · 경력무관 · ~ 02-10 (수)",
+   "nurse_fg": "연구간호사(CRC)",
+   "career": "경력무관",
+   "source_name": "기관 공고",
+   "roundup": false
+  },
+  "is_target": true,
+  "category": "연구",
+  "subcategory": "임상연구",
+  "job_role": "연구간호사(CRC)",
+  "summary": "분당서울대병원 순환기내과 intervention 연구팀 CRC 1명(교수 개인 소속). 간호사 면허와 CRC 또는 임상 경력 1년 이상이 필요하고 평일 9시~17시 근무입니다.",
+  "requirements": [
+   "간호사 면허",
+   "CRC 또는 임상 경력 1년 이상",
+   "임상시험 종사자 교육 우대"
+  ],
+  "tags": [
+   "분당서울대병원",
+   "연구간호사채용",
+   "CRC채용",
+   "순환기내과",
+   "성남연구간호사"
+  ],
+  "blog_pick": true,
+  "qualifications": [
+   "간호사 면허 소지자",
+   "CRC 또는 임상 간호 경력 최소 1년 이상",
+   "대학(2·3년제) 이상"
+  ],
+  "preferred": [
+   "임상시험 종사자 교육 이수자"
+  ],
+  "process": "서류전형 → 면접 (이메일 접수: r1756@snubh.org, 파일명 CRC_지원자 이름)",
+  "headcount": "1명",
+  "blog_comment": null,
+  "ig_tip": "임상 1년 차 이상이 첫 CRC 경력을 쌓기 좋은 대학병원 연구팀입니다. 4대보험이 아닌 2대보험이라 건강보험·연금은 따로 챙겨야 합니다.",
+  "department": "순환기내과",
+  "salary": "월 약 278만원",
+  "work_hours": "주 5일 09:00~17:00",
+  "benefits": [
+   "개인 책상·PC",
+   "설·추석 명절 선물",
+   "연구 관련 국내 학회 및 해외 연구자 모임 참여",
+   "임상시험 종사자 교육비",
+   "1년 이상 근무 시 의료비 감면",
+   "식비 지원, 직원식당",
+   "출퇴근 셔틀",
+   "연차: 기본 5일(연차별 2일씩 추가, 최대 15개)+생휴"
+  ],
+  "faq": [],
+  "intro": "임상 경력 1년이면 상급종합병원 순환기내과 CRC로 옮길 수 있는 자리입니다. 교수 11명과 연구원 30명 규모의 팀에서 연구자 주도 연구부터 글로벌 2·3상 시험까지 경험할 수 있습니다.",
+  "salary_detail": [
+   "월 2,783,990원 (세전)",
+   "2대보험(고용·산재)만 가입",
+   "1년 이상 근무 시 퇴직금 지급"
+  ],
+  "duties": [
+   "CRC 업무 (SIT·IIT·의료기기 임상시험)"
+  ],
+  "contract_period": null,
+  "address": "경기 성남시 분당구 구미로173번길 82 (병원 1동 내 사무실 또는 헬스케어혁신파크 3층)",
+  "deadline_time": "23:00",
+  "education": "대학(2·3년제) 이상"
  }
 ]
