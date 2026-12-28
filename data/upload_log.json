@@ -1,5 +1,69 @@
 [
  {
+  "key": "ig:2026-12-28/picks",
+  "at": "2026-12-28T17:31+09:00",
+  "channel": "인스타",
+  "kind": "인스타",
+  "title": "2026-12-28/picks",
+  "link": "https://www.instagram.com/p/DhfFGMkFssF/"
+ },
+ {
+  "key": "ig:2026-12-28/story-05",
+  "at": "2026-12-28T17:24+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "에스포항병원 보건관리자",
+  "link": "https://www.instagram.com/stories/live_in_fact/4061984122889255393"
+ },
+ {
+  "key": "ig:2026-12-28/story-04",
+  "at": "2026-12-28T17:22+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "서한 보건관리자",
+  "link": "https://www.instagram.com/stories/live_in_fact/4061983079640008022"
+ },
+ {
+  "key": "ig:2026-12-28/story-03",
+  "at": "2026-12-28T17:19+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "(주)엠이에스티 보건관리자",
+  "link": "https://www.instagram.com/stories/live_in_fact/4061981601776900320"
+ },
+ {
+  "key": "blog:224533028286",
+  "at": "2026-12-28T14:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건관리자)",
+  "title": "[포항] 에스포항병원 보건관리자 정규직 채용 (~2/13)",
+  "link": "https://blog.naver.com/live_in_fact/224533028286"
+ },
+ {
+  "key": "blog:224533027033",
+  "at": "2026-12-28T13:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건관리자)",
+  "title": "[서울] 서한 보건관리자(간호사) 계약직 채용 (~1/31)",
+  "link": "https://blog.naver.com/live_in_fact/224533027033"
+ },
+ {
+  "key": "blog:224533025342",
+  "at": "2026-12-28T12:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건관리자)",
+  "title": "[안산] 엠이에스티 보건관리자(간호사) 계약직 채용 (~1/23)",
+  "link": "https://blog.naver.com/live_in_fact/224533025342"
+ },
+ {
+  "key": "blog:224533023560",
+  "at": "2026-12-28T11:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (임상연구)",
+  "title": "[서울] 세브란스병원 임상시험센터 간호사 계약직 채용 (~12/31)",
+  "link": "https://blog.naver.com/live_in_fact/224533023560"
+ },
+ {
   "key": "ig:2026-12-28/roundup",
   "at": "2026-12-28T10:30+09:00",
   "channel": "인스타",
