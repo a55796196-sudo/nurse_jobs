@@ -15,6 +15,7 @@
     python tools/naver_draft.py --only 1          글 1번만 (시험용)
     python tools/naver_draft.py 2026-12-04 --redo --no-summary --only 1,3,5   그날 1·3·5번 글만 다시
     python tools/naver_draft.py 2026-12-06 --redo --only 0         그날 총정리만 다시 (0 = 총정리)
+    python tools/naver_draft.py 2026-12-28 --redo --guide          그날 가이드 글만 다시
     python tools/naver_draft.py --no-summary      전체 정리 글은 빼고 (기본: 함께 저장)
     python tools/naver_draft.py 2026-11-22 --redo 이미 임시저장한 날짜를 다시 저장 (글이 수정됐을 때)
     python tools/naver_draft.py --time 08:30      예약 발행 시각 바꾸기 (기본 09:00, 10분 단위)
@@ -688,7 +689,7 @@ def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thum
         page.close()
 
 
-def run(day: str, only: int | None, with_summary: bool, redo: bool = False) -> None:
+def run(day: str, only: int | None, with_summary: bool, redo: bool = False, guide_only: bool = False) -> None:
     from playwright.sync_api import sync_playwright
     if not BLOG_ID:
         sys.exit("NAVER_BLOG_ID 환경변수에 블로그 아이디를 넣어주세요.")
@@ -738,6 +739,8 @@ def run(day: str, only: int | None, with_summary: bool, redo: bool = False) -> N
         # 1) 그날 공고 글  2) 그날 날짜의 주말 가이드 글 (미리 써둔 다음 주 가이드는 그 날짜가 되면 저장)
         for path in (day, f"guides/{day}"):
             if path.startswith("guides/") and only is not None:
+                continue
+            if guide_only and not path.startswith("guides/"):   # --guide: 그날 가이드 글만 (12/28)
                 continue
             work.goto(f"{PAGES}/{path}/", wait_until="domcontentloaded")
             if work.locator("button[onclick^=\"copyText('pt\"]").count() == 0:
@@ -830,7 +833,7 @@ def _main() -> None:
             if now.hour >= 15:
                 days.append((t + timedelta(days=1)).isoformat())
         for day in days:
-            run(day, only, "--no-summary" not in args, "--redo" in args)
+            run(day, only, "--no-summary" not in args, "--redo" in args, "--guide" in args)
 
 
 if __name__ == "__main__":
