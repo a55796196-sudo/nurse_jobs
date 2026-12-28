@@ -500,6 +500,7 @@ def build(path: Path, docs: Path) -> Path:
     out = docs / "guides" / day
     out.mkdir(parents=True, exist_ok=True)
     cards = render(g, out)
+    (out / "ready.json").unlink(missing_ok=True)   # 내용이 바뀌면 독자 검토를 다시 해야 함 (guide-ready, 사용자 12/28)
     thumb(g).save(out / "thumb.png")
     imgs = "".join(f'<a href="{p.name}" download><img src="{p.name}" alt="카드 {i}"></a>' for i, p in enumerate(cards))
     tg = " ".join("#" + t for t in tags(g))
@@ -551,8 +552,10 @@ def index_items(docs: Path) -> list[str]:
         except (OSError, ValueError):
             meta = {"title": "", "category": ""}
         wd = "월화수목금토일"[date.fromisoformat(d.name).weekday()]
-        return (f'<li class="g" data-date="{d.name}" data-title="{_e(meta["title"])}"><a href="guides/{d.name}/">{d.name} ({wd})</a> '
-                f'<span class="muted">· {_e(meta["category"])}</span><br>{_e(meta["title"])}</li>')
+        rv = (d / "ready.json").exists()
+        flag = "" if rv or d.name < today else ' <b style="color:#c0392b">⚠️ 독자 검토 안 됨</b>'
+        return (f'<li class="g" data-date="{d.name}" data-title="{_e(meta["title"])}" data-reviewed="{int(rv)}"><a href="guides/{d.name}/">{d.name} ({wd})</a> '
+                f'<span class="muted">· {_e(meta["category"])}</span>{flag}<br>{_e(meta["title"])}</li>')
 
     items = []
     if upcoming:
@@ -646,7 +649,7 @@ if (tm.length) {
     const d = li.dataset.date, w = document.createElement('div');
     w.style.cssText = 'display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap';
     w.innerHTML = `<a href="guides/${d}/"><img src="guides/${d}/card-00.jpg" alt="표지" style="width:150px;border-radius:8px;border:1px solid var(--line)"></a>
-      <div style="flex:1;min-width:180px"><b>${d}</b><br><a href="guides/${d}/">${li.dataset.title}</a><p class="muted" style="margin:6px 0">눌러서 블로그 본문·카드뉴스 전체를 확인하세요. 고칠 점은 채팅으로 알려 주세요.</p></div>`;
+      <div style="flex:1;min-width:180px"><b>${d}</b>${li.dataset.reviewed === '1' ? '' : ' <b style="color:#c0392b">⚠️ 독자 검토 안 됨</b>'}<br><a href="guides/${d}/">${li.dataset.title}</a><p class="muted" style="margin:6px 0">눌러서 블로그 본문·카드뉴스 전체를 확인하세요. 고칠 점은 채팅으로 알려 주세요.</p></div>`;
     box.appendChild(w);
   });
 }

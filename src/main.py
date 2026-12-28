@@ -7,6 +7,7 @@
   python -m src.main sample           # 샘플 데이터로 동작 확인
   python -m src.main guide-check 날짜  # 주말 가이드 글(data/guides/날짜.json) 검사
   python -m src.main guide-build 날짜  # 가이드 글 → docs/guides/날짜/ (블로그·카드뉴스)
+  python -m src.main guide-ready 날짜 "메모"  # 독자 입장 검토 완료 기록 (build 하면 지워짐)
 
 분류는 두 가지 방법 중 하나로 합니다.
   A) 예약된 Claude Code 세션이 inbox 파일을 직접 읽고 분류 필드를 채움 (구독 사용, 추가 비용 없음)
@@ -498,8 +499,12 @@ def main() -> None:
         from . import review
         if cmd == "linkcheck":
             review.linkcheck(day)
-        elif cmd == "ready":
-            review.ready(day)
+        elif cmd == "ready":   # 독자 입장 검토 메모 필수 (사용자 12/28)
+            note = " ".join(sys.argv[3:]).strip()
+            if len(note) < 10:
+                sys.exit("독자 검토 메모가 필요합니다: 렌더된 글을 처음부터 읽고 고친 점(없으면 읽고 확인한 점)을 적으세요.\n"
+                         "예: python -m src.main ready 날짜 \"3번 글 intro·TIP 중복 정리, 5번 글 급여 칸 표현 수정\"")
+            review.ready(day, note)
         else:
             left = review.issues(day)
             print("\n".join(left) if left else "자동 점검 OK")
@@ -568,6 +573,19 @@ def main() -> None:
             print("본문:", (e.get("site_text") or "")[:1500])
             print("OCR:", (e.get("site_ocr") or "")[:2500])
             print("이미지:", e.get("site_images"))
+    elif cmd == "guide-ready":   # 독자 입장 검토 완료 기록 (사용자 12/28): python -m src.main guide-ready 날짜 "고친 점 메모"
+        out = DOCS / "guides" / day
+        note = " ".join(sys.argv[3:]).strip()
+        if not (out / "guide.json").exists():
+            sys.exit(f"{out} 가 없습니다. guide-build 먼저.")
+        if len(note) < 10:
+            sys.exit("독자 검토 메모가 필요합니다: 렌더된 본문·카드·closing을 처음부터 읽고 고친 점(없으면 읽고 확인한 점)을 적으세요.\n"
+                     "예: python -m src.main guide-ready 날짜 \"도입·마무리 중복 삭제, 2단락 조사 수정\"")
+        from datetime import datetime, timedelta, timezone
+        (out / "ready.json").write_text(json.dumps({"reviewed_at": datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="minutes"),
+                                                   "notes": note}, ensure_ascii=False, indent=1), encoding="utf-8")
+        build_index(DOCS)
+        print(f"독자 검토 완료 표시: {out / 'ready.json'}")
     elif cmd in ("guide-check", "guide-build"):
         from . import guide
         gpath = DATA / "guides" / f"{day}.json"

@@ -14,6 +14,8 @@
 | `rules/instagram.md` | 인스타·블로그 예약 시각·업로드 기록을 묻거나 고칠 때 |
 | `data/guides/STYLE.md` | 가이드 글 쓰기 전 |
 
+**⚠️ 공고 글·가이드 등 글은 전부 '독자 입장 검토'(렌더된 글을 처음부터 읽고 고치기)까지 끝내야 완료다** (사용자 12/28: 여러 번 빼먹음). 기록 명령(`ready`·`guide-ready`)에 고친 점을 적고, 보고에도 한 줄 남긴다.
+
 ## 매일 할 일
 1. `git pull origin main`
 1-1. **저녁 수집은 세션이 직접 챙긴다** (GitHub 예약 실행이 8~9시간씩 밀리는 일이 잦음):
@@ -39,7 +41,8 @@
    2. `python -m src.main review YYYY-MM-DD` → 자동 점검 문제(빈칸·링크·기관명·마감·중복 등)를 모두 고친다.
    3. `docs/YYYY-MM-DD/review-sheet.jpg`를 Read로 열어 글자 잘림·이상한 줄바꿈·빈칸·잘못된 고용형태/지역을 본다.
    4. 고른 공고마다 원문과 글을 다시 대조하고, **렌더된 글 텍스트를 출력해 독자 겸 검토자로 처음부터 읽는다** (아래 '글 검토 기준'). 고쳤으면 `build` 재실행(이미 data/jobs로 옮겨졌으면 `archive=False`).
-   5. `python -m src.main ready YYYY-MM-DD` (검토 완료 표시)
+   5. `python -m src.main ready YYYY-MM-DD "독자 검토로 고친 점"` (검토 완료 표시, 메모 없으면 거부됨)
+   6. **발행일 가이드도 독자 검토 기록 확인** (`docs/guides/YYYY-MM-DD/ready.json`): 없으면 `rules/guides.md` 4~5번대로 읽고 고친 뒤 `guide-ready`.
 8. `git add -A data docs && git commit -m "분류·콘텐츠 생성·검토 YYYY-MM-DD" && git push origin main` (네트워크 오류면 2·4·8·16초 간격 재시도)
 9. **인스타 상태**: `data/ig_cooldown.json`에 `"blocked": true`가 있으면 보고 **첫 줄**에 "⚠️ 인스타 활동 제한으로 자동 업로드 멈춤 (날짜·사유)" + 사용자가 인스타 앱에서 경고를 확인한 뒤 그 파일을 지워야 재개된다고 알린다. 직접 지우거나 재시도하지 않는다.
 10. 보고 2~3줄: 전체 N건 중 탈임상 M건 (카테고리별 개수), 작업실 주소 https://a55796196-sudo.github.io/nurse_jobs/YYYY-MM-DD/ , 그날 가이드 주소, 캡처 필요·첨부 읽기 실패 등 메모.

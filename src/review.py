@@ -133,9 +133,9 @@ def linkcheck(day: str) -> None:
     out.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def ready(day: str) -> None:
+def ready(day: str, note: str = "") -> None:
     left = issues(day)
     p = DOCS / day / "ready.json"
     p.write_text(json.dumps({"reviewed_at": datetime.now(KST).isoformat(timespec="minutes"),
-                             "remaining_issues": left}, ensure_ascii=False, indent=1), encoding="utf-8")
+                             "reader_review": note, "remaining_issues": left}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"검토 완료 표시: {p}" + (f" (남은 메모 {len(left)}건)" if left else ""))
