@@ -714,7 +714,8 @@
    "nurse_fg": "연구간호사(CRC)",
    "career": "경력무관",
    "source_name": "기관 공고",
-   "roundup": true
+   "roundup": false,
+   "link_ok": true
   },
   "is_target": true,
   "category": "연구",
@@ -733,7 +734,7 @@
    "순환기내과",
    "성남연구간호사"
   ],
-  "blog_pick": false,
+  "blog_pick": true,
   "qualifications": [
    "간호사 면허 소지자",
    "CRC 또는 임상 간호 경력 최소 1년 이상",
@@ -742,7 +743,7 @@
   "preferred": [
    "임상시험 종사자 교육 이수자"
   ],
-  "process": null,
+  "process": "서류전형 → 면접 (서류 합격자에게 개별 통보)",
   "headcount": "1명",
   "blog_comment": null,
   "ig_tip": "임상 1년 차 이상이 첫 CRC 경력을 쌓기 좋은 대학병원 연구팀입니다. 4대보험이 아닌 2대보험이라 건강보험·연금은 따로 챙겨야 합니다.",

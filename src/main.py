@@ -368,7 +368,7 @@ def check(path: Path, strict: bool = True) -> list[str]:
             miss = _missing(j)
             if miss:
                 errors.append(f"#{i} 원문에 있는데 비어 있음({', '.join(miss)}): {j.title} — 원문 확인 후 채우고, 정말 없으면 해당 칸에 '공고문 확인 필요' 등 사실대로 적기 (널스빌리지·사람인 같은 출처 메모는 금지)")
-        if strict and j.blog_pick and j.is_target and nurscape_only(j):
+        if strict and j.blog_pick and j.is_target and nurscape_only(j) and not j.extra.get("link_ok"):   # link_ok: 사용자가 그 사이트 링크로 올려도 된다고 한 공고 (12/29)
             errors.append(f"#{i} 너스케입·인크루트 등 찾기 용도 사이트 공고는 병원·기관 원문(또는 다른 채용 사이트 판)을 찾아 url·내용을 바꿔야 글로 쓸 수 있음: {j.title}")
         if j.blog_pick and j.is_target:
             # 글에 나가는 칸에 출처·작업 메모가 남지 않게 (사용자 12/6: '원문(널스빌리지 요약)에 없음' 등)

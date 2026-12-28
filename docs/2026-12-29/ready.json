@@ -1,12 +1,13 @@
 {
- "reviewed_at": "2026-12-28T22:57+09:00",
- "reader_review": "분당서울대 CRC 글 제외(개인 이메일 접수 공고), 미래컴퍼니 임상연구 카테고리로 변경, 시트 6개 확인",
+ "reviewed_at": "2026-12-28T23:03+09:00",
+ "reader_review": "분당서울대 CRC 글 복원: 이메일 대신 공고 링크로 지원 안내, 전형 문구 정리, 시트 7개 확인",
  "remaining_issues": [
   "글1 알피: 마감 시각 23:59이 원문에서 안 보임 — 확인",
   "글1 알피: 사람인 원문 미수집 — 직무내용·우대·자격 상세가 빠졌을 가능성 큼 (사용자에게 캡처 요청)",
   "글4 미래컴퍼니: 마감 시각 23:00이 원문에서 안 보임 — 확인",
-  "글5 더케이텍: 마감일 없음",
-  "글6 시네오스헬스: 마감일 없음",
+  "글5 분당서울대학교병원: 마감 시각 23:00이 원문에서 안 보임 — 확인",
+  "글6 더케이텍: 마감일 없음",
+  "글7 시네오스헬스: 마감일 없음",
   "링크 확인 실패 글1 알피: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_",
   "링크 확인 실패 글2 국민연금공단: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://job.alio.go.kr/recruitview.do?idx=308395\", wai",
   "링크 확인 실패 글7 시네오스헬스: 페이지에 공고 내용이 안 보임 (링크 확인)"
