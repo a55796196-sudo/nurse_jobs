@@ -1,35 +1,47 @@
 {
- "글1 국민연금공단": {
-  "url": "https://job.alio.go.kr/recruitview.do?idx=308395",
-  "ok": true,
-  "status": 200,
-  "hit": "10/10",
-  "why": ""
- },
- "글2 칠곡경북대학교병원": {
-  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55944479&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
-  "ok": true,
-  "status": 200,
-  "hit": "5/5",
-  "why": ""
- },
- "글3 리노공업": {
-  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K130232612280056&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
-  "ok": true,
-  "status": 200,
-  "hit": "6/6",
-  "why": ""
- },
- "글4 한양건설": {
-  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55924787",
+ "글1 알피": {
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55713606",
   "ok": false,
-  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_"
  },
- "글5 더케이텍": {
+ "글2 국민연금공단": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=308395",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://job.alio.go.kr/recruitview.do?idx=308395\", wai"
+ },
+ "글3 제이앤피메디": {
+  "url": "https://www.jnpmedi.com/",
+  "ok": true,
+  "status": 200,
+  "hit": "4/6",
+  "why": ""
+ },
+ "글4 미래컴퍼니": {
+  "url": "https://www.meerecompany.com/",
+  "ok": true,
+  "status": 200,
+  "hit": "3/6",
+  "why": ""
+ },
+ "글5 분당서울대학교병원": {
+  "url": "https://www.snubh.org/",
+  "ok": true,
+  "status": 200,
+  "hit": "3/6",
+  "why": ""
+ },
+ "글6 더케이텍": {
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50607641",
   "ok": true,
   "status": 200,
   "hit": "7/9",
   "why": ""
+ },
+ "글7 시네오스헬스": {
+  "url": "https://syneoshealth.wd12.myworkdayjobs.com/en-US/Syneos_Health_External_Site/job/KOR-Client/CRA-II-based-in-Korea_25113839",
+  "ok": false,
+  "status": 200,
+  "hit": "1/6",
+  "why": "페이지에 공고 내용이 안 보임 (링크 확인)"
  }
 }
