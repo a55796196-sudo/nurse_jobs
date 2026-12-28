@@ -1,0 +1,35 @@
+{
+ "글1 국민연금공단": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=308395",
+  "ok": true,
+  "status": 200,
+  "hit": "10/10",
+  "why": ""
+ },
+ "글2 칠곡경북대학교병원": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55944479&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ },
+ "글3 리노공업": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K130232612280056&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+  "ok": true,
+  "status": 200,
+  "hit": "6/6",
+  "why": ""
+ },
+ "글4 한양건설": {
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55924787",
+  "ok": false,
+  "why": "열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
+ },
+ "글5 더케이텍": {
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50607641",
+  "ok": true,
+  "status": 200,
+  "hit": "7/9",
+  "why": ""
+ }
+}
