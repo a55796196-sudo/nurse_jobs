@@ -46,7 +46,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308377"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -120,7 +120,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308353"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -194,7 +194,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308343"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -276,7 +276,7 @@
     "data/assets/alio-308334/1.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -350,7 +350,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308315"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -422,7 +422,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308300"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -496,7 +496,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308298"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -570,7 +570,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308290"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -649,7 +649,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -723,7 +723,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308273"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -797,7 +797,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308260"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -871,7 +871,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308259"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -945,7 +945,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308258"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1024,7 +1024,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1098,7 +1098,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308238"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1172,7 +1172,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308215"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1247,7 +1247,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308212"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1323,7 +1323,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308206"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1400,7 +1400,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308165"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1485,7 +1485,7 @@
     "data/assets/alio-308090/4.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1570,7 +1570,7 @@
     "data/assets/alio-308089/4.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1656,7 +1656,7 @@
     "data/assets/alio-308082/5.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1735,7 +1735,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1814,7 +1814,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1889,7 +1889,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308039"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1964,7 +1964,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308037"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2038,7 +2038,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308003"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2112,7 +2112,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308002"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2196,7 +2196,7 @@
     "data/assets/alio-307512/4.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2270,7 +2270,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=307305"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2343,7 +2343,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=304455"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2416,7 +2416,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=304271"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2489,7 +2489,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=301558"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2562,7 +2562,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=299584"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2636,7 +2636,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=298013"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2709,7 +2709,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=293511"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2781,7 +2781,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=201471"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2830,7 +2830,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2879,7 +2879,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2935,7 +2935,7 @@
     "data/assets/site-medical.recruiter.co.kr-276210/6.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2991,7 +2991,7 @@
     "data/assets/site-nhimc.recruiter.co.kr-271102/6.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3065,7 +3065,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308427"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3139,7 +3139,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308426"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3213,7 +3213,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308424"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3287,7 +3287,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308423"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3370,7 +3370,7 @@
     "data/assets/alio-308409/3.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3444,7 +3444,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308400"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3517,21 +3517,28 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308395"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "공공",
+  "subcategory": "공공기관",
+  "job_role": "근로능력평가직",
+  "summary": "국민연금공단 대전세종지역본부 기간제 근로능력평가직(의학적평가) 채용. 간호사 면허로 지원할 수 있고 세종·충남 근무입니다.",
+  "requirements": [
+   "간호사 등 면허 1개 이상",
+   "정보·사무 자격 우대"
+  ],
+  "tags": [
+   "국민연금공단채용",
+   "근로능력평가",
+   "공공기관간호사"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
   "headcount": null,
   "blog_comment": null,
   "ig_tip": null,
-  "department": null,
+  "department": "대전세종지역본부",
   "salary": null,
   "work_hours": null,
   "benefits": [],
@@ -3590,7 +3597,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308390"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3663,7 +3670,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=299586"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3736,7 +3743,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=296751"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3809,7 +3816,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=294643"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3852,14 +3859,20 @@
    "detail_url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403327",
    "org_path": "부산광역시 사하구"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "공공",
+  "subcategory": "보건소/지자체",
+  "job_role": "간호사",
+  "summary": "부산 사하구 다대건강생활지원센터 시간선택제임기제(마급) 간호사 1명. 원서접수는 1월 8일~12일입니다.",
+  "requirements": [
+   "간호사 면허"
+  ],
+  "tags": [
+   "사하구청",
+   "건강생활지원센터",
+   "임기제공무원"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -3899,14 +3912,21 @@
    "search_kw": "보건관리자",
    "source_name": "고용24"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기업",
+  "subcategory": "보건관리자",
+  "job_role": "보건관리자",
+  "summary": "리노공업 부산 강서구 사업장 산업보건 보건관리자. 월 303만원 이상, 경력무관, 주 5일 40시간입니다.",
+  "requirements": [
+   "보건관리자 자격",
+   "경력무관"
+  ],
+  "tags": [
+   "리노공업",
+   "보건관리자채용",
+   "부산보건관리자"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -3930,7 +3950,7 @@
   "source": "work24",
   "source_id": "52159023",
   "title": "[글로벌 물류기업] HSE 담당자( 보건관리자 ) 채용 (육아휴직 대체...",
-  "org": "더 케이텍㈜",
+  "org": "더케이텍",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50607641",
   "deadline": null,
   "location": "인천 영종구",
@@ -3946,14 +3966,21 @@
    "search_kw": "보건관리자",
    "source_name": "고용24"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기업",
+  "subcategory": "보건관리자",
+  "job_role": "보건관리자",
+  "summary": "글로벌 물류기업 인천 영종 사업장 HSE 담당(보건관리자) 육아휴직 대체 계약직. 경력 3년 이상이 필요합니다.",
+  "requirements": [
+   "보건관리자 자격",
+   "경력 3년 이상"
+  ],
+  "tags": [
+   "보건관리자채용",
+   "인천보건관리자",
+   "HSE"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -3977,7 +4004,7 @@
   "source": "work24",
   "source_id": "55944479",
   "title": "칠곡경북대학교병원 신경과 연구간호사 모집",
-  "org": "경북대학교병원 공공",
+  "org": "칠곡경북대학교병원",
   "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55944479&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
   "deadline": "2027-01-05",
   "location": "대구 북구",
@@ -3993,21 +4020,28 @@
    "search_kw": "연구간호사",
    "source_name": "고용24"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "연구",
+  "subcategory": "임상연구",
+  "job_role": "연구간호사",
+  "summary": "칠곡경북대학교병원 신경과 연구간호사 모집. 경력무관이며 주 5일 근무입니다.",
+  "requirements": [
+   "간호사 면허",
+   "경력무관"
+  ],
+  "tags": [
+   "연구간호사",
+   "칠곡경북대병원",
+   "대구연구간호사"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
   "headcount": null,
   "blog_comment": null,
   "ig_tip": null,
-  "department": null,
+  "department": "신경과",
   "salary": null,
   "work_hours": null,
   "benefits": [],
@@ -4036,7 +4070,7 @@
    "source_name": "인크루트",
    "search_kw": "의료기기 인허가"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -4087,7 +4121,7 @@
     "data/assets/site-ywmc.recruiter.co.kr-276485/1.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -4138,7 +4172,7 @@
     "data/assets/site-pnuh.recruiter.co.kr-275976/1.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -4189,7 +4223,7 @@
     "data/assets/site-kihasa.recruiter.co.kr-276328/1.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -4241,7 +4275,7 @@
     "data/assets/site-cnuhinsa.recruiter.co.kr-276440/2.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -4249,6 +4283,59 @@
   "requirements": [],
   "tags": [],
   "blog_pick": null,
+  "qualifications": [],
+  "preferred": [],
+  "process": null,
+  "headcount": null,
+  "blog_comment": null,
+  "ig_tip": null,
+  "department": null,
+  "salary": null,
+  "work_hours": null,
+  "benefits": [],
+  "faq": [],
+  "intro": null,
+  "salary_detail": [],
+  "duties": [],
+  "contract_period": null,
+  "address": null,
+  "deadline_time": null,
+  "education": null
+ },
+ {
+  "source": "work24",
+  "source_id": "55924787",
+  "title": "(주)한양건설 이천대월지역주택조합 현장 - [ 보건관리자 ]",
+  "org": "(주)한양건설",
+  "url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55924787",
+  "deadline": "2027-02-22",
+  "location": "경기 이천시",
+  "employment_type": "계약직",
+  "raw_text": "(주)한양건설 이천대월지역주택조합 현장 - [ 보건관리자 ] (주)한양건설 중견 (주)한양건설 이천대월지역주택조합 현장 - [ 보건관리자 ] 해제됨 요약보기 회사내규에 따름 경력무관 대졸(2~3년) 기타 경기 이천시 D-60 마감일 : 2027-02-22 등록일 : 2026-12-24 (주)한양건설 이천대월지역주택조합 현장 - [보건관리자] 정보제공처 조회수 4 D-60 채용정보 제공 사이트 바로가기 모집요강 근무조건 복리후생 전형방법 기업정보 모집요강 모집 직종,모집 인원,경력,학력,고용형태,근무 예정지,임금조건,채용 직급,우대조건을(를) 제공하는 표 모집 직종 건설·건축 모집 인원 0명 경력 무관 학력 대졸(2~3년) 고용형태 계약직 근무 예정지 경기 이천시 임금조건 - 채용 직급 사원·대리 우대조건 직접입력 근무조건 근무 형태,근무 시간,사회보험,퇴직금 지급 방법,인근 전철역을(를) 제공하는 표 근무 형태 근무 시간 07:00~18:00 사회보험 - 퇴직금 지급 방법 해당없음 인근 전철역 - 복리후생 - 전형방법 접수 기간 2026.12.24 (목) ~ 2027.02.22 (월) 마감일까지 채용사이트 바로가기 접수 방법 사람인 온라인지원 제출 서류 준비물 등록된 제출서류 준비물이 없습니다. 제출 양식 등록된 파일이 없습니다. 방문, 우편, 팩스 등 오프라인 접수의 경우, 『채용절차의 공정화에 관한 법률 제11조』 에 따라 구직자는 구인자에게 채용서류 반환을 요청 할 수 있으며, 구인자는 본인임을 확인한 후 채용서류를 반환하여야 합니다. 채용 담당자 거짓구인광고 신고 채용 담당자 정보 열람 시 주의사항 채용 담당자의 개인정보(연락처, 이메일)는 채용 및 취업을 위해서 제공된 정보입니다. 이외의 목적으로 사용시 징역·벌금에 처할 수 있습니다. 개인정보보호법 상세 보기 채용 담당자 정보 열람하기 기업정보 더보기 기업명 (주)한양건설 기업형태 일반기업 대표자명 김헌욱 업종 건설·건축·토목·시공 주요사업 토목공사,건축공사,조경공사 근로자수 260명 자본금 34억500만원 연매출액 2516억9539만원 주소 (12999) 경기 하남시 감일중앙로 56, 908호 (감이동,한양더챔버 파크로지아) 홈페이지 빅데이터 추천 정보 도움말 연관된 추천 정보가 없습니다. 도우미 맨위로 패밀리사이트 유관기관 (27740) 충청북도 음성군 맹동면 태정로 6 한국고용정보원 홈페이지 전산 이용 문의 1577-7114 (유료, 한국고용정보원 고객상담센터, 평일 09시 ~ 18시) 고용·노동 분야 제도 문의 국번없이 1350 (유료, 고용노동부 고객상담센터, 평일 09시 ~ 18시) 고용24는 통신판매중개자이며, 통신판매의 당사자가 아닙니다. 상품(훈련), 상품(훈련)정보, 거래에 관한 의무와 책임은 판매자(훈련기관)에게 있습니다. 이용안내 원격지원 이용약관 개인정보처리방침 이메일무단수집거부 저작권보호정책 오픈API 서비스 사이트맵 챗봇 © Ministry of Employment and Labor, Korea Employment Information Service. All rights reserved. 이 누리집은 고용노동부와 고용노동부 산하기관 한국고용정보원의 누리집 입니다.",
+  "start_date": "2026-12-24",
+  "extra": {
+   "list_text": "(주)한양건설 중견 (주)한양건설 이천대월지역주택조합 현장 - [ 보건관리자 ] 해제됨 요약보기 회사내규에 따름 경력무관 대졸(2~3년) 기타 경기 이천시 D-60 마감일 : 2027-02-22 등록일 : 2026-12-24",
+   "site_text": "(주)한양건설 이천대월지역주택조합 현장 - [보건관리자] 정보제공처 조회수 4 D-60 채용정보 제공 사이트 바로가기 모집요강 근무조건 복리후생 전형방법 기업정보 모집요강 모집 직종,모집 인원,경력,학력,고용형태,근무 예정지,임금조건,채용 직급,우대조건을(를) 제공하는 표 모집 직종 건설·건축 모집 인원 0명 경력 무관 학력 대졸(2~3년) 고용형태 계약직 근무 예정지 경기 이천시 임금조건 - 채용 직급 사원·대리 우대조건 직접입력 근무조건 근무 형태,근무 시간,사회보험,퇴직금 지급 방법,인근 전철역을(를) 제공하는 표 근무 형태 근무 시간 07:00~18:00 사회보험 - 퇴직금 지급 방법 해당없음 인근 전철역 - 복리후생 - 전형방법 접수 기간 2026.12.24 (목) ~ 2027.02.22 (월) 마감일까지 채용사이트 바로가기 접수 방법 사람인 온라인지원 제출 서류 준비물 등록된 제출서류 준비물이 없습니다. 제출 양식 등록된 파일이 없습니다. 방문, 우편, 팩스 등 오프라인 접수의 경우, 『채용절차의 공정화에 관한 법률 제11조』 에 따라 구직자는 구인자에게 채용서류 반환을 요청 할 수 있으며, 구인자는 본인임을 확인한 후 채용서류를 반환하여야 합니다. 채용 담당자 거짓구인광고 신고 채용 담당자 정보 열람 시 주의사항 채용 담당자의 개인정보(연락처, 이메일)는 채용 및 취업을 위해서 제공된 정보입니다. 이외의 목적으로 사용시 징역·벌금에 처할 수 있습니다. 개인정보보호법 상세 보기 채용 담당자 정보 열람하기 기업정보 더보기 기업명 (주)한양건설 기업형태 일반기업 대표자명 김헌욱 업종 건설·건축·토목·시공 주요사업 토목공사,건축공사,조경공사 근로자수 260명 자본금 34억500만원 연매출액 2516억9539만원 주소 (12999) 경기 하남시 감일중앙로 56, 908호 (감이동,한양더챔버 파크로지아) 홈페이지 빅데이터 추천 정보 도움말 연관된 추천 정보가 없습니다. 도우미 맨위로 패밀리사이트 유관기관 (27740) 충청북도 음성군 맹동면 태정로 6 한국고용정보원 홈페이지 전산 이용 문의 1577-7114 (유료, 한국고용정보원 고객상담센터, 평일 09시 ~ 18시) 고용·노동 분야 제도 문의 국번없이 1350 (유료, 고용노동부 고객상담센터, 평일 09시 ~ 18시) 고용24는 통신판매중개자이며, 통신판매의 당사자가 아닙니다. 상품(훈련), 상품(훈련)정보, 거래에 관한 의무와 책임은 판매자(훈련기관)에게 있습니다. 이용안내 원격지원 이용약관 개인정보처리방침 이메일무단수집거부 저작권보호정책 오픈API 서비스 사이트맵 챗봇 © Ministry of Employment and Labor, Korea Employment Information Service. All rights reserved. 이 누리집은 고용노동부와 고용노동부 산하기관 한국고용정보원의 누리집 입니다.",
+   "detail_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55924787&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+   "origin_url": "http://www.saramin.co.kr/zf_user/recruit/recruit-view?idx=55924787",
+   "origin_text": "",
+   "search_kw": "보건관리자",
+   "source_name": "고용24"
+  },
+  "is_target": true,
+  "category": "기업",
+  "subcategory": "보건관리자",
+  "job_role": "보건관리자",
+  "summary": "한양건설 이천대월지역주택조합 현장 보건관리자 계약직.",
+  "requirements": [
+   "보건관리자 자격"
+  ],
+  "tags": [
+   "한양건설",
+   "보건관리자",
+   "이천"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
