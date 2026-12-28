@@ -662,6 +662,12 @@ def draft_one(ctx, work, day: str, key: str, title_btn: str, body_btn: str, thum
         future = pub_day > now.date().isoformat() or (
             pub_day == now.date().isoformat() and (int(hm[0]), int(hm[1])) > ((now + timedelta(minutes=15)).hour, (now + timedelta(minutes=15)).minute)
             and (now + timedelta(minutes=15)).date() == now.date())
+        if cat and not future and AUTO_PUBLISH:
+            # 예약 시각이 이미 지난 글(늦게 돌렸거나 다시 저장)은 임시저장 대신 지금부터 30분 뒤로 예약 (사용자 12/28)
+            later = now + timedelta(minutes=30)
+            later = later + timedelta(minutes=(10 - later.minute % 10) % 10)
+            log(f"  예약 시각 {hm[0]}:{hm[1]}이 이미 지나 {later:%m/%d %H:%M}로 예약합니다")
+            pub_day, hm, future = later.date().isoformat(), (f"{later.hour:02d}", f"{later.minute:02d}"), True
         if not cat:
             log("  카테고리를 못 읽어 예약하지 않고 임시저장만 합니다")
         elif not future:
