@@ -1,10 +1,11 @@
 {
- "reviewed_at": "2026-12-28T20:58+09:00",
+ "reviewed_at": "2026-12-28T22:18+09:00",
  "remaining_issues": [
   "글2 칠곡경북대학교병원: 원문 상세를 못 읽음 (site_text·origin_text 없음) — 다시 수집하거나 사용자에게 캡처 요청",
-  "글3 리노공업: 원문 상세를 못 읽음 (site_text·origin_text 없음) — 다시 수집하거나 사용자에게 캡처 요청",
-  "글4 한양건설: 사람인 원문 미수집 — 직무내용·우대·자격 상세가 빠졌을 가능성 큼 (사용자에게 캡처 요청)",
-  "글5 더케이텍: 마감일 없음",
+  "글4 리노공업: 원문 상세를 못 읽음 (site_text·origin_text 없음) — 다시 수집하거나 사용자에게 캡처 요청",
+  "글5 한양건설: 사람인 원문 미수집 — 직무내용·우대·자격 상세가 빠졌을 가능성 큼 (사용자에게 캡처 요청)",
+  "글6 더케이텍: 마감일 없음",
+  "글7 시네오스헬스: 마감일 없음",
   "링크 확인 실패 글4 한양건설: 열기 실패: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://www.saramin.co.kr/zf_user/recruit/recruit-view?"
  ]
 }
