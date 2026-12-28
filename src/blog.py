@@ -346,6 +346,8 @@ BOARDS = {  # 채용 게시처 주소 → 이름 (기관 홈페이지가 아니�
 
 def _link_label(job: Job) -> str:
     u = job.url or ""
+    if u.startswith("mailto:"):   # 이메일로만 받는 공고 (12/29)
+        return f"이메일로 지원하기 ({u[7:]})"
     name = next((v for k, v in BOARDS.items() if k in u), None)
     if name:
         return f"공고 원문 보기 ({name})"
