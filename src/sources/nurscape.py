@@ -107,7 +107,7 @@ def fetch() -> list[Job]:
                     continue
                 if r["deadline"] and r["deadline"] < today.isoformat():
                     continue
-                if fg == "HOSPITAL_FG" and SKIP.search(r["title"]):
+                if SKIP.search(r["title"]):   # 직무 목록(보험심사 등)도 외래·병동·PA와 묶인 공고가 섞임 (12/29 민병원)
                     continue
                 found[r["id"]] = (r, name)
                 hit += 1
