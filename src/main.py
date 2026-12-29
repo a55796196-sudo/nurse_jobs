@@ -110,7 +110,11 @@ def open_targets(day: str, today_targets: list[Job]) -> list[Job]:
     """오늘 기준 마감 전인 탈임상 공고 전체 (지난 날짜 파일 + 오늘)."""
     out, keys = [], set()
     closed = closed_keys()
-    for j in today_targets + [j for f in sorted((DATA / "jobs").glob("*.json"), reverse=True) for j in read_jobs(f)]:
+    stale = (date.fromisoformat(day) - timedelta(days=14)).isoformat()
+    for got, j in [(day, j) for j in today_targets] + [(f.stem, j) for f in sorted((DATA / "jobs").glob("*.json"), reverse=True) for j in read_jobs(f)]:
+        # 너스케입 전용 공고는 마감 확인이 안 되므로(로그인) 수집 14일 뒤 총정리에서 뺀다 (사용자 12/29: 세계로·광진구 조기마감)
+        if j.source == "nurscape" and nurscape_only(j) and got < stale and j.key not in keys:
+            continue
         # 찾기 용도 사이트 공고도 총정리엔 주소만 넣는다 (사용자 12/17: 원문 못 찾으면 기관·직무·마감 + 링크만)
         if not j.is_target or j.key in keys or j.key in closed or (j.deadline and j.deadline < day) or is_headhunt(j) \
                 or "nursevillage.com" in (j.url or ""):   # 요약 사이트 주소는 링크로도 쓰지 않음

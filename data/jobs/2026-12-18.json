@@ -7917,9 +7917,11 @@
    "nurse_fg": "연구간호사(CRC)",
    "career": "경력무관",
    "source_name": "너스케입",
-   "roundup": true
+   "roundup": false,
+   "shortlist": false,
+   "excluded": "조건(세전 250, 4대보험 미가입)"
   },
-  "is_target": true,
+  "is_target": false,
   "category": "연구",
   "subcategory": "임상연구",
   "job_role": "연구간호사",
