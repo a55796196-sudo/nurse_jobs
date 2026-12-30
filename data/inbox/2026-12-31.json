@@ -47,7 +47,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308475"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -123,7 +123,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308474"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -197,7 +197,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308473"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -270,7 +270,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308472"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -343,14 +343,20 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308471"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "공공",
+  "subcategory": "공공기관",
+  "job_role": "간호사",
+  "summary": "인천혈액원 비정규직 초단시간 간호사 모집.",
+  "requirements": [
+   "간호사 면허"
+  ],
+  "tags": [
+   "인천혈액원",
+   "대한적십자사",
+   "초단시간"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -424,7 +430,7 @@
     "data/assets/alio-308470/2.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -507,7 +513,7 @@
     "data/assets/alio-308469/2.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -581,7 +587,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308467"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -655,7 +661,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308454"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -728,7 +734,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308451"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -801,7 +807,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308450"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -874,7 +880,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308449"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -947,21 +953,28 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308446"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "공공",
+  "subcategory": "공공기관",
+  "job_role": "간호사",
+  "summary": "대한적십자사 대전세종충남혈액원 정규직 시간선택제 간호사. 간호사 면허만 있으면 신입도 지원할 수 있습니다.",
+  "requirements": [
+   "간호사 면허",
+   "만 60세 미만"
+  ],
+  "tags": [
+   "대한적십자사",
+   "혈액원채용",
+   "공공기관정규직"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
   "headcount": null,
   "blog_comment": null,
   "ig_tip": null,
-  "department": null,
+  "department": "대전세종충남혈액원",
   "salary": null,
   "work_hours": null,
   "benefits": [],
@@ -1020,7 +1033,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308439"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1094,7 +1107,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308437"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1168,7 +1181,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308433"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1214,14 +1227,20 @@
    "work_hours": "주5일 상시근무",
    "pay_type": "월급"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "학교",
+  "subcategory": "보건교사",
+  "job_role": "보건교사",
+  "summary": "세현고등학교 2027학년도 보건 계약제교원 1명(1년). 주 5일 상시근무, 1월 2일 16시까지 이메일 접수.",
+  "requirements": [
+   "보건교사 자격증"
+  ],
+  "tags": [
+   "세현고등학교",
+   "보건교사기간제",
+   "서울보건교사"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -1260,14 +1279,20 @@
    "work_hours": "8시30분~16시30분",
    "pay_type": "접수방법"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "학교",
+  "subcategory": "보건교사",
+  "job_role": "보건교사",
+  "summary": "영파여자중학교 2027학년도 보건 기간제교원(1년). 근무 8:30~16:30, 1월 3일 18시까지 이메일 접수.",
+  "requirements": [
+   "보건교사 자격증"
+  ],
+  "tags": [
+   "영파여자중학교",
+   "보건교사기간제",
+   "송파보건교사"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -1306,7 +1331,7 @@
    "recrutNope": "0",
    "pay_type": "시급"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1349,21 +1374,28 @@
    "detail_url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403605",
    "org_path": "서울특별시 강북구 보건소"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "공공",
+  "subcategory": "보건소/지자체",
+  "job_role": "간호사",
+  "summary": "서울 강북구 일반임기제 지방간호주사보(7급) 자살예방사업 1년. 원서는 1월 11~13일 방문·우편 접수.",
+  "requirements": [
+   "간호사 면허",
+   "관련 경력"
+  ],
+  "tags": [
+   "강북구보건소",
+   "임기제공무원",
+   "자살예방사업"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
   "headcount": null,
   "blog_comment": null,
   "ig_tip": null,
-  "department": null,
+  "department": "자살예방사업",
   "salary": null,
   "work_hours": null,
   "benefits": [],
@@ -1380,7 +1412,7 @@
   "source": "gojobs",
   "source_id": "403530",
   "title": "부산광역시 동구 임기제공무원 임용시험 공고(동구도서관 사서)(마을건강센터 간호사)",
-  "org": "부산 동구",
+  "org": "부산 동구청",
   "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403530",
   "deadline": "2027-01-14",
   "location": "부산 동구",
@@ -1392,14 +1424,20 @@
    "detail_url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403530",
    "org_path": "부산광역시 동구"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "공공",
+  "subcategory": "보건소/지자체",
+  "job_role": "간호사",
+  "summary": "부산 동구 마을건강센터 시간선택제임기제(마급) 간호사 1명.",
+  "requirements": [
+   "간호사 면허"
+  ],
+  "tags": [
+   "부산동구",
+   "마을건강센터",
+   "임기제공무원"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -1435,14 +1473,20 @@
    "detail_url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403596",
    "org_path": "경기도 남양주시"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "공공",
+  "subcategory": "보건소/지자체",
+  "job_role": "간호사",
+  "summary": "남양주시 지방임기제공무원 임용시험에 간호사 1명 분야가 포함됐습니다. 원서접수 1월 5~8일.",
+  "requirements": [
+   "간호사 면허"
+  ],
+  "tags": [
+   "남양주시",
+   "임기제공무원",
+   "경기간호사"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -1482,7 +1526,7 @@
    "search_kw": "보건관리자",
    "source_name": "고용24"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1529,7 +1573,7 @@
    "search_kw": "보건관리자",
    "source_name": "고용24"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1608,7 +1652,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1687,7 +1731,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1761,7 +1805,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308512"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1835,7 +1879,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308507"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1908,7 +1952,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308504"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1982,7 +2026,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308499"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2056,7 +2100,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308497"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2130,7 +2174,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308479"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2204,7 +2248,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308478"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2250,14 +2294,20 @@
    "work_hours": null,
    "pay_type": "접수방법"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "학교",
+  "subcategory": "보건교사",
+  "job_role": "보건교사",
+  "summary": "정신여자중학교 2027학년도 보건 기간제교원 1명(1년), 1월 4일까지 이메일 접수.",
+  "requirements": [
+   "보건교사 자격증"
+  ],
+  "tags": [
+   "정신여자중학교",
+   "보건교사기간제",
+   "송파보건교사"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -2296,7 +2346,7 @@
    "recrutNope": "0",
    "pay_type": "시급"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2343,14 +2393,20 @@
    "search_kw": "보건관리자",
    "source_name": "고용24"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기업",
+  "subcategory": "보건관리자",
+  "job_role": "보건관리자",
+  "summary": "민들레 인터내셔널 보건관리자 계약직. 경력 5년 이상, 월 270~300만원.",
+  "requirements": [
+   "보건관리자 자격",
+   "경력 5년 이상"
+  ],
+  "tags": [
+   "보건관리자채용",
+   "광진구"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -2390,14 +2446,21 @@
    "search_kw": "보건관리자",
    "source_name": "고용24"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기업",
+  "subcategory": "보건관리자",
+  "job_role": "보건관리자",
+  "summary": "동우개발 안전관리본부 대리(보건관리자). 경력·학력 무관, 서울 도봉구.",
+  "requirements": [
+   "보건관리자 자격",
+   "경력무관"
+  ],
+  "tags": [
+   "동우개발",
+   "보건관리자채용",
+   "도봉구"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -2437,14 +2500,22 @@
    "search_kw": "보건관리자",
    "source_name": "고용24"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기업",
+  "subcategory": "보건관리자",
+  "job_role": "보건관리자",
+  "summary": "라온건설 보건관리자 채용. 신입·경력 1년, 경기 용인 등.",
+  "requirements": [
+   "보건관리자 자격",
+   "신입/경력 1년"
+  ],
+  "tags": [
+   "라온건설",
+   "보건관리자채용",
+   "건설보건관리자",
+   "용인"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -2484,14 +2555,21 @@
    "search_kw": "보건관리자",
    "source_name": "고용24"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기업",
+  "subcategory": "보건관리자",
+  "job_role": "보건관리자",
+  "summary": "에이치에스화성 안산장상 LH 1공구 건설현장 보건관리자 계약직. 경력 2년.",
+  "requirements": [
+   "보건관리자 자격",
+   "경력 2년"
+  ],
+  "tags": [
+   "에이치에스화성",
+   "건설현장보건관리자",
+   "안산"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -2531,14 +2609,20 @@
    "search_kw": "CRC",
    "source_name": "고용24"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "연구",
+  "subcategory": "임상연구",
+  "job_role": "CRC",
+  "summary": "인제대학교 산학협력단 임상연구코디네이터(CRC) 채용, 부산.",
+  "requirements": [
+   "간호사 면허"
+  ],
+  "tags": [
+   "인제대",
+   "CRC채용",
+   "부산CRC"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -2578,7 +2662,7 @@
    "search_kw": "CRA",
    "source_name": "고용24"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2625,14 +2709,21 @@
    "search_kw": "간호사 사무",
    "source_name": "고용24"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기타",
+  "subcategory": "기타",
+  "job_role": "간호사",
+  "summary": "인천돌봄 사회적협동조합 사무직 간호사(어르신댁 월 1회 방문 포함). 월 270만원, 신입 가능.",
+  "requirements": [
+   "간호사 면허",
+   "신입 가능"
+  ],
+  "tags": [
+   "인천돌봄",
+   "사무직간호사",
+   "인천"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -2672,7 +2763,7 @@
    "search_kw": "의료기기 인허가",
    "source_name": "고용24"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2719,7 +2810,7 @@
    "search_kw": "의료기기 인허가",
    "source_name": "고용24"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2762,14 +2853,20 @@
    "source_name": "인크루트",
    "search_kw": "CRC"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "연구",
+  "subcategory": "임상연구",
+  "job_role": "CRC",
+  "summary": "강북삼성병원(삼성의료재단) 임상시험센터 CRC 계약직. 경력 2년 이상.",
+  "requirements": [
+   "CRC 경력 2년 이상"
+  ],
+  "tags": [
+   "강북삼성병원",
+   "CRC채용",
+   "서울CRC"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -2805,14 +2902,20 @@
    "source_name": "인크루트",
    "search_kw": "CRC"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "연구",
+  "subcategory": "임상연구",
+  "job_role": "CRC·CRA",
+  "summary": "노바씨알 SMO CRC·CRA 경력직 정규직.",
+  "requirements": [
+   "경력 1년 이상"
+  ],
+  "tags": [
+   "노바씨알",
+   "CRC",
+   "CRA"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -2848,7 +2951,7 @@
    "source_name": "인크루트",
    "search_kw": "임상연구"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2891,7 +2994,7 @@
    "source_name": "인크루트",
    "search_kw": "보건관리자"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2934,7 +3037,7 @@
    "source_name": "인크루트",
    "search_kw": "의료기기 인허가"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2983,7 +3086,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3014,7 +3117,7 @@
   "source": "site",
   "source_id": "caumc.recruiter.co.kr:276627",
   "title": "중앙대학교의료원(서울병원) 보험심사팀 행정(휴직대체) 모집 (2026.12-2)",
-  "org": "중앙대학교의료원",
+  "org": "중앙대학교병원",
   "url": "https://caumc.recruiter.co.kr/career/jobs/138765",
   "deadline": "2027-01-05",
   "location": null,
@@ -3032,21 +3135,29 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기업",
+  "subcategory": "보험심사",
+  "job_role": "보험심사",
+  "summary": "중앙대학교병원(서울) 보험심사팀 간호사 휴직대체. 진료비 심사·청구와 적정성평가를 맡고, 보험심사관리사·종합병원 심사 경력 3년 이상을 우대합니다.",
+  "requirements": [
+   "간호사 면허",
+   "보험심사관리사 우대"
+  ],
+  "tags": [
+   "중앙대병원",
+   "보험심사간호사",
+   "심사청구",
+   "적정성평가"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
   "headcount": null,
   "blog_comment": null,
   "ig_tip": null,
-  "department": null,
+  "department": "보험심사팀",
   "salary": null,
   "work_hours": null,
   "benefits": [],
@@ -3081,7 +3192,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3130,7 +3241,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -3181,14 +3292,20 @@
     "data/assets/site-ish-recruiter.recruiter.co.kr-276726/1.jpg"
    ]
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기타",
+  "subcategory": "기타",
+  "job_role": "간호사",
+  "summary": "국제성모병원 진료협력팀 간호사 육아휴직대체 계약직, 08:00~17:00 상근.",
+  "requirements": [
+   "간호사 면허"
+  ],
+  "tags": [
+   "국제성모병원",
+   "진료협력",
+   "인천"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
