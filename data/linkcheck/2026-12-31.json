@@ -1,0 +1,44 @@
+{
+ "글1 세현고등학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117316",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글2 영파여자중학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117301",
+  "ok": true,
+  "status": 200,
+  "hit": "9/9",
+  "why": ""
+ },
+ "글3 중앙대학교병원": {
+  "url": "https://caumc.recruiter.co.kr/career/jobs/138765",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ },
+ "글4 남양주시": {
+  "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403596",
+  "ok": true,
+  "status": 200,
+  "hit": "12/12",
+  "why": ""
+ },
+ "글5 강북구보건소": {
+  "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=403605",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글6 대한적십자사": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=308446",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ }
+}
