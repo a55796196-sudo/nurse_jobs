@@ -4,6 +4,10 @@
 
 | 올라간 시각 (KST) | 채널 | 종류 | 내용 | 링크 |
 |---|---|---|---|---|
+| 2026-12-30 09:50 | 인스타 | 스토리·공고 | 서울정진학교 보건교사 | [열기](https://www.instagram.com/stories/live_in_fact/4063205307293465587) |
+| 2026-12-30 09:48 | 인스타 | 스토리·마감 알림 | 2026-12-30 내일 마감 알림 02 | [열기](https://www.instagram.com/stories/live_in_fact/4063204156393207472) |
+| 2026-12-30 09:45 | 인스타 | 스토리·마감 알림 | 2026-12-30 내일 마감 알림 01 | [열기](https://www.instagram.com/stories/live_in_fact/4063202806129400544) |
+| 2026-12-30 09:00 | 블로그 | 총정리 | [12/30] 탈임상 간호사 채용공고 총정리 (진행 중 152건) | [열기](https://blog.naver.com/live_in_fact/224536054874) |
 | 2026-12-29 20:23 | 인스타 | 피드·가이드 카드뉴스 | 💡 심평원 심사직, 간호사는 임상 경력 1년이면 지원할 수 있습니다 | [열기](https://www.instagram.com/p/Dhh9fM3QI7Q/) |
 | 2026-12-29 20:14 | 인스타 | 스토리·공고 | 분당서울대학교병원 연구간호사(CRC) | [열기](https://www.instagram.com/stories/live_in_fact/4062794624073404562) |
 | 2026-12-29 20:12 | 인스타 | 스토리·공고 | 미래컴퍼니 Clinical Consultant | [열기](https://www.instagram.com/stories/live_in_fact/4062793274094776673) |

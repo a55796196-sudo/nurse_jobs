@@ -1,5 +1,37 @@
 [
  {
+  "key": "ig:2026-12-30/story-01",
+  "at": "2026-12-30T09:50+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "서울정진학교 보건교사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4063205307293465587"
+ },
+ {
+  "key": "ig:2026-12-30/remind-02",
+  "at": "2026-12-30T09:48+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-30 내일 마감 알림 02",
+  "link": "https://www.instagram.com/stories/live_in_fact/4063204156393207472"
+ },
+ {
+  "key": "ig:2026-12-30/remind-01",
+  "at": "2026-12-30T09:45+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2026-12-30 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4063202806129400544"
+ },
+ {
+  "key": "blog:224536054874",
+  "at": "2026-12-30T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[12/30] 탈임상 간호사 채용공고 총정리 (진행 중 152건)",
+  "link": "https://blog.naver.com/live_in_fact/224536054874"
+ },
+ {
   "key": "ig:guides/2026-12-29",
   "at": "2026-12-29T20:23+09:00",
   "channel": "인스타",
