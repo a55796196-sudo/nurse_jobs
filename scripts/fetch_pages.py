@@ -4,6 +4,7 @@
 .github/workflows/fetch.yml 로 대신 받아 오기 위한 도구. 수집(src/)과는 관계없다.
 
 사용: python scripts/fetch_pages.py <저장 이름> <주소1> <주소2> ... [--attach]
+     주소 대신 alio-ids:시작-끝 → 알리오 기관 코드(C0001…)별 기관명 목록을 ids.txt 로 저장
 결과: data/ebook/raw/<저장 이름>/NN.txt (첫 줄에 주소)
 """
 from __future__ import annotations
@@ -30,10 +31,30 @@ def page_text(page) -> str:
     return tidy("\n".join(p for p in parts if p))
 
 
+def alio_ids(ctx, spec: str, out: Path) -> None:
+    """알리오 직원 평균보수 페이지를 코드 범위대로 받아 '코드<TAB>기관명' 목록을 만든다."""
+    a, b = (int(x) for x in spec.split(":", 1)[1].split("-"))
+    rows = []
+    for i in range(a, b + 1):
+        code = f"C{i:04d}"
+        url = f"https://www.alio.go.kr/item/itemReportTerm.do?apbaId={code}&disclosureNo=&reportFormRootNo=2060"
+        try:
+            html = ctx.request.get(url, timeout=30000).text()
+        except Exception:  # noqa: BLE001
+            continue
+        html = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", html)
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+        k = text.find("보고서명")
+        if k > 0:
+            rows.append(f"{code}\t{text[max(0, k - 60):k].strip()}")
+    (out / "ids.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    print(f"[alio-ids] {len(rows)}개 → {out.name}/ids.txt")
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if a != "--attach"]
     want_attach = "--attach" in sys.argv
-    name, urls = args[0], [u for u in args[1:] if u.startswith("http")]
+    name, urls = args[0], [u for u in args[1:] if u.startswith(("http", "alio-ids:"))]
     out = ROOT / "data" / "ebook" / "raw" / re.sub(r"[^\w가-힣.-]+", "_", name)
     out.mkdir(parents=True, exist_ok=True)
     from playwright.sync_api import sync_playwright
@@ -43,6 +64,9 @@ def main() -> None:
         ctx = b.new_context(accept_downloads=True, locale="ko-KR")
         page = ctx.new_page()
         for url in urls:
+            if url.startswith("alio-ids:"):
+                alio_ids(ctx, url, out)
+                continue
             texts: list[tuple[str, str]] = []
             try:
                 if FILE_URL.search(url):
