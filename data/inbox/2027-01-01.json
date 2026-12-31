@@ -45,7 +45,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308526"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -91,7 +91,7 @@
    "recrutNope": "0",
    "pay_type": "시급"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -134,7 +134,7 @@
    "source_name": "인크루트",
    "search_kw": "CRA"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -177,14 +177,18 @@
    "source_name": "인크루트",
    "search_kw": "보건관리자"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기업",
+  "subcategory": "보건관리자",
+  "job_role": "보건관리자",
+  "summary": "민들레인터내셔널 보건관리자 계약직.",
+  "requirements": [
+   "보건관리자 자격"
+  ],
+  "tags": [
+   "보건관리자채용"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -251,7 +255,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308583"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -324,7 +328,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308579"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -398,7 +402,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308571"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -472,7 +476,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308566"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -546,7 +550,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308563"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -620,7 +624,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308560"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -693,7 +697,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308553"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -767,7 +771,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308552"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -841,7 +845,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308543"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -915,7 +919,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308542"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -989,7 +993,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308541"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1063,7 +1067,7 @@
    ],
    "alio_url": "https://job.alio.go.kr/recruitview.do?idx=308540"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1146,7 +1150,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1228,7 +1232,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1310,7 +1314,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1392,7 +1396,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1474,7 +1478,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1556,7 +1560,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1602,14 +1606,21 @@
    "work_hours": "08:30~16:30",
    "pay_type": "월급"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "학교",
+  "subcategory": "보건교사",
+  "job_role": "보건교사",
+  "summary": "서울새롬학교 2027학년도 보건 기간제교원 1명(육아휴직 대체, 1년). 근무 08:30~16:30.",
+  "requirements": [
+   "보건교사 1·2급 자격증"
+  ],
+  "tags": [
+   "서울새롬학교",
+   "보건교사기간제",
+   "특수학교",
+   "관악구"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -1648,14 +1659,21 @@
    "work_hours": null,
    "pay_type": "월급"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "학교",
+  "subcategory": "보건교사",
+  "job_role": "보건교사",
+  "summary": "당곡고등학교 2027학년도 보건 기간제교사 1명(휴직 대체, 1년). 1월 4일 23시까지 이메일 접수.",
+  "requirements": [
+   "중등 보건 2급 정교사 이상"
+  ],
+  "tags": [
+   "당곡고등학교",
+   "보건교사기간제",
+   "관악구",
+   "서울보건교사"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -1694,14 +1712,20 @@
    "work_hours": null,
    "pay_type": "월급"
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "학교",
+  "subcategory": "보건교사",
+  "job_role": "보건교사",
+  "summary": "성보고등학교 2027학년도 보건 기간제교원 1명(2027.3~8월, 연구년 파견 대체).",
+  "requirements": [
+   "보건교사 자격증"
+  ],
+  "tags": [
+   "성보고등학교",
+   "보건교사기간제",
+   "관악구"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -1725,7 +1749,7 @@
   "source": "work24",
   "source_id": "448740",
   "title": "HS효성첨단소재(주) 본사 안전관리자, 보건관리자 경력사원 채용",
-  "org": "HS효성",
+  "org": "HS효성첨단소재",
   "url": "https://hshyosung.recruiter.co.kr/career/jobs/138872",
   "deadline": "2027-01-17",
   "location": "서울 마포구",
@@ -1746,14 +1770,22 @@
     "data/assets/work24-448740/1.jpg"
    ]
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기업",
+  "subcategory": "보건관리자",
+  "job_role": "보건관리자",
+  "summary": "HS효성첨단소재 본사(마포) 보건관리자 경력사원 정규직. 간호사 면허 등 보건관리자 자격이 있으면 지원할 수 있고, 선임 경력자를 우대합니다.",
+  "requirements": [
+   "간호사 면허 등 보건관리자 자격",
+   "보건관리자 선임 경력 우대"
+  ],
+  "tags": [
+   "HS효성",
+   "보건관리자채용",
+   "대기업보건관리자",
+   "마포"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -1793,7 +1825,7 @@
    "search_kw": "의료기기 인허가",
    "source_name": "고용24"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1836,7 +1868,7 @@
    "source_name": "인크루트",
    "search_kw": "의료기기 인허가"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1879,7 +1911,7 @@
    "source_name": "인크루트",
    "search_kw": "의료기기 인허가"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1922,7 +1954,7 @@
    "source_name": "인크루트",
    "search_kw": "의료기기 인허가"
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -1971,7 +2003,7 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2020,14 +2052,21 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기타",
+  "subcategory": "기타",
+  "job_role": "간호사",
+  "summary": "세브란스헬스체크업 경영팀 아모레퍼시픽 사내의원 간호사 계약직, 평일 8:30~17:30, 서울 용산.",
+  "requirements": [
+   "간호사 면허",
+   "병원 경력 2년 우대"
+  ],
+  "tags": [
+   "아모레퍼시픽",
+   "사내의원",
+   "세브란스"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -2069,14 +2108,21 @@
    "site_ocr": "",
    "site_images": []
   },
-  "is_target": null,
-  "category": null,
-  "subcategory": null,
-  "job_role": null,
-  "summary": null,
-  "requirements": [],
-  "tags": [],
-  "blog_pick": null,
+  "is_target": true,
+  "category": "기타",
+  "subcategory": "기타",
+  "job_role": "감염관리",
+  "summary": "고려대 구로병원 감염관리실 계약직(대체인력) 간호사, 임상경력 1년 이상, 상근.",
+  "requirements": [
+   "간호사 면허",
+   "임상경력 1년 이상"
+  ],
+  "tags": [
+   "고대구로병원",
+   "감염관리",
+   "계약직"
+  ],
+  "blog_pick": false,
   "qualifications": [],
   "preferred": [],
   "process": null,
@@ -2120,7 +2166,7 @@
     "data/assets/site-ish-recruiter.recruiter.co.kr-276791/1.jpg"
    ]
   },
-  "is_target": null,
+  "is_target": false,
   "category": null,
   "subcategory": null,
   "job_role": null,
@@ -2128,6 +2174,60 @@
   "requirements": [],
   "tags": [],
   "blog_pick": null,
+  "qualifications": [],
+  "preferred": [],
+  "process": null,
+  "headcount": null,
+  "blog_comment": null,
+  "ig_tip": null,
+  "department": null,
+  "salary": null,
+  "work_hours": null,
+  "benefits": [],
+  "faq": [],
+  "intro": null,
+  "salary_detail": [],
+  "duties": [],
+  "contract_period": null,
+  "address": null,
+  "deadline_time": null,
+  "education": null
+ },
+ {
+  "source": "work24",
+  "source_id": "55965298",
+  "title": "[안산장상 LH 1공구] 건설현장 보건관리자 계약직 채용",
+  "org": "에이치에스화성(주)",
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55965298&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+  "deadline": "2027-01-29",
+  "location": "경기 안산시",
+  "employment_type": null,
+  "raw_text": "[안산장상 LH 1공구] 건설현장 보건관리자 계약직 채용 에이치에스화성(주) 중견 코스피 [안산장상 LH 1공구] 건설현장 보건관리자 계약직 채용 해제됨 요약보기 회사내규에 따름 경력2년 대졸(2~3년) 경기 안산시 상록구 등 D-30 마감일 : 2027-01-29 등록일 : 2026-12-30 ",
+  "start_date": "2026-12-30",
+  "extra": {
+   "list_text": "에이치에스화성(주) 중견 코스피 [안산장상 LH 1공구] 건설현장 보건관리자 계약직 채용 해제됨 요약보기 회사내규에 따름 경력2년 대졸(2~3년) 경기 안산시 상록구 등 D-30 마감일 : 2027-01-29 등록일 : 2026-12-30",
+   "site_text": "",
+   "detail_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55965298&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+   "origin_url": null,
+   "origin_text": "",
+   "search_kw": "보건관리자",
+   "source_name": "고용24"
+  },
+  "is_target": true,
+  "category": "기업",
+  "subcategory": "보건관리자",
+  "job_role": "보건관리자",
+  "summary": "에이치에스화성 안산장상 LH 1공구 건설현장 보건관리자 계약직. 경력 2년.",
+  "requirements": [
+   "보건관리자 자격",
+   "경력 2년"
+  ],
+  "tags": [
+   "에이치에스화성",
+   "건설현장보건관리자",
+   "안산"
+  ],
+  "blog_pick": true,
   "qualifications": [],
   "preferred": [],
   "process": null,
