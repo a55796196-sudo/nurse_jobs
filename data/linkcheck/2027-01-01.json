@@ -1,0 +1,30 @@
+{
+ "글1 당곡고등학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117544",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글2 서울새롬학교": {
+  "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117575",
+  "ok": true,
+  "status": 200,
+  "hit": "12/12",
+  "why": ""
+ },
+ "글3 HS효성첨단소재": {
+  "url": "https://hshyosung.recruiter.co.kr/career/jobs/138872",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글4 에이치에스화성": {
+  "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55965298&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+  "ok": true,
+  "status": 200,
+  "hit": "8/8",
+  "why": ""
+ }
+}
