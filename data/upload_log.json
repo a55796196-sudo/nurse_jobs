@@ -1,5 +1,69 @@
 [
  {
+  "key": "ig:2026-12-31/picks",
+  "at": "2026-12-31T20:19+09:00",
+  "channel": "인스타",
+  "kind": "인스타",
+  "title": "2026-12-31/picks",
+  "link": "https://www.instagram.com/p/DhnGmyRFGLx/"
+ },
+ {
+  "key": "ig:2026-12-31/story-05",
+  "at": "2026-12-31T20:12+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "강북구보건소 간호주사보",
+  "link": "https://www.instagram.com/stories/live_in_fact/4064242761137945650"
+ },
+ {
+  "key": "ig:2026-12-31/story-04",
+  "at": "2026-12-31T20:09+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "남양주시 간호사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4064241338885929133"
+ },
+ {
+  "key": "ig:2026-12-31/story-03",
+  "at": "2026-12-31T20:06+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "중앙대학교병원 보험심사 간호사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4064239995522994681"
+ },
+ {
+  "key": "blog:224537412462",
+  "at": "2026-12-31T15:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (공공기관)",
+  "title": "[대전] 대한적십자사 대전세종충남혈액원 채혈 간호사 정규직 채용 (~1/14)",
+  "link": "https://blog.naver.com/live_in_fact/224537412462"
+ },
+ {
+  "key": "blog:224537411390",
+  "at": "2026-12-31T14:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건소/지자체)",
+  "title": "[서울] 강북구보건소 자살예방사업 간호주사보 임기제 채용 (~1/13)",
+  "link": "https://blog.naver.com/live_in_fact/224537411390"
+ },
+ {
+  "key": "blog:224537410230",
+  "at": "2026-12-31T13:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건소/지자체)",
+  "title": "[남양주] 남양주시 치매안심센터 간호사 임기제 채용 (~1/8)",
+  "link": "https://blog.naver.com/live_in_fact/224537410230"
+ },
+ {
+  "key": "blog:224537409276",
+  "at": "2026-12-31T12:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보험심사)",
+  "title": "[서울] 중앙대학교병원 보험심사팀 보험심사 간호사 계약직 채용 (~1/5)",
+  "link": "https://blog.naver.com/live_in_fact/224537409276"
+ },
+ {
   "key": "ig:2026-12-31/story-02",
   "at": "2026-12-31T11:53+09:00",
   "channel": "인스타",
