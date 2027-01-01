@@ -4,6 +4,10 @@
 
 | 올라간 시각 (KST) | 채널 | 종류 | 내용 | 링크 |
 |---|---|---|---|---|
+| 2027-01-01 09:49 | 인스타 | 스토리·공고 | 서울새롬학교 보건교사 | [열기](https://www.instagram.com/stories/live_in_fact/4064654106051350419) |
+| 2027-01-01 09:46 | 인스타 | 스토리·공고 | 당곡고등학교 보건교사 | [열기](https://www.instagram.com/stories/live_in_fact/4064652866248711370) |
+| 2027-01-01 09:44 | 인스타 | 스토리·마감 알림 | 2027-01-01 내일 마감 알림 01 | [열기](https://www.instagram.com/stories/live_in_fact/4064651736831713546) |
+| 2027-01-01 09:00 | 블로그 | 총정리 | [1/1] 탈임상 간호사 채용공고 총정리 (진행 중 159건) | [열기](https://blog.naver.com/live_in_fact/224538919189) |
 | 2026-12-31 20:19 | 인스타 | 인스타 | 2026-12-31/picks | [열기](https://www.instagram.com/p/DhnGmyRFGLx/) |
 | 2026-12-31 20:12 | 인스타 | 스토리·공고 | 강북구보건소 간호주사보 | [열기](https://www.instagram.com/stories/live_in_fact/4064242761137945650) |
 | 2026-12-31 20:09 | 인스타 | 스토리·공고 | 남양주시 간호사 | [열기](https://www.instagram.com/stories/live_in_fact/4064241338885929133) |

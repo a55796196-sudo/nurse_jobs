@@ -1,5 +1,37 @@
 [
  {
+  "key": "ig:2027-01-01/story-02",
+  "at": "2027-01-01T09:49+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "서울새롬학교 보건교사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4064654106051350419"
+ },
+ {
+  "key": "ig:2027-01-01/story-01",
+  "at": "2027-01-01T09:46+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "당곡고등학교 보건교사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4064652866248711370"
+ },
+ {
+  "key": "ig:2027-01-01/remind-01",
+  "at": "2027-01-01T09:44+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2027-01-01 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4064651736831713546"
+ },
+ {
+  "key": "blog:224538919189",
+  "at": "2027-01-01T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[1/1] 탈임상 간호사 채용공고 총정리 (진행 중 159건)",
+  "link": "https://blog.naver.com/live_in_fact/224538919189"
+ },
+ {
   "key": "ig:2026-12-31/picks",
   "at": "2026-12-31T20:19+09:00",
   "channel": "인스타",
