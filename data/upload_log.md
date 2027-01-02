@@ -4,6 +4,9 @@
 
 | 올라간 시각 (KST) | 채널 | 종류 | 내용 | 링크 |
 |---|---|---|---|---|
+| 2027-01-02 23:44 | 인스타 | 인스타 | 2027-01-02/picks | [열기](https://www.instagram.com/p/Dhsnt_Wt5n8/) |
+| 2027-01-02 23:38 | 인스타 | 스토리·공고 | 리노공업 보건관리자 | [열기](https://www.instagram.com/stories/live_in_fact/4065796392243036440) |
+| 2027-01-02 23:36 | 인스타 | 스토리·공고 | 한양대학교병원 간호사 | [열기](https://www.instagram.com/stories/live_in_fact/4065795033666116405) |
 | 2027-01-02 15:44 | 인스타 | 피드·가이드 카드뉴스 | 💡 보건관리자, 간호사 면허만으로 지원할 수 있을까요? | [열기](https://www.instagram.com/p/Dhrwz4bBRmT/) |
 | 2027-01-02 15:36 | 인스타 | 스토리·공고 | 성보고등학교 보건교사 | [열기](https://www.instagram.com/stories/live_in_fact/4065553717754463567) |
 | 2027-01-02 15:34 | 인스타 | 스토리·공고 | 정신여자중학교 보건교사 | [열기](https://www.instagram.com/stories/live_in_fact/4065552541285636352) |
