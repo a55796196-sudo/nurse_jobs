@@ -1,5 +1,85 @@
 [
  {
+  "key": "ig:guides/2027-01-02",
+  "at": "2027-01-02T15:44+09:00",
+  "channel": "인스타",
+  "kind": "피드·가이드 카드뉴스",
+  "title": "💡 보건관리자, 간호사 면허만으로 지원할 수 있을까요?",
+  "link": "https://www.instagram.com/p/Dhrwz4bBRmT/"
+ },
+ {
+  "key": "ig:2027-01-02/story-02",
+  "at": "2027-01-02T15:36+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "성보고등학교 보건교사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4065553717754463567"
+ },
+ {
+  "key": "ig:2027-01-02/story-01",
+  "at": "2027-01-02T15:34+09:00",
+  "channel": "인스타",
+  "kind": "스토리·공고",
+  "title": "정신여자중학교 보건교사",
+  "link": "https://www.instagram.com/stories/live_in_fact/4065552541285636352"
+ },
+ {
+  "key": "ig:2027-01-02/remind-01",
+  "at": "2027-01-02T15:32+09:00",
+  "channel": "인스타",
+  "kind": "스토리·마감 알림",
+  "title": "2027-01-02 내일 마감 알림 01",
+  "link": "https://www.instagram.com/stories/live_in_fact/4065551618178047373"
+ },
+ {
+  "key": "blog:224539968374",
+  "at": "2027-01-02T14:50+09:00",
+  "channel": "블로그",
+  "kind": "가이드 (자격증/시험)",
+  "title": "간호사 면허로 가는 공공기관 정규직, 2027년 자격증 준비 순서: 건보공단·심평원·혈액원 지원 자격과 한국사·컴활·어학·ADsP 월별 로드맵",
+  "link": "https://blog.naver.com/live_in_fact/224539968374"
+ },
+ {
+  "key": "blog:224539965571",
+  "at": "2027-01-02T13:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건관리자)",
+  "title": "[부산] 리노공업 보건관리자 정규직 채용 (~1/15)",
+  "link": "https://blog.naver.com/live_in_fact/224539965571"
+ },
+ {
+  "key": "blog:224539964953",
+  "at": "2027-01-02T12:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (기타)",
+  "title": "[서울] 한양대학교병원 진료협력팀 간호사 채용 (~1/14)",
+  "link": "https://blog.naver.com/live_in_fact/224539964953"
+ },
+ {
+  "key": "blog:224539964155",
+  "at": "2027-01-02T11:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건교사)",
+  "title": "[서울] 성보고등학교 보건교사 기간제 채용 (~1/7)",
+  "link": "https://blog.naver.com/live_in_fact/224539964155"
+ },
+ {
+  "key": "blog:224539963335",
+  "at": "2027-01-02T10:00+09:00",
+  "channel": "블로그",
+  "kind": "공고 (보건교사)",
+  "title": "[서울] 정신여자중학교 보건교사 기간제 채용 (~1/4)",
+  "link": "https://blog.naver.com/live_in_fact/224539963335"
+ },
+ {
+  "key": "blog:224539966131",
+  "at": "2027-01-02T09:00+09:00",
+  "channel": "블로그",
+  "kind": "총정리",
+  "title": "[1/2] 탈임상 간호사 채용공고 총정리 (진행 중 116건)",
+  "link": "https://blog.naver.com/live_in_fact/224539966131"
+ },
+ {
   "key": "ig:guides/2027-01-01",
   "at": "2027-01-01T17:38+09:00",
   "channel": "인스타",
