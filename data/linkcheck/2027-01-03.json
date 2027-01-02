@@ -1,0 +1,23 @@
+{
+ "글1 국제성모병원": {
+  "url": "https://ish-recruiter.recruiter.co.kr/career/jobs/138870",
+  "ok": true,
+  "status": 200,
+  "hit": "5/5",
+  "why": ""
+ },
+ "글2 대한적십자사": {
+  "url": "https://job.alio.go.kr/recruitview.do?idx=308471",
+  "ok": true,
+  "status": 200,
+  "hit": "7/7",
+  "why": ""
+ },
+ "글3 시네오스헬스": {
+  "url": "https://syneoshealth.wd12.myworkdayjobs.com/en-US/Syneos_Health_External_Site/job/KOR-Remote/CRA-II-SrCRA-for-FSP-BU-based-in-South-Korea_25114928",
+  "ok": true,
+  "status": 200,
+  "hit": "9/10",
+  "why": ""
+ }
+}
